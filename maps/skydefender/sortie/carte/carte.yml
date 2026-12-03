@@ -1,0 +1,36 @@
+# Carte du Maraudeur : images RONDES (disque de la zone jouable, transparent autour).
+# Emprise en blocs : le carre qui contient le disque ; pixel = (bloc - min) * taille / (max - min + 1).
+# Nord en haut (-z). Pas de drapeau sur la carte.
+
+images:
+  maraudeur_r200_128: {bordure: 200, taille: 128, forme: ronde, min: [-200, -200], max: [199, 199], blocs-par-pixel: 3.125, taille-icone-px: 8}
+  maraudeur_r200_256: {bordure: 200, taille: 256, forme: ronde, min: [-200, -200], max: [199, 199], blocs-par-pixel: 1.562, taille-icone-px: 18}
+  maraudeur_r200_512: {bordure: 200, taille: 512, forme: ronde, min: [-200, -200], max: [199, 199], blocs-par-pixel: 0.781, taille-icone-px: 34}
+  maraudeur_r350_128: {bordure: 350, taille: 128, forme: ronde, min: [-350, -350], max: [349, 349], blocs-par-pixel: 5.469, taille-icone-px: 8}
+  maraudeur_r350_256: {bordure: 350, taille: 256, forme: ronde, min: [-350, -350], max: [349, 349], blocs-par-pixel: 2.734, taille-icone-px: 18}
+  maraudeur_r350_512: {bordure: 350, taille: 512, forme: ronde, min: [-350, -350], max: [349, 349], blocs-par-pixel: 1.367, taille-icone-px: 34}
+  maraudeur_r500_128: {bordure: 500, taille: 128, forme: ronde, min: [-500, -500], max: [499, 499], blocs-par-pixel: 7.812, taille-icone-px: 8}
+  maraudeur_r500_256: {bordure: 500, taille: 256, forme: ronde, min: [-500, -500], max: [499, 499], blocs-par-pixel: 3.906, taille-icone-px: 18}
+  maraudeur_r500_512: {bordure: 500, taille: 512, forme: ronde, min: [-500, -500], max: [499, 499], blocs-par-pixel: 1.953, taille-icone-px: 34}
+  maraudeur_complet_1024: {taille: 1024, min: [-512, -512], max: [511, 511], blocs-par-pixel: 1.0}
+
+# Structures : nom affiche, icone, position (x, z en blocs) ; et pixel dans chaque image de fond
+structures:
+  cercle_de_pierres: {nom: "Cercle de pierres", icone: cercle, x: 0, z: 0, fraction: {r200: [0.5000, 0.5000], r350: [0.5000, 0.5000], r500: [0.5000, 0.5000]}}
+  cabane_de_hagrid: {nom: "Cabane de Hagrid", icone: maison, x: -62, z: 58, fraction: {r200: [0.3450, 0.6450], r350: [0.4114, 0.5829], r500: [0.4380, 0.5580]}}
+  saule_cogneur: {nom: "Saule Cogneur", icone: arbre, x: 68, z: -52, fraction: {r200: [0.6700, 0.3700], r350: [0.5971, 0.4257], r500: [0.5680, 0.4480]}}
+  chambre_des_secrets: {nom: "Chambre des Secrets", icone: serpent, x: 12, z: 86, fraction: {r200: [0.5300, 0.7150], r350: [0.5171, 0.6229], r500: [0.5120, 0.5860]}}
+  pre_au_lard: {nom: "Pré-au-Lard", icone: village, x: -126, z: -126, fraction: {r200: [0.1850, 0.1850], r350: [0.3200, 0.3200], r500: [0.3740, 0.3740]}}
+  cabane_hurlante: {nom: "Cabane hurlante", icone: maison, x: -252, z: -92, fraction: {r350: [0.1400, 0.3686], r500: [0.2480, 0.4080]}}
+  gare: {nom: "Gare de Pré-au-Lard", icone: train, x: -92, z: -292, fraction: {r350: [0.3686, 0.0829], r500: [0.4080, 0.2080]}}
+  repaire_d_aragog: {nom: "Repaire d'Aragog", icone: araignee, x: 140, z: -140, fraction: {r350: [0.7000, 0.3000], r500: [0.6400, 0.3600]}}
+  clairiere_des_centaures: {nom: "Clairière des centaures", icone: tente, x: 282, z: -162, fraction: {r350: [0.9029, 0.2686], r500: [0.7820, 0.3380]}}
+  voiture_des_weasley: {nom: "Voiture des Weasley", icone: voiture, x: 92, z: -252, fraction: {r350: [0.6314, 0.1400], r500: [0.5920, 0.2480]}}
+  cabanes_sur_pilotis: {nom: "Cabanes sur pilotis", icone: maison, x: 124, z: 128, fraction: {r200: [0.8100, 0.8200], r350: [0.6771, 0.6829], r500: [0.6240, 0.6280]}}
+  epave_de_durmstrang: {nom: "Épave de Durmstrang", icone: navire, x: 165, z: 238, fraction: {r350: [0.7357, 0.8400], r500: [0.6650, 0.7380]}}
+  village_des_etres_de_l_eau: {nom: "Êtres de l'eau", icone: trident, x: 242, z: 176, fraction: {r350: [0.8457, 0.7514], r500: [0.7420, 0.6760]}}
+  tombeau_blanc: {nom: "Tombeau blanc", icone: temple, x: 200, z: 200, fraction: {r350: [0.7857, 0.7857], r500: [0.7000, 0.7000]}}
+  grotte_inondee: {nom: "Grotte inondée", icone: grotte, x: 332, z: 262, fraction: {r500: [0.8320, 0.7620]}}
+  cimetiere: {nom: "Cimetière", icone: croix, x: -150, z: 136, fraction: {r350: [0.2857, 0.6943], r500: [0.3500, 0.6360]}}
+  maison_des_gaunt: {nom: "Maison des Gaunt", icone: maison, x: -242, z: 222, fraction: {r350: [0.1543, 0.8171], r500: [0.2580, 0.7220]}}
+  mine_des_gobelins: {nom: "Mine des gobelins", icone: pioche, x: -132, z: 292, fraction: {r350: [0.3114, 0.9171], r500: [0.3680, 0.7920]}}

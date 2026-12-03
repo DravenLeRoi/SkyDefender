@@ -1,0 +1,1025 @@
+# Amenagement en objets 3D de la carte du bas, ecrit par maps/skydefender/meubles_carte.py.
+# A deposer dans plugins/SkyDefender/ : applique au demarrage du plugin (ou depuis le panel Objets 3D),
+# puis renomme en furniture_import.fait.yml. Rejoue, il ne pose que les meubles qui manquent.
+blocks:
+  # Pre-au-Lard
+  - {at: [-132, 85, -151], set: "air"}
+  - {at: [-132, 86, -151], set: "air"}
+  - {at: [-131, 85, -151], set: "air"}
+  - {at: [-133, 85, -151], set: "air"}
+  - {at: [-127, 85, -150], set: "air"}
+  - {at: [-127, 86, -150], set: "air"}
+  - {at: [-126, 85, -150], set: "air"}
+  - {at: [-128, 85, -150], set: "air"}
+  - {at: [-122, 85, -151], set: "air"}
+  - {at: [-122, 86, -151], set: "air"}
+  - {at: [-121, 85, -151], set: "air"}
+  - {at: [-123, 85, -151], set: "air"}
+  - {at: [-119, 85, -148], set: "air"}
+  - {at: [-119, 86, -148], set: "air"}
+  - {at: [-118, 85, -148], set: "air"}
+  - {at: [-120, 85, -148], set: "air"}
+  - {at: [-133, 85, -147], set: "air"}
+  - {at: [-133, 86, -147], set: "air"}
+  - {at: [-132, 85, -147], set: "air"}
+  - {at: [-134, 85, -147], set: "air"}
+  - {at: [-126, 88, -152], set: "air"}
+  - {at: [-155, 85, -153], set: "air"}
+  - {at: [-155, 86, -153], set: "air"}
+  - {at: [-154, 85, -153], set: "air"}
+  - {at: [-156, 85, -153], set: "air"}
+  - {at: [-97, 85, -153], set: "air"}
+  - {at: [-97, 86, -153], set: "air"}
+  - {at: [-96, 85, -153], set: "air"}
+  - {at: [-98, 85, -153], set: "air"}
+  - {at: [-161, 85, -129], set: "air"}
+  - {at: [-161, 86, -129], set: "air"}
+  - {at: [-160, 85, -129], set: "air"}
+  - {at: [-162, 85, -129], set: "air"}
+  - {at: [-93, 85, -129], set: "air"}
+  - {at: [-93, 86, -129], set: "air"}
+  - {at: [-92, 85, -129], set: "air"}
+  - {at: [-94, 85, -129], set: "air"}
+  # Cabane de Hagrid
+  - {at: [-62, 74, 55], set: "air"}
+  - {at: [-62, 75, 55], set: "air"}
+  - {at: [-61, 74, 55], set: "air"}
+  - {at: [-64, 74, 60], set: "air"}
+  - {at: [-63, 74, 60], set: "air"}
+  # Gare de Pre-au-Lard
+  - {at: [-92, 108, -293], set: "stone_brick_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"}
+  - {at: [-89, 108, -298], set: "air"}
+  - {at: [-96, 109, -285], set: "air"}
+  - {at: [-107, 109, -285], set: "air"}
+  # Cimetiere et chapelle
+  - {at: [-139, 90, 125], set: "air"}
+  - {at: [-137, 90, 125], set: "air"}
+  - {at: [-139, 90, 129], set: "air"}
+  - {at: [-137, 90, 129], set: "air"}
+  # Coin de nature 00 (SO, champ, x -165, z 358)
+  - {at: [-163, 89, 359], set: "air"}
+  - {at: [-162, 89, 360], set: "air"}
+  # Coin de nature 01 (SO, tombes, x -100, z 437)
+  - {at: [-99, 97, 439], set: "air"}
+  # Coin de nature 07 (NO, mineur, x -80, z -13)
+  - {at: [-80, 74, -13], set: "air"}
+  - {at: [-78, 74, -12], set: "air"}
+  - {at: [-79, 74, -16], set: "air"}
+  # Coin de nature 11 (SO, champ, x -232, z 301)
+  - {at: [-230, 88, 302], set: "air"}
+  # Coin de nature 15 (SO, charrette, x -300, z 113)
+  - {at: [-300, 85, 113], set: "air"}
+  - {at: [-302, 85, 112], set: "air"}
+  - {at: [-298, 86, 115], set: "air"}
+  # Coin de nature 20 (NO, bucheron, x -57, z -82)
+  - {at: [-59, 74, -81], set: "air"}
+  # Coin de nature 21 (SO, camp, x -359, z 197)
+  - {at: [-356, 97, 200], set: "air"}
+  # Coin de nature 23 (SE, camp, x 82, z 3)
+  - {at: [83, 74, 0], set: "air"}
+  - {at: [79, 74, 2], set: "air"}
+  - {at: [84, 74, 4], set: "air"}
+  # Coin de nature 31 (NE, ruines, x 70, z -81)
+  - {at: [72, 77, -83], set: "air"}
+  - {at: [68, 76, -80], set: "air"}
+  # Coin de nature 32 (NE, tombes, x 138, z -437)
+  - {at: [138, 95, -438], set: "air"}
+  - {at: [136, 95, -438], set: "air"}
+  # Coin de nature 34 (SE, halte, x 132, z 40)
+  - {at: [132, 68, 40], set: "air"}
+  # Coin de nature 35 (NE, charrette, x 306, z -85)
+  - {at: [306, 82, -85], set: "air"}
+  - {at: [304, 82, -84], set: "air"}
+  # Coin de nature 36 (SE, pecheur, x 4, z 417)
+  - {at: [2, 89, 418], set: "air"}
+  - {at: [7, 89, 418], set: "air"}
+  # Coin de nature 38 (SE, camp, x 392, z 98)
+  - {at: [392, 69, 98], set: "air"}
+place:
+  # Pre-au-Lard
+  - {type: lustre, block: [-126, 88, -152], yaw: 0}
+  - {type: cheminee, block: [-124, 85, -157], yaw: 0}
+  - {type: etagere_murale, block: [-132, 86, -157], yaw: 0}
+  - {type: etagere_murale, block: [-129, 86, -157], yaw: 0}
+  - {type: fut_biere, block: [-121, 85, -156], yaw: 0}
+  - {type: chopes, pos: [-128.500, 86.500, -155.500], yaw: 0}
+  - {type: chopes, pos: [-123.500, 86.500, -155.500], yaw: 0}
+  - {type: table, block: [-132, 85, -152], yaw: 0}
+  - {type: chaise, block: [-132, 85, -151], yaw: 180}
+  - {type: chaise, block: [-132, 85, -153], yaw: 0}
+  - {type: chaise, block: [-133, 85, -152], yaw: -90}
+  - {type: chaise, block: [-131, 85, -152], yaw: 90}
+  - {type: chopes, pos: [-131.500, 86.000, -151.500], yaw: 0}
+  - {type: table_ronde, block: [-131, 85, -148], yaw: 0}
+  - {type: tabouret, block: [-131, 85, -149], yaw: 0}
+  - {type: tabouret, block: [-131, 85, -147], yaw: 180}
+  - {type: tabouret, block: [-132, 85, -148], yaw: -90}
+  - {type: tabouret, block: [-130, 85, -148], yaw: 90}
+  - {type: bougeoir, pos: [-130.500, 86.000, -147.500], yaw: 0}
+  - {type: table_longue, block: [-121, 85, -151], yaw: 0}
+  - {type: banc, block: [-121, 85, -152], yaw: 0}
+  - {type: banc, block: [-122, 85, -150], yaw: 180}
+  - {type: chopes, pos: [-120.500, 86.000, -150.500], yaw: 0}
+  - {type: table, block: [-120, 85, -147], yaw: 0}
+  - {type: chaise, block: [-121, 85, -147], yaw: -90}
+  - {type: chaise, block: [-119, 85, -147], yaw: 90}
+  - {type: bougeoir, pos: [-119.500, 86.000, -146.500], yaw: 0}
+  - {type: porte_manteau, block: [-124, 85, -146], yaw: 180}
+  - {type: tonneau, block: [-135, 85, -146], yaw: 0}
+  - {type: tonneau, block: [-135, 85, -147], yaw: 0}
+  - {type: trophee_cerf, block: [-135, 87, -151], yaw: -90}
+  - {type: tableau, block: [-117, 87, -151], yaw: 90}
+  - {type: lit, block: [-135, 90, -153], yaw: -90}
+  - {type: chevet, block: [-135, 90, -152], yaw: -90}
+  - {type: lit_vert, block: [-135, 90, -149], yaw: -90}
+  - {type: chevet, block: [-135, 90, -148], yaw: -90}
+  - {type: lit_bleu, block: [-117, 90, -153], yaw: 90}
+  - {type: chevet, block: [-117, 90, -152], yaw: 90}
+  - {type: lit_jaune, block: [-117, 90, -149], yaw: 90}
+  - {type: chevet, block: [-117, 90, -148], yaw: 90}
+  - {type: armoire, block: [-123, 90, -157], yaw: 0}
+  - {type: commode, block: [-131, 90, -157], yaw: 0}
+  - {type: miroir, block: [-132, 90, -157], yaw: 0}
+  - {type: tapis_rouge, pos: [-125.000, 90.000, -150.500], yaw: 0}
+  - {type: table_basse, block: [-126, 90, -147], yaw: 0}
+  - {type: fauteuil, block: [-128, 90, -147], yaw: -90}
+  - {type: fauteuil, block: [-124, 90, -147], yaw: 90}
+  - {type: malle, block: [-121, 90, -146], yaw: 180}
+  - {type: baignoire, block: [-119, 90, -157], yaw: 0}
+  - {type: baquet, block: [-121, 90, -157], yaw: 0}
+  - {type: presentoir_bonbons, block: [-109, 85, -132], yaw: 0}
+  - {type: presentoir_bonbons, block: [-107, 85, -132], yaw: 0}
+  - {type: presentoir_bonbons, block: [-105, 85, -132], yaw: 0}
+  - {type: presentoir_bonbons, block: [-110, 85, -122], yaw: 180}
+  - {type: presentoir_bonbons, block: [-108, 85, -122], yaw: 180}
+  - {type: bocaux_bonbons, block: [-109, 86, -128], yaw: 0}
+  - {type: bocaux_bonbons, block: [-106, 86, -128], yaw: 0}
+  - {type: tabouret, block: [-107, 85, -129], yaw: 0}
+  - {type: tonneau, block: [-103, 85, -122], yaw: 0}
+  - {type: caisse, block: [-106, 85, -122], yaw: 0}
+  - {type: panier, block: [-111, 85, -125], yaw: 0}
+  - {type: plante, block: [-111, 85, -129], yaw: 0}
+  - {type: lit_jaune, block: [-103, 90, -127], yaw: 90}
+  - {type: chevet, block: [-103, 90, -126], yaw: 90}
+  - {type: armoire, block: [-107, 90, -132], yaw: 0}
+  - {type: fourneau, block: [-105, 90, -132], yaw: 0}
+  - {type: table, block: [-109, 90, -125], yaw: 0}
+  - {type: chaise, block: [-109, 90, -124], yaw: 180}
+  - {type: bocaux_bonbons, pos: [-108.500, 91.000, -124.500], yaw: 0}
+  - {type: caisses_pile, block: [-103, 90, -122], yaw: 0}
+  - {type: sacs, block: [-104, 90, -122], yaw: 0}
+  - {type: caisse, block: [-106, 90, -122], yaw: 0}
+  - {type: etagere_farces, block: [-147, 85, -132], yaw: 0}
+  - {type: etagere_farces, block: [-145, 85, -132], yaw: 0}
+  - {type: etagere_farces, block: [-143, 85, -132], yaw: 0}
+  - {type: etagere_farces, block: [-146, 85, -122], yaw: 180}
+  - {type: etagere_farces, block: [-144, 85, -122], yaw: 180}
+  - {type: etagere_farces, block: [-142, 85, -122], yaw: 180}
+  - {type: comptoir, block: [-145, 85, -127], yaw: -90}
+  - {type: tabouret, block: [-146, 85, -126], yaw: -90}
+  - {type: caisse, block: [-149, 85, -130], yaw: 0}
+  - {type: tonneau, block: [-149, 85, -126], yaw: 0}
+  - {type: caisses_pile, block: [-149, 85, -123], yaw: 0}
+  - {type: citrouille, block: [-141, 85, -123], yaw: 180}
+  - {type: bureau, block: [-144, 90, -132], yaw: 0}
+  - {type: chaise, block: [-144, 90, -131], yaw: 180}
+  - {type: lit_vert, block: [-149, 90, -123], yaw: -90}
+  - {type: chevet, block: [-149, 90, -124], yaw: -90}
+  - {type: malle, block: [-141, 90, -129], yaw: 90}
+  - {type: caisses_pile, block: [-141, 90, -124], yaw: 0}
+  - {type: etagere_farces, block: [-147, 90, -122], yaw: 180}
+  - {type: boule_cristal, block: [-141, 90, -132], yaw: 0}
+  - {type: soufflet, block: [-147, 85, -112], yaw: 0}
+  - {type: etabli_forgeron, block: [-143, 85, -112], yaw: 0}
+  - {type: ratelier_armes, block: [-140, 85, -112], yaw: 90}
+  - {type: armure, block: [-140, 85, -106], yaw: 90}
+  - {type: sacs, block: [-146, 85, -105], yaw: 180}
+  - {type: bouclier_mural, block: [-142, 87, -105], yaw: 180}
+  - {type: brasero, block: [-144, 85, -108], yaw: 0}
+  - {type: tonneau, block: [-148, 85, -105], yaw: 0}
+  - {type: bibliotheque, block: [-109, 85, -112], yaw: 0}
+  - {type: bibliotheque, block: [-108, 85, -112], yaw: 0}
+  - {type: bibliotheque, block: [-106, 85, -112], yaw: 0}
+  - {type: bibliotheque, block: [-105, 85, -112], yaw: 0}
+  - {type: bureau, block: [-110, 85, -106], yaw: 90}
+  - {type: chaise, block: [-109, 85, -106], yaw: 90}
+  - {type: fauteuil, block: [-106, 85, -109], yaw: 90}
+  - {type: pile_livres, block: [-106, 85, -105], yaw: 0}
+  - {type: pile_livres, block: [-111, 85, -110], yaw: 0}
+  - {type: globe, block: [-104, 85, -111], yaw: 0}
+  - {type: plante, block: [-112, 85, -103], yaw: 0}
+  - {type: chandelier, block: [-105, 85, -105], yaw: 0}
+  - {type: table_potions, block: [-107, 90, -112], yaw: 0}
+  - {type: boule_cristal, block: [-111, 90, -111], yaw: 0}
+  - {type: telescope, block: [-105, 90, -111], yaw: -90}
+  - {type: pile_livres, block: [-106, 90, -103], yaw: 0}
+  - {type: lutrin, block: [-110, 90, -103], yaw: 180}
+  - {type: sablier, block: [-104, 90, -103], yaw: 0}
+  - {type: plan_travail, block: [-155, 85, -147], yaw: 180}
+  - {type: garde_manger, block: [-158, 85, -147], yaw: 180}
+  - {type: seau, block: [-153, 85, -147], yaw: 180}
+  - {type: table, block: [-155, 85, -151], yaw: 0}
+  - {type: chaise, block: [-155, 85, -152], yaw: 0}
+  - {type: chaise, block: [-155, 85, -150], yaw: 180}
+  - {type: chaise, block: [-156, 85, -151], yaw: -90}
+  - {type: chaise, block: [-154, 85, -151], yaw: 90}
+  - {type: bougeoir, pos: [-154.500, 86.000, -150.500], yaw: 0}
+  - {type: cheminee, block: [-158, 85, -150], yaw: -90}
+  - {type: fauteuil, block: [-156, 85, -149], yaw: 90}
+  - {type: porte_manteau, block: [-152, 85, -152], yaw: 90}
+  - {type: lit, block: [-152, 85, -154], yaw: 90}
+  - {type: chevet, block: [-154, 85, -154], yaw: 0}
+  - {type: armoire, block: [-152, 85, -153], yaw: 90}
+  - {type: etagere_murale, block: [-156, 86, -154], yaw: 0}
+  - {type: balai, block: [-155, 85, -154], yaw: 0}
+  - {type: plan_travail, block: [-97, 85, -147], yaw: 180}
+  - {type: garde_manger, block: [-94, 85, -147], yaw: 180}
+  - {type: seau, block: [-97, 85, -148], yaw: 180}
+  - {type: table_ronde, block: [-97, 85, -151], yaw: 0}
+  - {type: tabouret, block: [-97, 85, -152], yaw: 0}
+  - {type: tabouret, block: [-97, 85, -150], yaw: 180}
+  - {type: tabouret, block: [-98, 85, -151], yaw: -90}
+  - {type: tabouret, block: [-96, 85, -151], yaw: 90}
+  - {type: bougeoir, pos: [-96.500, 86.000, -150.500], yaw: 0}
+  - {type: cheminee, block: [-94, 85, -149], yaw: 90}
+  - {type: fauteuil, block: [-96, 85, -149], yaw: -90}
+  - {type: porte_manteau, block: [-100, 85, -152], yaw: -90}
+  - {type: lit_bleu, block: [-94, 85, -154], yaw: 90}
+  - {type: chevet, block: [-96, 85, -154], yaw: 0}
+  - {type: armoire, block: [-94, 85, -153], yaw: 90}
+  - {type: etagere_murale, block: [-98, 86, -154], yaw: 0}
+  - {type: cage_hibou, block: [-98, 85, -148], yaw: 180}
+  - {type: plan_travail, block: [-160, 85, -123], yaw: 180}
+  - {type: garde_manger, block: [-163, 85, -123], yaw: 180}
+  - {type: seau, block: [-160, 85, -124], yaw: 180}
+  - {type: table, block: [-161, 85, -127], yaw: 0}
+  - {type: chaise, block: [-161, 85, -128], yaw: 0}
+  - {type: chaise, block: [-161, 85, -126], yaw: 180}
+  - {type: chaise, block: [-162, 85, -127], yaw: -90}
+  - {type: chaise, block: [-160, 85, -127], yaw: 90}
+  - {type: bougeoir, pos: [-160.500, 86.000, -126.500], yaw: 0}
+  - {type: cheminee, block: [-163, 85, -126], yaw: -90}
+  - {type: fauteuil, block: [-161, 85, -125], yaw: 90}
+  - {type: porte_manteau, block: [-158, 85, -128], yaw: 90}
+  - {type: lit_vert, block: [-158, 85, -130], yaw: 90}
+  - {type: chevet, block: [-160, 85, -130], yaw: 0}
+  - {type: armoire, block: [-158, 85, -129], yaw: 90}
+  - {type: etagere_murale, block: [-161, 86, -130], yaw: 0}
+  - {type: plante, block: [-159, 85, -124], yaw: 180}
+  - {type: plan_travail, block: [-92, 85, -123], yaw: 180}
+  - {type: garde_manger, block: [-90, 85, -123], yaw: 180}
+  - {type: seau, block: [-92, 85, -124], yaw: 180}
+  - {type: table_ronde, block: [-93, 85, -127], yaw: 0}
+  - {type: tabouret, block: [-93, 85, -128], yaw: 0}
+  - {type: tabouret, block: [-93, 85, -126], yaw: 180}
+  - {type: tabouret, block: [-94, 85, -127], yaw: -90}
+  - {type: tabouret, block: [-92, 85, -127], yaw: 90}
+  - {type: bougeoir, pos: [-92.500, 86.000, -126.500], yaw: 0}
+  - {type: cheminee, block: [-90, 85, -125], yaw: 90}
+  - {type: fauteuil, block: [-92, 85, -125], yaw: -90}
+  - {type: porte_manteau, block: [-95, 85, -128], yaw: -90}
+  - {type: lit_jaune, block: [-90, 85, -130], yaw: 90}
+  - {type: chevet, block: [-92, 85, -130], yaw: 0}
+  - {type: armoire, block: [-90, 85, -129], yaw: 90}
+  - {type: etagere_murale, block: [-93, 86, -130], yaw: 0}
+  - {type: pile_livres, block: [-94, 85, -125], yaw: 180}
+  - {type: comptoir, block: [-127, 85, -96], yaw: 180}
+  - {type: tabouret, block: [-126, 85, -95], yaw: 180}
+  - {type: casiers_poste, block: [-123, 85, -96], yaw: 90}
+  - {type: casiers_poste, block: [-123, 85, -94], yaw: 90}
+  - {type: sac_postal, block: [-128, 85, -93], yaw: 0}
+  - {type: sac_postal, block: [-127, 85, -92], yaw: 0}
+  - {type: perchoir_hiboux, block: [-127, 91, -97], yaw: 0}
+  - {type: perchoir_hiboux, block: [-124, 91, -94], yaw: 180}
+  - {type: perchoir_hiboux, block: [-126, 91, -93], yaw: 180}
+  - {type: perchoir_hiboux, block: [-127, 97, -93], yaw: 180}
+  - {type: perchoir_hiboux, block: [-125, 97, -97], yaw: 0}
+  - {type: perchoir_hiboux, block: [-124, 103, -95], yaw: 0}
+  - {type: perchoir_hiboux, block: [-127, 103, -93], yaw: 180}
+  - {type: casiers_poste, block: [-123, 91, -95], yaw: 90}
+  - {type: cage_hibou, block: [-125, 91, -97], yaw: 0}
+  - {type: sac_postal, block: [-124, 97, -96], yaw: 0}
+  - {type: banc_pierre, block: [-125, 85, -132], yaw: 0}
+  - {type: banc_pierre, block: [-127, 85, -120], yaw: 180}
+  - {type: banc_pierre, block: [-132, 85, -127], yaw: -90}
+  - {type: banc_pierre, block: [-120, 85, -126], yaw: 90}
+  - {type: etal_marche, block: [-131, 85, -134], yaw: 0}
+  - {type: etal_marche, block: [-121, 85, -118], yaw: 180}
+  - {type: charrette, block: [-133, 85, -120], yaw: -90}
+  - {type: caisses_pile, block: [-119, 85, -133], yaw: 0}
+  - {type: tonneau, block: [-120, 85, -134], yaw: 0}
+  - {type: botte_foin, block: [-134, 85, -121], yaw: 0}
+  - {type: panneau, block: [-123, 85, -136], yaw: 0}
+  - {type: puits, block: [-136, 85, -138], yaw: 0}
+  - {type: tas_buches, block: [-143, 85, -103], yaw: 0}
+  - {type: brouette, block: [-138, 85, -111], yaw: 0}
+  - {type: banc, block: [-122, 85, -144], yaw: 0}
+  - {type: banc, block: [-129, 85, -144], yaw: 0}
+  # Cabane de Hagrid
+  - {type: table_ronde, block: [-62, 74, 55], yaw: 0}
+  - {type: fauteuil, block: [-61, 74, 55], yaw: 90}
+  - {type: tabouret, block: [-63, 74, 55], yaw: -90}
+  - {type: chopes, pos: [-61.500, 75.000, 55.500], yaw: 0}
+  - {type: chaudron_fumant, block: [-59, 74, 55], yaw: 0}
+  - {type: lit, block: [-65, 74, 60], yaw: -90}
+  - {type: chevet, block: [-65, 74, 61], yaw: -90}
+  - {type: sacs, block: [-58, 74, 58], yaw: 0}
+  - {type: tonneau, block: [-66, 74, 58], yaw: 0}
+  - {type: porte_manteau, block: [-61, 74, 62], yaw: 180}
+  - {type: panier, block: [-60, 74, 59], yaw: 0}
+  - {type: niche_chien, block: [-60, 74, 65], yaw: 0}
+  - {type: seau, block: [-63, 79, 64], yaw: 0}
+  - {type: citrouille_geante, block: [-52, 74, 55], yaw: 0}
+  - {type: citrouille_geante, block: [-51, 74, 60], yaw: 0}
+  - {type: brouette, block: [-53, 74, 61], yaw: 90}
+  # Cabane hurlante
+  - {type: table, pos: [-250.500, 97.000, -91.500], yaw: 20}
+  - {type: chaise, pos: [-249.500, 97.000, -90.500], yaw: 115}
+  - {type: fauteuil, pos: [-253.500, 97.000, -89.500], yaw: 200}
+  - {type: horloge, block: [-249, 97, -93], yaw: 90}
+  - {type: tableau, block: [-252, 99, -95], yaw: 0}
+  - {type: caisse, block: [-255, 97, -95], yaw: 0}
+  - {type: miroir, block: [-255, 97, -92], yaw: -90}
+  - {type: toiles, block: [-249, 97, -89], yaw: 90}
+  - {type: toiles, block: [-255, 97, -89], yaw: 180}
+  - {type: ossements, block: [-253, 97, -95], yaw: 0}
+  - {type: lit_baldaquin, block: [-248, 102, -94], yaw: 90}
+  - {type: chevet, block: [-248, 102, -95], yaw: 90}
+  - {type: armoire_ouverte, block: [-251, 102, -95], yaw: 0}
+  - {type: chaise, pos: [-251.500, 102.000, -90.500], yaw: 135}
+  - {type: malle, block: [-254, 102, -91], yaw: -90}
+  - {type: tapis_vert, pos: [-250.500, 102.000, -91.500], yaw: 15}
+  - {type: toiles, block: [-254, 102, -89], yaw: 180}
+  - {type: toiles, block: [-248, 102, -91], yaw: 90}
+  - {type: bureau, block: [-250, 107, -94], yaw: 0}
+  - {type: chaise, pos: [-249.500, 107.000, -92.500], yaw: 160}
+  - {type: crane, pos: [-250.500, 108.390, -93.500], yaw: 0}
+  - {type: bibliotheque, block: [-248, 107, -92], yaw: 90}
+  - {type: pile_livres, block: [-248, 107, -88], yaw: 0}
+  - {type: fauteuil, pos: [-252.500, 107.000, -88.500], yaw: 30}
+  - {type: toiles, block: [-254, 107, -88], yaw: 180}
+  - {type: caisse, pos: [-251.500, 112.000, -91.500], yaw: 25}
+  - {type: malle, block: [-253, 112, -89], yaw: 180}
+  - {type: ossements, block: [-250, 112, -91], yaw: 0}
+  - {type: sacs, block: [-248, 112, -93], yaw: 0}
+  # Maison des Gaunt
+  - {type: cheminee, block: [-240, 93, 219], yaw: 0}
+  - {type: fauteuil, block: [-241, 93, 221], yaw: 180}
+  - {type: tapis_vert, block: [-243, 93, 222], yaw: 0}
+  - {type: table, block: [-240, 93, 223], yaw: 0}
+  - {type: chaise, block: [-241, 93, 223], yaw: -90}
+  - {type: tabouret, block: [-239, 93, 223], yaw: 90}
+  - {type: crane, pos: [-239.500, 94.000, 223.500], yaw: 0}
+  - {type: lit_vert, block: [-246, 93, 223], yaw: -90}
+  - {type: etagere_potions, block: [-238, 93, 221], yaw: 90}
+  - {type: toiles, block: [-238, 93, 219], yaw: 0}
+  - {type: ossements, block: [-246, 93, 221], yaw: 0}
+  - {type: caisse, block: [-244, 93, 219], yaw: 0}
+  - {type: puits, block: [-233, 93, 220], yaw: 0}
+  - {type: pierre_tombale, block: [-251, 93, 225], yaw: -90}
+  - {type: brouette, pos: [-233.500, 93.000, 227.500], yaw: 40}
+  # Gare de Pre-au-Lard
+  - {type: banc_dossier, block: [-99, 108, -298], yaw: -90}
+  - {type: valises, block: [-97, 108, -301], yaw: 0}
+  - {type: plante, block: [-99, 108, -295], yaw: 0}
+  - {type: banc_dossier, block: [-95, 108, -297], yaw: 90}
+  - {type: comptoir, block: [-87, 108, -296], yaw: 0}
+  - {type: tabouret, block: [-87, 108, -297], yaw: 0}
+  - {type: casiers_poste, block: [-85, 108, -299], yaw: 90}
+  - {type: valises, block: [-85, 108, -295], yaw: 0}
+  - {type: horloge, block: [-89, 108, -301], yaw: 0}
+  - {type: banc_dossier, block: [-87, 109, -293], yaw: 0}
+  - {type: banc_dossier, block: [-96, 109, -293], yaw: 0}
+  - {type: chariot_bagages, block: [-100, 109, -290], yaw: -90}
+  - {type: chariot_bagages, block: [-82, 109, -291], yaw: 90}
+  - {type: valises, block: [-90, 109, -289], yaw: 0}
+  - {type: caisses_pile, block: [-109, 109, -292], yaw: 0}
+  - {type: tonneau, block: [-108, 109, -292], yaw: 0}
+  - {type: sac_postal, block: [-75, 109, -292], yaw: 0}
+  - {type: panneau, block: [-77, 109, -292], yaw: 0}
+  - {type: banquette_train, block: [-95, 109, -285], yaw: 0}
+  - {type: banquette_train, block: [-91, 109, -285], yaw: 180}
+  - {type: banquette_train, block: [-106, 109, -285], yaw: 0}
+  - {type: banquette_train, block: [-102, 109, -285], yaw: 180}
+  # Cabanes sur pilotis
+  - {type: hamac, block: [122, 69, 128], yaw: 0}
+  - {type: tonneau, block: [124, 69, 126], yaw: 0}
+  - {type: tabouret, block: [125, 69, 129], yaw: 90}
+  - {type: casier_peche, block: [125, 69, 127], yaw: 0}
+  - {type: lit, block: [140, 69, 136], yaw: 90}
+  - {type: caisse, block: [137, 69, 136], yaw: 0}
+  - {type: table, block: [140, 69, 134], yaw: 0}
+  - {type: tabouret, block: [139, 69, 134], yaw: -90}
+  - {type: lanterne, pos: [140.500, 70.000, 134.500], yaw: 0}
+  - {type: hamac, block: [130, 69, 146], yaw: 0}
+  - {type: tonneau, block: [127, 69, 148], yaw: 0}
+  - {type: casier_peche, block: [128, 69, 148], yaw: 0}
+  - {type: sacs, block: [127, 69, 147], yaw: 0}
+  - {type: filet_peche, block: [127, 69, 124], yaw: 0}
+  - {type: casier_peche, block: [128, 69, 128], yaw: 0}
+  - {type: tonneau, block: [120, 69, 132], yaw: 0}
+  - {type: tonneau_couche, block: [142, 69, 131], yaw: 0}
+  - {type: etendoir, block: [139, 69, 138], yaw: 0}
+  - {type: tabouret, block: [143, 69, 135], yaw: -90}
+  - {type: casier_peche, block: [135, 69, 138], yaw: 0}
+  - {type: filet_peche, block: [131, 69, 151], yaw: 180}
+  - {type: casier_peche, block: [124, 69, 150], yaw: 0}
+  - {type: caisses_pile, block: [133, 69, 143], yaw: 0}
+  - {type: barque, pos: [131.500, 66.650, 126.500], yaw: 0}
+  - {type: barque, pos: [123.500, 66.650, 147.500], yaw: -90}
+  # Mine des gobelins
+  - {type: bureau, block: [-123, 85, 288], yaw: 180}
+  - {type: chaise, block: [-123, 85, 287], yaw: 0}
+  - {type: pioches, block: [-125, 85, 288], yaw: 0}
+  - {type: caisse, block: [-121, 85, 286], yaw: 0}
+  - {type: etagere_murale, block: [-123, 86, 284], yaw: 0}
+  - {type: wagonnet, block: [-132, 85, 298], yaw: 0}
+  - {type: pioches, block: [-129, 85, 295], yaw: 0}
+  - {type: caisses_pile, block: [-128, 85, 289], yaw: 0}
+  - {type: tas_buches, block: [-127, 85, 294], yaw: 0}
+  - {type: brouette, block: [-135, 85, 297], yaw: -90}
+  - {type: tonneau, block: [-137, 85, 288], yaw: 0}
+  - {type: wagonnet, block: [-121, 43, 292], yaw: -90}
+  - {type: wagonnet, block: [-150, 43, 292], yaw: -90}
+  - {type: wagonnet, block: [-110, 43, 283], yaw: 0}
+  - {type: pioches, block: [-125, 43, 293], yaw: 0}
+  - {type: pioches, block: [-159, 43, 291], yaw: 0}
+  - {type: pioches, block: [-109, 43, 302], yaw: 0}
+  - {type: pioches, block: [-153, 43, 309], yaw: 0}
+  - {type: pioches, block: [-131, 43, 307], yaw: 0}
+  - {type: caisses_pile, block: [-153, 43, 278], yaw: 0}
+  - {type: caisses_pile, block: [-117, 43, 291], yaw: 0}
+  - {type: caisses_pile, block: [-133, 43, 273], yaw: 0}
+  - {type: tonneau, block: [-101, 43, 293], yaw: 0}
+  - {type: ossements, block: [-163, 43, 291], yaw: 0}
+  - {type: ossements, block: [-111, 43, 274], yaw: 0}
+  - {type: stalagmites, block: [-109, 43, 313], yaw: 0}
+  - {type: stalagmites, block: [-155, 43, 301], yaw: 0}
+  - {type: tas_or, block: [-132, 23, 322], yaw: 0}
+  - {type: tas_or, block: [-135, 23, 321], yaw: 0}
+  - {type: tas_or, block: [-129, 23, 317], yaw: 0}
+  - {type: tas_or, block: [-134, 23, 317], yaw: 0}
+  - {type: tas_or, block: [-129, 23, 322], yaw: 0}
+  - {type: armure, block: [-134, 23, 315], yaw: 0}
+  - {type: armure, block: [-130, 23, 315], yaw: 0}
+  - {type: wagonnet, block: [-132, 23, 304], yaw: 0}
+  - {type: pioches, block: [-131, 23, 299], yaw: 0}
+  # Cimetiere et chapelle
+  - {type: banc, block: [-139, 90, 125], yaw: -90}
+  - {type: banc, block: [-137, 90, 125], yaw: -90}
+  - {type: banc, block: [-139, 90, 128], yaw: -90}
+  - {type: banc, block: [-137, 90, 128], yaw: -90}
+  - {type: chandelier, block: [-136, 90, 125], yaw: 0}
+  - {type: chandelier, block: [-136, 90, 129], yaw: 0}
+  - {type: lutrin, block: [-136, 90, 127], yaw: 90}
+  - {type: candelabre_mural, block: [-138, 92, 124], yaw: 0}
+  - {type: candelabre_mural, block: [-138, 92, 130], yaw: 180}
+  - {type: cercueil, block: [-135, 82, 128], yaw: 90}
+  - {type: ossements, block: [-136, 82, 130], yaw: 0}
+  - {type: ossements, block: [-142, 82, 123], yaw: 0}
+  - {type: squelette_enchaine, block: [-134, 83, 126], yaw: 90}
+  - {type: chaines, block: [-140, 86, 127], yaw: 0}
+  - {type: cage_fer, block: [-134, 82, 123], yaw: 0}
+  - {type: toiles, block: [-142, 82, 131], yaw: 180}
+  - {type: banc_pierre, block: [-154, 90, 149], yaw: 180}
+  - {type: croix_tombe, block: [-160, 90, 136], yaw: 0}
+  - {type: croix_tombe, block: [-144, 90, 143], yaw: 0}
+  - {type: pierre_tombale, block: [-166, 90, 143], yaw: 0}
+  - {type: pierre_tombale, block: [-134, 90, 149], yaw: 0}
+  - {type: cercueil, block: [-136, 90, 138], yaw: 0}
+  - {type: pioches, block: [-135, 90, 140], yaw: 0}
+  - {type: brouette, block: [-134, 90, 137], yaw: 90}
+  # Chambre des Secrets
+  - {type: ossements, block: [10, 31, 90], yaw: 0}
+  - {type: squelette_enchaine, block: [9, 32, 92], yaw: -90}
+  - {type: toiles, block: [15, 31, 89], yaw: 0}
+  - {type: ossements, block: [13, 31, 103], yaw: 0}
+  - {type: ossements, block: [11, 31, 113], yaw: 0}
+  - {type: crane, block: [11, 31, 108], yaw: 0}
+  - {type: statue_serpent, block: [15, 31, 129], yaw: 90}
+  - {type: statue_serpent, block: [9, 31, 129], yaw: -90}
+  - {type: statue_serpent, block: [15, 31, 135], yaw: 90}
+  - {type: statue_serpent, block: [9, 31, 135], yaw: -90}
+  - {type: statue_serpent, block: [15, 31, 141], yaw: 90}
+  - {type: statue_serpent, block: [9, 31, 141], yaw: -90}
+  - {type: statue_serpent, block: [15, 31, 147], yaw: 90}
+  - {type: statue_serpent, block: [9, 31, 147], yaw: -90}
+  - {type: statue_serpent, block: [15, 31, 153], yaw: 90}
+  - {type: statue_serpent, block: [9, 31, 153], yaw: -90}
+  - {type: statue_serpent, block: [15, 31, 159], yaw: 90}
+  - {type: statue_serpent, block: [9, 31, 159], yaw: -90}
+  - {type: ossements, block: [4, 31, 131], yaw: 0}
+  - {type: ossements, block: [20, 31, 138], yaw: 0}
+  - {type: ossements, block: [12, 31, 156], yaw: 0}
+  - {type: ossements, block: [7, 31, 152], yaw: 0}
+  - {type: ossements, block: [17, 31, 127], yaw: 0}
+  - {type: ossements, block: [20, 31, 158], yaw: 0}
+  - {type: autel, pos: [12.000, 31.000, 160.500], yaw: 180}
+  - {type: torchere, block: [17, 31, 161], yaw: 0}
+  - {type: torchere, block: [7, 31, 161], yaw: 0}
+  - {type: cage_fer, block: [4, 31, 146], yaw: 0}
+  - {type: squelette_enchaine, block: [20, 32, 134], yaw: 90}
+  - {type: tas_or, block: [8, 31, 175], yaw: 0}
+  - {type: tas_or, block: [16, 31, 175], yaw: 0}
+  - {type: tas_or, block: [16, 31, 172], yaw: 0}
+  - {type: tas_or, block: [9, 31, 172], yaw: 0}
+  - {type: statue_serpent, block: [8, 31, 177], yaw: 180}
+  - {type: statue_serpent, block: [16, 31, 177], yaw: 180}
+  # Repaire d'Aragog
+  - {type: cocon, pos: [128.500, 49.000, -189.500], yaw: 86}
+  - {type: cocon, pos: [152.500, 49.000, -191.500], yaw: 232}
+  - {type: cocon, pos: [133.500, 49.000, -181.500], yaw: 359}
+  - {type: cocon, pos: [147.500, 49.000, -179.500], yaw: 179}
+  - {type: cocon, pos: [127.500, 49.000, -195.500], yaw: 343}
+  - {type: cocon, pos: [153.500, 49.000, -197.500], yaw: 203}
+  - {type: cocon, pos: [144.500, 49.000, -184.500], yaw: 13}
+  - {type: cocon, pos: [136.500, 49.000, -186.500], yaw: 55}
+  - {type: oeufs_araignee, block: [130, 49, -184], yaw: 0}
+  - {type: oeufs_araignee, block: [150, 49, -188], yaw: 0}
+  - {type: oeufs_araignee, block: [148, 49, -203], yaw: 0}
+  - {type: oeufs_araignee, block: [131, 49, -203], yaw: 0}
+  - {type: oeufs_araignee, block: [142, 49, -183], yaw: 0}
+  - {type: oeufs_araignee, block: [126, 49, -192], yaw: 0}
+  - {type: ossements, pos: [135.500, 49.000, -189.500], yaw: 105}
+  - {type: ossements, pos: [146.500, 49.000, -192.500], yaw: 307}
+  - {type: ossements, pos: [140.500, 49.000, -185.500], yaw: 38}
+  - {type: ossements, pos: [129.500, 49.000, -192.500], yaw: 126}
+  - {type: ossements, pos: [151.500, 49.000, -184.500], yaw: 268}
+  - {type: ossements, pos: [143.500, 49.000, -188.500], yaw: 176}
+  - {type: ossements, block: [137, 82, -138], yaw: 0}
+  - {type: cocon, block: [144, 83, -144], yaw: 0}
+  # Voiture des Weasley
+  - {type: valises, block: [86, 85, -253], yaw: 0}
+  - {type: cage_hibou, block: [87, 85, -255], yaw: 0}
+  - {type: malle, block: [85, 85, -252], yaw: 90}
+  # Clairiere des centaures
+  - {type: ratelier_armes, block: [288, 86, -162], yaw: -90}
+  - {type: tas_buches, block: [286, 86, -166], yaw: 0}
+  - {type: amphore, block: [273, 86, -169], yaw: 0}
+  - {type: amphore, block: [293, 87, -150], yaw: 0}
+  - {type: tonneau, block: [278, 87, -151], yaw: 0}
+  - {type: banc, block: [282, 86, -156], yaw: 180}
+  - {type: banc, block: [276, 86, -161], yaw: -90}
+  - {type: banc, pos: [287.500, 86.000, -157.500], yaw: 135}
+  # Passage du Saule Cogneur
+  - {type: caisses_pile, block: [71, 65, -72], yaw: 0}
+  - {type: tonneau, block: [71, 65, -67], yaw: 0}
+  - {type: sac_couchage, block: [66, 65, -67], yaw: 180}
+  - {type: ossements, block: [70, 65, -70], yaw: 0}
+  # Tombeau blanc
+  - {type: vase, block: [196, 73, 200], yaw: 0}
+  - {type: vase, block: [204, 73, 200], yaw: 0}
+  # Grotte inondee
+  - {type: amphore, block: [331, 49, 260], yaw: 0}
+  - {type: crane, block: [333, 49, 261], yaw: 0}
+  - {type: barque, pos: [326.500, 47.650, 264.500], yaw: -90}
+  # Epave de Durmstrang
+  - {type: ancre, pos: [187.500, 42.000, 242.500], yaw: 30}
+  - {type: amphore, block: [157, 44, 239], yaw: 0}
+  - {type: amphore, block: [160, 44, 237], yaw: 0}
+  - {type: tonneau_couche, block: [168, 43, 238], yaw: -90}
+  - {type: ossements, block: [174, 42, 239], yaw: 0}
+  - {type: hamac, block: [163, 43, 237], yaw: -90}
+  - {type: barre_navire, block: [151, 53, 238], yaw: -90}
+  # Village des etres de l'eau
+  - {type: amphore, block: [244, 42, 182], yaw: 0}
+  - {type: amphore, block: [236, 42, 174], yaw: 0}
+  - {type: amphore, block: [251, 42, 170], yaw: 0}
+  - {type: amphore, block: [233, 43, 186], yaw: 0}
+  - {type: ossements, block: [248, 50, 185], yaw: 0}
+  - {type: ancre, pos: [231.500, 42.000, 167.500], yaw: 60}
+  # Coin de nature 00 (SO, champ, x -165, z 358)
+  - {type: epouvantail, pos: [-164.500, 89.000, 358.500], yaw: 200}
+  - {type: botte_foin, block: [-163, 89, 359], yaw: 0}
+  - {type: botte_foin, block: [-162, 89, 360], yaw: 0}
+  - {type: brouette, pos: [-166.500, 96.000, 360.500], yaw: 70}
+  - {type: citrouille_geante, block: [-167, 89, 356], yaw: 0}
+  # Coin de nature 01 (SO, tombes, x -100, z 437)
+  - {type: croix_tombe, block: [-100, 97, 436], yaw: 0}
+  - {type: pierre_tombale, block: [-102, 97, 436], yaw: 0}
+  - {type: pierre_tombale, pos: [-97.500, 97.000, 436.500], yaw: 15}
+  - {type: ossements, block: [-99, 97, 439], yaw: 0}
+  # Coin de nature 02 (NO, camp, x -37, z -410)
+  - {type: feu_camp, block: [-37, 125, -410], yaw: 0}
+  - {type: tente, block: [-36, 125, -413], yaw: 0}
+  - {type: sac_couchage, block: [-40, 125, -411], yaw: -90}
+  - {type: tabouret, pos: [-34.500, 125.000, -408.500], yaw: 240}
+  - {type: tas_buches, block: [-34, 125, -407], yaw: 180}
+  # Coin de nature 03 (SO, puits, x -120, z 179)
+  - {type: puits, block: [-120, 88, 179], yaw: 0}
+  - {type: seau, block: [-119, 89, 180], yaw: 0}
+  - {type: abreuvoir, block: [-122, 88, 181], yaw: 180}
+  # Coin de nature 04 (NO, halte, x -214, z -384)
+  - {type: panneau, pos: [-213.500, 145.000, -383.500], yaw: 30}
+  - {type: banc_dossier, block: [-216, 145, -382], yaw: 180}
+  - {type: lanterne, block: [-212, 145, -382], yaw: 0}
+  # Coin de nature 05 (SO, charrette, x -280, z 274)
+  - {type: charrette, block: [-280, 97, 274], yaw: -90}
+  - {type: caisses_pile, block: [-282, 98, 275], yaw: 0}
+  - {type: tonneau, block: [-282, 98, 273], yaw: 0}
+  - {type: sacs, block: [-278, 97, 276], yaw: 0}
+  # Coin de nature 06 (NO, mineur, x -196, z -28)
+  - {type: wagonnet, pos: [-195.500, 86.000, -27.500], yaw: 80}
+  - {type: pioches, block: [-194, 86, -27], yaw: 0}
+  - {type: caisses_pile, block: [-198, 87, -29], yaw: 0}
+  - {type: stalagmites, block: [-195, 86, -31], yaw: 0}
+  # Coin de nature 07 (NO, mineur, x -80, z -13)
+  - {type: wagonnet, pos: [-79.500, 74.000, -12.500], yaw: 80}
+  - {type: pioches, block: [-78, 74, -12], yaw: 0}
+  - {type: caisses_pile, block: [-82, 74, -14], yaw: 0}
+  - {type: stalagmites, block: [-79, 74, -16], yaw: 0}
+  # Coin de nature 08 (SO, halte, x -101, z 103)
+  - {type: panneau, pos: [-100.500, 85.000, 103.500], yaw: 30}
+  - {type: banc_dossier, block: [-103, 85, 105], yaw: 180}
+  - {type: lanterne, block: [-99, 85, 105], yaw: 0}
+  # Coin de nature 09 (NO, charrette, x -256, z -63)
+  - {type: charrette, block: [-256, 92, -63], yaw: -90}
+  - {type: caisses_pile, block: [-258, 92, -62], yaw: 0}
+  - {type: tonneau, block: [-258, 92, -64], yaw: 0}
+  - {type: sacs, block: [-254, 92, -61], yaw: 0}
+  # Coin de nature 10 (SO, camp, x -173, z 294)
+  - {type: feu_camp, block: [-173, 84, 294], yaw: 0}
+  - {type: tente, block: [-172, 84, 291], yaw: 0}
+  - {type: sac_couchage, block: [-176, 84, 293], yaw: -90}
+  - {type: tabouret, pos: [-170.500, 84.000, 295.500], yaw: 240}
+  - {type: tas_buches, block: [-170, 84, 297], yaw: 180}
+  # Coin de nature 11 (SO, champ, x -232, z 301)
+  - {type: epouvantail, pos: [-231.500, 88.000, 301.500], yaw: 200}
+  - {type: botte_foin, block: [-230, 88, 302], yaw: 0}
+  - {type: botte_foin, block: [-229, 88, 303], yaw: 0}
+  - {type: brouette, pos: [-233.500, 89.000, 303.500], yaw: 70}
+  - {type: citrouille_geante, block: [-234, 88, 299], yaw: 0}
+  # Coin de nature 12 (SO, tombes, x -213, z 54)
+  - {type: croix_tombe, block: [-213, 85, 53], yaw: 0}
+  - {type: pierre_tombale, block: [-215, 85, 53], yaw: 0}
+  - {type: pierre_tombale, pos: [-210.500, 86.000, 53.500], yaw: 15}
+  - {type: ossements, block: [-212, 86, 56], yaw: 0}
+  # Coin de nature 13 (NO, ruines, x -228, z -192)
+  - {type: colonne, block: [-230, 111, -194], yaw: 0}
+  - {type: colonne, block: [-226, 110, -194], yaw: 0}
+  - {type: statue, block: [-228, 110, -194], yaw: 0}
+  - {type: gargouille, pos: [-225.500, 110.000, -190.500], yaw: 250}
+  - {type: amphore, block: [-230, 111, -191], yaw: 0}
+  # Coin de nature 14 (SO, puits, x -206, z 136)
+  - {type: puits, block: [-206, 93, 136], yaw: 0}
+  - {type: seau, block: [-205, 93, 137], yaw: 0}
+  - {type: abreuvoir, block: [-208, 93, 138], yaw: 180}
+  # Coin de nature 15 (SO, charrette, x -300, z 113)
+  - {type: charrette, block: [-300, 85, 113], yaw: -90}
+  - {type: caisses_pile, block: [-302, 86, 114], yaw: 0}
+  - {type: tonneau, block: [-302, 85, 112], yaw: 0}
+  - {type: sacs, block: [-298, 86, 115], yaw: 0}
+  # Coin de nature 16 (NO, camp, x -30, z -285)
+  - {type: feu_camp, block: [-30, 102, -285], yaw: 0}
+  - {type: tente, block: [-29, 103, -288], yaw: 0}
+  - {type: sac_couchage, block: [-33, 103, -286], yaw: -90}
+  - {type: tabouret, pos: [-27.500, 102.000, -283.500], yaw: 240}
+  - {type: tas_buches, block: [-27, 102, -282], yaw: 180}
+  # Coin de nature 17 (NO, halte, x -193, z -99)
+  - {type: panneau, pos: [-192.500, 92.000, -98.500], yaw: 30}
+  - {type: banc_dossier, block: [-195, 92, -97], yaw: 180}
+  - {type: lanterne, block: [-191, 92, -97], yaw: 0}
+  # Coin de nature 18 (SO, halte, x -311, z 26)
+  - {type: panneau, pos: [-310.500, 96.000, 26.500], yaw: 30}
+  - {type: banc_dossier, block: [-313, 96, 28], yaw: 180}
+  - {type: lanterne, block: [-309, 96, 28], yaw: 0}
+  # Coin de nature 19 (SE, pecheur, x 237, z 236)
+  - {type: barque, pos: [237.500, 70.000, 236.500], yaw: 20}
+  - {type: filet_peche, block: [239, 70, 233], yaw: 0}
+  - {type: casier_peche, block: [235, 70, 237], yaw: 0}
+  - {type: tonneau, block: [240, 70, 237], yaw: 0}
+  # Coin de nature 20 (NO, bucheron, x -57, z -82)
+  - {type: tas_buches, block: [-57, 74, -82], yaw: 0}
+  - {type: tas_buches, block: [-55, 74, -84], yaw: -90}
+  - {type: brouette, pos: [-58.500, 74.000, -80.500], yaw: 300}
+  - {type: tabouret, block: [-55, 74, -80], yaw: 0}
+  # Coin de nature 21 (SO, camp, x -359, z 197)
+  - {type: feu_camp, block: [-359, 98, 197], yaw: 0}
+  - {type: tente, block: [-358, 98, 194], yaw: 0}
+  - {type: sac_couchage, block: [-362, 98, 196], yaw: -90}
+  - {type: tabouret, pos: [-356.500, 97.000, 198.500], yaw: 240}
+  - {type: tas_buches, block: [-356, 97, 200], yaw: 180}
+  # Coin de nature 22 (NO, mineur, x -334, z -166)
+  - {type: wagonnet, pos: [-333.500, 132.000, -165.500], yaw: 80}
+  - {type: pioches, block: [-332, 132, -165], yaw: 0}
+  - {type: caisses_pile, block: [-336, 133, -167], yaw: 0}
+  - {type: stalagmites, block: [-333, 132, -169], yaw: 0}
+  # Coin de nature 23 (SE, camp, x 82, z 3)
+  - {type: feu_camp, block: [82, 74, 3], yaw: 0}
+  - {type: tente, block: [83, 74, 0], yaw: 0}
+  - {type: sac_couchage, block: [79, 74, 2], yaw: -90}
+  - {type: tabouret, pos: [84.500, 74.000, 4.500], yaw: 240}
+  - {type: tas_buches, block: [85, 75, 6], yaw: 180}
+  # Coin de nature 24 (NE, bucheron, x 224, z -46)
+  - {type: tas_buches, block: [224, 68, -46], yaw: 0}
+  - {type: tas_buches, block: [226, 68, -48], yaw: -90}
+  - {type: brouette, pos: [222.500, 68.000, -44.500], yaw: 300}
+  - {type: tabouret, block: [226, 68, -44], yaw: 0}
+  # Coin de nature 25 (SE, charrette, x 452, z 19)
+  - {type: charrette, block: [452, 69, 19], yaw: -90}
+  - {type: caisses_pile, block: [450, 69, 20], yaw: 0}
+  - {type: tonneau, block: [450, 69, 18], yaw: 0}
+  - {type: sacs, block: [454, 69, 21], yaw: 0}
+  # Coin de nature 26 (NO, charrette, x -136, z -444)
+  - {type: charrette, block: [-136, 143, -444], yaw: -90}
+  - {type: caisses_pile, block: [-138, 144, -443], yaw: 0}
+  - {type: tonneau, block: [-138, 143, -445], yaw: 0}
+  - {type: sacs, block: [-134, 143, -442], yaw: 0}
+  # Coin de nature 27 (NE, camp, x 250, z -351)
+  - {type: feu_camp, block: [250, 94, -351], yaw: 0}
+  - {type: tente, block: [251, 94, -354], yaw: 0}
+  - {type: sac_couchage, block: [247, 94, -352], yaw: -90}
+  - {type: tabouret, pos: [252.500, 94.000, -349.500], yaw: 240}
+  - {type: tas_buches, block: [253, 94, -348], yaw: 180}
+  # Coin de nature 28 (NO, ruines, x -215, z -324)
+  - {type: colonne, block: [-217, 132, -326], yaw: 0}
+  - {type: colonne, block: [-213, 132, -326], yaw: 0}
+  - {type: statue, block: [-215, 132, -326], yaw: 0}
+  - {type: gargouille, pos: [-212.500, 131.000, -322.500], yaw: 250}
+  - {type: amphore, block: [-217, 131, -323], yaw: 0}
+  # Coin de nature 29 (SE, puits, x 102, z 360)
+  - {type: puits, block: [102, 68, 360], yaw: 0}
+  - {type: seau, block: [103, 68, 361], yaw: 0}
+  - {type: abreuvoir, block: [100, 68, 362], yaw: 180}
+  # Coin de nature 30 (SE, pecheur, x 147, z 300)
+  - {type: barque, pos: [147.500, 70.000, 300.500], yaw: 20}
+  - {type: filet_peche, block: [149, 70, 297], yaw: 0}
+  - {type: casier_peche, block: [145, 70, 301], yaw: 0}
+  - {type: tonneau, block: [150, 70, 301], yaw: 0}
+  # Coin de nature 31 (NE, ruines, x 70, z -81)
+  - {type: colonne, block: [68, 77, -83], yaw: 0}
+  - {type: colonne, block: [72, 77, -83], yaw: 0}
+  - {type: statue, block: [70, 77, -83], yaw: 0}
+  - {type: gargouille, pos: [72.500, 76.000, -79.500], yaw: 250}
+  - {type: amphore, block: [68, 76, -80], yaw: 0}
+  # Coin de nature 32 (NE, tombes, x 138, z -437)
+  - {type: croix_tombe, block: [138, 95, -438], yaw: 0}
+  - {type: pierre_tombale, block: [136, 95, -438], yaw: 0}
+  - {type: pierre_tombale, pos: [140.500, 95.000, -437.500], yaw: 15}
+  - {type: ossements, block: [139, 95, -435], yaw: 0}
+  # Coin de nature 33 (NE, halte, x 35, z -290)
+  - {type: panneau, pos: [35.500, 98.000, -289.500], yaw: 30}
+  - {type: banc_dossier, block: [33, 98, -288], yaw: 180}
+  - {type: lanterne, block: [37, 98, -288], yaw: 0}
+  # Coin de nature 34 (SE, halte, x 132, z 40)
+  - {type: panneau, pos: [132.500, 68.000, 40.500], yaw: 30}
+  - {type: banc_dossier, block: [130, 68, 42], yaw: 180}
+  - {type: lanterne, block: [134, 68, 42], yaw: 0}
+  # Coin de nature 35 (NE, charrette, x 306, z -85)
+  - {type: charrette, block: [306, 82, -85], yaw: -90}
+  - {type: caisses_pile, block: [304, 82, -84], yaw: 0}
+  - {type: tonneau, block: [304, 82, -86], yaw: 0}
+  - {type: sacs, block: [308, 83, -83], yaw: 0}
+  # Coin de nature 36 (SE, pecheur, x 4, z 417)
+  - {type: barque, pos: [4.500, 89.000, 417.500], yaw: 20}
+  - {type: filet_peche, block: [6, 89, 414], yaw: 0}
+  - {type: casier_peche, block: [2, 89, 418], yaw: 0}
+  - {type: tonneau, block: [7, 89, 418], yaw: 0}
+  # Coin de nature 37 (NE, bucheron, x 184, z -406)
+  - {type: tas_buches, block: [184, 96, -406], yaw: 0}
+  - {type: tas_buches, block: [186, 96, -408], yaw: -90}
+  - {type: brouette, pos: [182.500, 96.000, -404.500], yaw: 300}
+  - {type: tabouret, block: [186, 96, -404], yaw: 0}
+  # Coin de nature 38 (SE, camp, x 392, z 98)
+  - {type: feu_camp, block: [392, 69, 98], yaw: 0}
+  - {type: tente, block: [393, 69, 95], yaw: 0}
+  - {type: sac_couchage, block: [389, 69, 97], yaw: -90}
+  - {type: tabouret, pos: [394.500, 70.000, 99.500], yaw: 240}
+  - {type: tas_buches, block: [395, 70, 101], yaw: 180}
+  # Coin de nature 39 (SE, charrette, x 40, z 202)
+  - {type: charrette, block: [40, 68, 202], yaw: -90}
+  - {type: caisses_pile, block: [38, 68, 203], yaw: 0}
+  - {type: tonneau, block: [38, 68, 201], yaw: 0}
+  - {type: sacs, block: [42, 68, 204], yaw: 0}
+  # Greniers de Pre-au-Lard
+  - {type: toiles, block: [-152, 90, -154], yaw: 0}
+  - {type: toiles, block: [-152, 90, -147], yaw: 90}
+  - {type: toiles, block: [-158, 90, -147], yaw: 180}
+  - {type: epouvantail, pos: [-154.500, 90.000, -148.500], yaw: 238}
+  - {type: cadeaux, pos: [-157.500, 90.000, -150.500], yaw: 71}
+  - {type: amphore, pos: [-156.500, 90.000, -150.500], yaw: 163}
+  - {type: paravent, pos: [-155.500, 90.000, -148.500], yaw: 104}
+  - {type: chandelier_eteint, pos: [-155.500, 90.000, -147.500], yaw: 307}
+  - {type: sacs, pos: [-155.500, 90.000, -153.500], yaw: 33}
+  - {type: amphore, pos: [-155.500, 90.000, -150.500], yaw: 256}
+  - {type: cage_hibou, pos: [-156.500, 90.000, -147.500], yaw: 307}
+  - {type: valises, pos: [-154.500, 90.000, -149.500], yaw: 215}
+  - {type: toiles, block: [-94, 90, -154], yaw: 0}
+  - {type: toiles, block: [-94, 90, -147], yaw: 90}
+  - {type: toiles, block: [-100, 90, -147], yaw: 180}
+  - {type: horloge, pos: [-95.500, 90.000, -149.500], yaw: 149}
+  - {type: valises, pos: [-97.500, 90.000, -149.500], yaw: 33}
+  - {type: sacs, pos: [-94.500, 90.000, -148.500], yaw: 128}
+  - {type: malle, pos: [-95.500, 90.000, -146.500], yaw: 281}
+  - {type: caisse, pos: [-94.500, 90.000, -151.500], yaw: 163}
+  - {type: cage_hibou, pos: [-97.500, 90.000, -148.500], yaw: 163}
+  - {type: tabouret, pos: [-95.500, 90.000, -150.500], yaw: 281}
+  - {type: miroir, pos: [-93.500, 90.000, -151.500], yaw: 256}
+  - {type: botte_foin, pos: [-94.500, 90.000, -149.500], yaw: 104}
+  - {type: toiles, block: [-158, 90, -130], yaw: 0}
+  - {type: toiles, block: [-158, 90, -123], yaw: 90}
+  - {type: toiles, block: [-163, 90, -123], yaw: 180}
+  - {type: porte_manteau, pos: [-159.500, 90.000, -123.500], yaw: 163}
+  - {type: botte_foin, pos: [-160.500, 90.000, -129.500], yaw: 33}
+  - {type: tabouret, pos: [-159.500, 90.000, -126.500], yaw: 163}
+  - {type: caisses_pile, pos: [-158.500, 90.000, -128.500], yaw: 307}
+  - {type: baquet, pos: [-161.500, 90.000, -124.500], yaw: 104}
+  - {type: pile_livres, pos: [-162.500, 90.000, -125.500], yaw: 71}
+  - {type: amphore, pos: [-161.500, 90.000, -122.500], yaw: 256}
+  - {type: malle_ouverte, pos: [-162.500, 90.000, -123.500], yaw: 52}
+  - {type: toiles, block: [-90, 90, -130], yaw: 0}
+  - {type: toiles, block: [-90, 90, -123], yaw: 90}
+  - {type: toiles, block: [-95, 90, -123], yaw: 180}
+  - {type: armure, pos: [-89.500, 90.000, -127.500], yaw: 128}
+  - {type: pile_livres, pos: [-89.500, 90.000, -126.500], yaw: 307}
+  - {type: paravent, pos: [-89.500, 90.000, -124.500], yaw: 104}
+  - {type: tabouret, pos: [-89.500, 90.000, -123.500], yaw: 128}
+  - {type: miroir, pos: [-90.500, 90.000, -124.500], yaw: 281}
+  - {type: botte_foin, pos: [-91.500, 90.000, -124.500], yaw: 8}
+  - {type: miroir, pos: [-93.500, 90.000, -125.500], yaw: 256}
+  - {type: caisses_pile, pos: [-90.500, 90.000, -128.500], yaw: 238}
+  - {type: toiles, block: [-117, 95, -157], yaw: 0}
+  - {type: toiles, block: [-117, 95, -146], yaw: 90}
+  - {type: toiles, block: [-135, 95, -146], yaw: 180}
+  - {type: fut_biere, pos: [-122.500, 95.000, -154.500], yaw: 197}
+  - {type: fut_biere, pos: [-120.500, 95.000, -149.500], yaw: 8}
+  - {type: tonneau, pos: [-116.500, 95.000, -153.500], yaw: 104}
+  - {type: tonneau_couche, pos: [-124.500, 95.000, -147.500], yaw: 215}
+  - {type: chopes, pos: [-129.500, 95.000, -150.500], yaw: 128}
+  - {type: lit, pos: [-119.500, 95.000, -153.500], yaw: 341}
+  - {type: table, pos: [-132.500, 95.000, -146.500], yaw: 256}
+  - {type: chaise, pos: [-124.500, 95.000, -155.500], yaw: 215}
+  - {type: banc, pos: [-118.500, 95.000, -154.500], yaw: 8}
+  - {type: chaise, pos: [-118.500, 95.000, -153.500], yaw: 149}
+  - {type: malle_ouverte, pos: [-130.500, 95.000, -145.500], yaw: 197}
+  - {type: caisses_pile, pos: [-133.500, 95.000, -146.500], yaw: 8}
+  - {type: amphore, pos: [-131.500, 95.000, -156.500], yaw: 281}
+  - {type: miroir, pos: [-122.500, 95.000, -153.500], yaw: 17}
+  - {type: botte_foin, pos: [-126.500, 95.000, -156.500], yaw: 104}
+  - {type: chaise, pos: [-129.500, 95.000, -148.500], yaw: 197}
+  - {type: malle, pos: [-120.500, 95.000, -151.500], yaw: 197}
+  - {type: chaise, pos: [-119.500, 95.000, -148.500], yaw: 33}
+  - {type: botte_foin, pos: [-120.500, 95.000, -146.500], yaw: 281}
+  - {type: botte_foin, pos: [-125.500, 95.000, -151.500], yaw: 52}
+  - {type: sacs, pos: [-119.500, 95.000, -149.500], yaw: 341}
+  - {type: chaise, pos: [-121.500, 95.000, -156.500], yaw: 215}
+  - {type: globe, pos: [-123.500, 95.000, -153.500], yaw: 71}
+  - {type: lanterne_eteint, pos: [-126.500, 95.000, -153.500], yaw: 341}
+  - {type: malle, pos: [-134.500, 95.000, -148.500], yaw: 149}
+  - {type: valises, pos: [-130.500, 95.000, -156.500], yaw: 71}
+  - {type: tabouret, pos: [-116.500, 95.000, -149.500], yaw: 163}
+  - {type: caisses_pile, pos: [-123.500, 95.000, -145.500], yaw: 17}
+  - {type: panier, pos: [-133.500, 95.000, -154.500], yaw: 215}
+  - {type: toiles, block: [-103, 95, -132], yaw: 0}
+  - {type: toiles, block: [-103, 95, -122], yaw: 90}
+  - {type: toiles, block: [-111, 95, -122], yaw: 180}
+  - {type: presentoir_bonbons, pos: [-106.500, 95.000, -131.500], yaw: 33}
+  - {type: bocaux_bonbons, pos: [-107.500, 95.000, -125.500], yaw: 197}
+  - {type: bocaux_bonbons, pos: [-102.500, 95.000, -124.500], yaw: 238}
+  - {type: sacs, pos: [-110.500, 95.000, -129.500], yaw: 149}
+  - {type: caisses_pile, pos: [-108.500, 95.000, -129.500], yaw: 8}
+  - {type: malle, pos: [-105.500, 95.000, -128.500], yaw: 128}
+  - {type: lanterne_eteint, pos: [-105.500, 95.713, -128.500], yaw: 50}
+  - {type: baquet, pos: [-110.500, 95.000, -122.500], yaw: 17}
+  - {type: baquet, pos: [-106.500, 95.000, -121.500], yaw: 128}
+  - {type: pile_livres, pos: [-109.500, 95.000, -124.500], yaw: 197}
+  - {type: seau, pos: [-102.500, 95.000, -127.500], yaw: 33}
+  - {type: malle_ouverte, pos: [-110.500, 95.000, -124.500], yaw: 341}
+  - {type: valises, pos: [-108.500, 95.000, -130.500], yaw: 281}
+  - {type: tonneau_couche, pos: [-104.500, 95.000, -127.500], yaw: 256}
+  - {type: caisses_pile, pos: [-110.500, 95.000, -128.500], yaw: 8}
+  - {type: amphore, pos: [-107.500, 95.000, -121.500], yaw: 341}
+  - {type: sablier, pos: [-104.500, 95.000, -122.500], yaw: 307}
+  - {type: baquet, pos: [-108.500, 95.000, -131.500], yaw: 281}
+  - {type: lanterne_eteint, pos: [-102.500, 95.000, -126.500], yaw: 17}
+  - {type: toiles, block: [-141, 95, -132], yaw: 0}
+  - {type: toiles, block: [-141, 95, -122], yaw: 90}
+  - {type: toiles, block: [-149, 95, -122], yaw: 180}
+  - {type: etagere_farces, pos: [-142.500, 95.000, -125.500], yaw: 149}
+  - {type: cadeaux, pos: [-141.500, 95.000, -129.500], yaw: 281}
+  - {type: cadeaux, pos: [-141.500, 95.000, -124.500], yaw: 52}
+  - {type: citrouille_eteint, pos: [-144.500, 95.000, -121.500], yaw: 163}
+  - {type: choixpeau, pos: [-143.500, 95.000, -123.500], yaw: 341}
+  - {type: baquet, pos: [-144.500, 95.000, -122.500], yaw: 341}
+  - {type: tonneau_couche, pos: [-144.500, 95.000, -128.500], yaw: 238}
+  - {type: seau, pos: [-145.500, 95.000, -128.500], yaw: 128}
+  - {type: commode_ouverte, pos: [-145.500, 95.000, -125.500], yaw: 104}
+  - {type: botte_foin, pos: [-148.500, 95.000, -122.500], yaw: 238}
+  - {type: cadeaux, pos: [-143.500, 95.000, -122.500], yaw: 163}
+  - {type: tonneau, pos: [-147.500, 95.000, -122.500], yaw: 71}
+  - {type: lanterne_eteint, pos: [-146.500, 95.000, -127.500], yaw: 128}
+  - {type: botte_foin, pos: [-144.500, 95.000, -126.500], yaw: 71}
+  - {type: caisse, pos: [-145.500, 95.000, -127.500], yaw: 128}
+  - {type: lanterne_eteint, pos: [-145.500, 95.000, -129.500], yaw: 238}
+  - {type: baquet, pos: [-144.500, 95.000, -124.500], yaw: 128}
+  - {type: sablier, pos: [-147.500, 95.000, -129.500], yaw: 281}
+  - {type: toiles, block: [-104, 95, -112], yaw: 0}
+  - {type: toiles, block: [-104, 95, -103], yaw: 90}
+  - {type: toiles, block: [-112, 95, -103], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-107.500, 95.000, -102.500], yaw: 163}
+  - {type: pile_livres, pos: [-106.500, 95.000, -107.500], yaw: 281}
+  - {type: pile_livres, pos: [-105.500, 95.000, -104.500], yaw: 307}
+  - {type: pile_livres, pos: [-105.500, 95.000, -103.500], yaw: 104}
+  - {type: lutrin, pos: [-107.500, 95.000, -109.500], yaw: 281}
+  - {type: telescope, pos: [-104.500, 95.000, -103.500], yaw: 281}
+  - {type: vase, pos: [-104.500, 95.000, -106.500], yaw: 256}
+  - {type: baquet, pos: [-108.500, 95.000, -102.500], yaw: 197}
+  - {type: malle_ouverte, pos: [-106.500, 95.000, -108.500], yaw: 197}
+  - {type: valises, pos: [-103.500, 95.000, -105.500], yaw: 238}
+  - {type: chaise, pos: [-104.500, 95.000, -104.500], yaw: 33}
+  - {type: panier, pos: [-104.500, 95.000, -109.500], yaw: 149}
+  - {type: tonneau, pos: [-105.500, 95.000, -105.500], yaw: 197}
+  - {type: lanterne_eteint, pos: [-105.500, 96.044, -105.500], yaw: 348}
+  - {type: cage_hibou, pos: [-107.500, 95.000, -105.500], yaw: 238}
+  - {type: pile_livres, pos: [-107.500, 95.000, -104.500], yaw: 8}
+  - {type: pile_livres, pos: [-109.500, 95.000, -102.500], yaw: 238}
+  - {type: paravent, pos: [-106.500, 95.000, -103.500], yaw: 52}
+  - {type: commode_ouverte, pos: [-103.500, 95.000, -110.500], yaw: 128}
+  - {type: toiles, block: [-140, 91, -112], yaw: 0}
+  - {type: toiles, block: [-140, 91, -105], yaw: 90}
+  - {type: toiles, block: [-148, 91, -105], yaw: 180}
+  - {type: ratelier_armes, pos: [-139.500, 91.000, -107.500], yaw: 281}
+  - {type: armure, pos: [-147.500, 91.000, -109.500], yaw: 163}
+  - {type: caisses_pile, pos: [-146.500, 91.000, -106.500], yaw: 17}
+  - {type: sacs, pos: [-140.500, 91.000, -109.500], yaw: 281}
+  - {type: brasero_eteint, pos: [-141.500, 91.000, -110.500], yaw: 17}
+  - {type: tabouret, pos: [-146.500, 91.000, -104.500], yaw: 238}
+  - {type: globe, pos: [-142.500, 91.000, -109.500], yaw: 163}
+  - {type: pile_livres, pos: [-141.500, 91.000, -105.500], yaw: 238}
+  - {type: commode_ouverte, pos: [-140.500, 91.000, -104.500], yaw: 197}
+  - {type: commode_ouverte, pos: [-144.500, 91.000, -111.500], yaw: 33}
+  - {type: botte_foin, pos: [-143.500, 91.000, -110.500], yaw: 33}
+  - {type: caisse, pos: [-142.500, 91.000, -108.500], yaw: 104}
+  - {type: crane_eteint, pos: [-142.500, 91.938, -108.500], yaw: 101}
+  - {type: tabouret, pos: [-140.500, 91.000, -108.500], yaw: 215}
+  - {type: caisse, pos: [-139.500, 91.000, -108.500], yaw: 238}
+  - {type: crane_eteint, pos: [-139.500, 91.938, -108.500], yaw: 159}
+  - {type: miroir, pos: [-145.500, 91.000, -107.500], yaw: 128}
+  # Grenier des Gaunt
+  - {type: toiles, block: [-238, 98, 219], yaw: 0}
+  - {type: toiles, block: [-238, 98, 224], yaw: 90}
+  - {type: toiles, block: [-246, 98, 224], yaw: 180}
+  - {type: ossements, pos: [-242.500, 98.000, 220.500], yaw: 215}
+  - {type: crane_eteint, pos: [-243.500, 98.000, 224.500], yaw: 215}
+  - {type: ossements, pos: [-241.500, 98.000, 219.500], yaw: 33}
+  - {type: cage_fer, pos: [-237.500, 98.000, 221.500], yaw: 52}
+  - {type: vase, pos: [-240.500, 98.000, 222.500], yaw: 8}
+  - {type: caisses_pile, pos: [-244.500, 98.000, 221.500], yaw: 149}
+  - {type: tonneau, pos: [-243.500, 98.000, 220.500], yaw: 341}
+  - {type: commode_ouverte, pos: [-240.500, 98.000, 219.500], yaw: 149}
+  - {type: chaise, pos: [-243.500, 98.000, 222.500], yaw: 71}
+  - {type: tonneau, pos: [-239.500, 98.000, 221.500], yaw: 238}
+  - {type: sacs, pos: [-239.500, 98.000, 224.500], yaw: 341}
+  # Grenier de la gare
+  - {type: toiles, block: [-85, 113, -301], yaw: 0}
+  - {type: toiles, block: [-85, 113, -295], yaw: 90}
+  - {type: toiles, block: [-99, 113, -295], yaw: 180}
+  - {type: valises, pos: [-88.500, 113.000, -295.500], yaw: 197}
+  - {type: valises, pos: [-97.500, 113.000, -296.500], yaw: 215}
+  - {type: chariot_bagages, pos: [-97.500, 113.000, -297.500], yaw: 71}
+  - {type: sac_postal, pos: [-97.500, 113.000, -298.500], yaw: 71}
+  - {type: sac_postal, pos: [-87.500, 113.000, -294.500], yaw: 163}
+  - {type: banquette_train, pos: [-96.500, 113.000, -294.500], yaw: 71}
+  - {type: seau, pos: [-89.500, 113.000, -300.500], yaw: 52}
+  - {type: paravent, pos: [-86.500, 113.000, -300.500], yaw: 281}
+  - {type: valises, pos: [-90.500, 113.000, -294.500], yaw: 341}
+  - {type: paravent, pos: [-90.500, 113.000, -300.500], yaw: 307}
+  - {type: cadeaux, pos: [-85.500, 113.000, -298.500], yaw: 149}
+  - {type: valises, pos: [-88.500, 113.000, -297.500], yaw: 341}
+  - {type: tabouret, pos: [-85.500, 113.000, -297.500], yaw: 8}
+  - {type: valises, pos: [-91.500, 113.000, -298.500], yaw: 197}
+  - {type: malle_ouverte, pos: [-84.500, 113.000, -298.500], yaw: 341}
+  - {type: globe, pos: [-85.500, 113.000, -295.500], yaw: 256}
+  - {type: sacs, pos: [-95.500, 113.000, -294.500], yaw: 52}
+  - {type: sacs, pos: [-91.500, 113.000, -296.500], yaw: 8}
+  - {type: botte_foin, pos: [-95.500, 113.000, -300.500], yaw: 281}
+  - {type: chandelier_eteint, pos: [-94.500, 113.000, -296.500], yaw: 52}
+  # Grenier du bureau de la mine
+  - {type: toiles, block: [-121, 90, 284], yaw: 0}
+  - {type: toiles, block: [-121, 90, 288], yaw: 90}
+  - {type: toiles, block: [-125, 90, 288], yaw: 180}
+  - {type: pioches, pos: [-122.500, 90.000, 288.500], yaw: 149}
+  - {type: wagonnet, pos: [-124.500, 90.000, 287.500], yaw: 71}
+  - {type: caisses_pile, pos: [-120.500, 90.000, 287.500], yaw: 104}
+  - {type: caisse, pos: [-121.500, 90.000, 288.500], yaw: 238}
+  - {type: panier, pos: [-121.500, 90.938, 288.500], yaw: 359}
+  - {type: seau, pos: [-120.500, 90.000, 286.500], yaw: 71}
+  - {type: sacs, pos: [-122.500, 90.000, 284.500], yaw: 17}
+  - {type: pile_livres, pos: [-122.500, 90.000, 286.500], yaw: 256}
+  - {type: commode_ouverte, pos: [-123.500, 90.000, 287.500], yaw: 238}
+  - {type: paravent, pos: [-121.500, 90.000, 287.500], yaw: 215}
+  - {type: cage_hibou, pos: [-122.500, 90.000, 287.500], yaw: 197}
+  # Comble de la chapelle
+  - {type: toiles, block: [-135, 96, 124], yaw: 0}
+  - {type: toiles, block: [-135, 96, 130], yaw: 90}
+  - {type: toiles, block: [-141, 96, 130], yaw: 180}
+  - {type: cercueil, pos: [-136.500, 96.000, 127.500], yaw: 307}
+  - {type: croix_tombe, pos: [-135.500, 96.000, 129.500], yaw: 128}
+  - {type: chandelier_eteint, pos: [-138.500, 96.000, 130.500], yaw: 71}
+  - {type: banc, pos: [-138.500, 96.000, 127.500], yaw: 197}
+  - {type: caisse, pos: [-135.500, 96.000, 130.500], yaw: 281}
+  - {type: seau, pos: [-136.500, 96.000, 126.500], yaw: 17}
+  - {type: miroir, pos: [-139.500, 96.000, 130.500], yaw: 33}
+  - {type: paravent, pos: [-140.500, 96.000, 129.500], yaw: 281}
+  - {type: vase, pos: [-138.500, 96.000, 128.500], yaw: 52}
+  - {type: chandelier_eteint, pos: [-136.500, 96.000, 128.500], yaw: 256}

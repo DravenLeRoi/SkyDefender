@@ -1,0 +1,6383 @@
+{
+ "categories": [
+  {
+   "id": "sieges",
+   "name": "Sièges"
+  },
+  {
+   "id": "tables",
+   "name": "Tables"
+  },
+  {
+   "id": "rangement",
+   "name": "Rangement"
+  },
+  {
+   "id": "lits",
+   "name": "Lits"
+  },
+  {
+   "id": "lumieres",
+   "name": "Lumières"
+  },
+  {
+   "id": "magie",
+   "name": "Magie"
+  },
+  {
+   "id": "decor",
+   "name": "Décor"
+  },
+  {
+   "id": "exterieur",
+   "name": "Extérieur"
+  },
+  {
+   "id": "donjon",
+   "name": "Donjons"
+  }
+ ],
+ "types": [
+  {
+   "id": "chaise",
+   "name": "Chaise en bois",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.688,
+     1.188
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.531,
+     -0.031
+    ]
+   ],
+   "cells": []
+  },
+  {
+   "id": "chaise_haute",
+   "name": "Chaise à haut dossier rouge",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.688,
+     1.712
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.588,
+     -0.031
+    ]
+   ],
+   "cells": [],
+   "group": "chaise_haute",
+   "color": "Rouge"
+  },
+  {
+   "id": "chaise_haute_vert",
+   "name": "Chaise à haut dossier verte",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.688,
+     1.712
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.588,
+     -0.031
+    ]
+   ],
+   "cells": [],
+   "group": "chaise_haute",
+   "color": "Vert"
+  },
+  {
+   "id": "chaise_haute_bleu",
+   "name": "Chaise à haut dossier bleue",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.688,
+     1.712
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.588,
+     -0.031
+    ]
+   ],
+   "cells": [],
+   "group": "chaise_haute",
+   "color": "Bleu"
+  },
+  {
+   "id": "chaise_haute_jaune",
+   "name": "Chaise à haut dossier jaune",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.688,
+     1.712
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.588,
+     -0.031
+    ]
+   ],
+   "cells": [],
+   "group": "chaise_haute",
+   "color": "Jaune"
+  },
+  {
+   "id": "tabouret",
+   "name": "Tabouret",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.813,
+     0.6
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.6,
+     0.0
+    ]
+   ],
+   "cells": []
+  },
+  {
+   "id": "banc",
+   "name": "Banc",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.146,
+     0.0,
+     0.0,
+     0.646,
+     0.562
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.646,
+     0.562
+    ],
+    [
+     1.146,
+     0.0,
+     0.0,
+     0.646,
+     0.562
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     0.0
+    ],
+    [
+     1.0,
+     0.562,
+     0.0
+    ]
+   ],
+   "cells": []
+  },
+  {
+   "id": "banc_dossier",
+   "name": "Banc à dossier",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.146,
+     0.0,
+     0.012,
+     0.65,
+     1.325
+    ],
+    [
+     0.5,
+     0.0,
+     0.012,
+     0.65,
+     1.325
+    ],
+    [
+     1.146,
+     0.0,
+     0.012,
+     0.65,
+     1.325
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     0.0
+    ],
+    [
+     1.0,
+     0.562,
+     0.0
+    ]
+   ],
+   "cells": []
+  },
+  {
+   "id": "banc_long",
+   "name": "Long banc de la Grande Salle",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -1.102,
+     0.0,
+     0.0,
+     0.734,
+     0.562
+    ],
+    [
+     -0.367,
+     0.0,
+     0.0,
+     0.734,
+     0.562
+    ],
+    [
+     0.367,
+     0.0,
+     0.0,
+     0.734,
+     0.562
+    ],
+    [
+     1.102,
+     0.0,
+     0.0,
+     0.734,
+     0.562
+    ]
+   ],
+   "seats": [
+    [
+     -1.0,
+     0.562,
+     0.0
+    ],
+    [
+     0.0,
+     0.562,
+     0.0
+    ],
+    [
+     1.0,
+     0.562,
+     0.0
+    ]
+   ],
+   "cells": []
+  },
+  {
+   "id": "banc_pierre",
+   "name": "Banc de pierre",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.146,
+     0.0,
+     0.0,
+     0.646,
+     0.562
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.646,
+     0.562
+    ],
+    [
+     1.146,
+     0.0,
+     0.0,
+     0.646,
+     0.562
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     0.0
+    ],
+    [
+     1.0,
+     0.562,
+     0.0
+    ]
+   ],
+   "cells": []
+  },
+  {
+   "id": "fauteuil",
+   "name": "Fauteuil rouge",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.022,
+     0.913,
+     1.387
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.55,
+     -0.062
+    ]
+   ],
+   "cells": [],
+   "group": "fauteuil",
+   "color": "Rouge"
+  },
+  {
+   "id": "fauteuil_vert",
+   "name": "Fauteuil vert",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.022,
+     0.913,
+     1.387
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.55,
+     -0.062
+    ]
+   ],
+   "cells": [],
+   "group": "fauteuil",
+   "color": "Vert"
+  },
+  {
+   "id": "fauteuil_bleu",
+   "name": "Fauteuil bleu",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.022,
+     0.913,
+     1.387
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.55,
+     -0.062
+    ]
+   ],
+   "cells": [],
+   "group": "fauteuil",
+   "color": "Bleu"
+  },
+  {
+   "id": "fauteuil_jaune",
+   "name": "Fauteuil jaune",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.022,
+     0.913,
+     1.387
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.55,
+     -0.062
+    ]
+   ],
+   "cells": [],
+   "group": "fauteuil",
+   "color": "Jaune"
+  },
+  {
+   "id": "canape",
+   "name": "Canapé rouge",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.158,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ],
+    [
+     0.5,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ],
+    [
+     1.158,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ]
+   ],
+   "seats": [
+    [
+     0.062,
+     0.55,
+     -0.062
+    ],
+    [
+     0.938,
+     0.55,
+     -0.062
+    ]
+   ],
+   "cells": [],
+   "group": "canape",
+   "color": "Rouge"
+  },
+  {
+   "id": "canape_vert",
+   "name": "Canapé vert",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.158,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ],
+    [
+     0.5,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ],
+    [
+     1.158,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ]
+   ],
+   "seats": [
+    [
+     0.062,
+     0.55,
+     -0.062
+    ],
+    [
+     0.938,
+     0.55,
+     -0.062
+    ]
+   ],
+   "cells": [],
+   "group": "canape",
+   "color": "Vert"
+  },
+  {
+   "id": "canape_bleu",
+   "name": "Canapé bleu",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.158,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ],
+    [
+     0.5,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ],
+    [
+     1.158,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ]
+   ],
+   "seats": [
+    [
+     0.062,
+     0.55,
+     -0.062
+    ],
+    [
+     0.938,
+     0.55,
+     -0.062
+    ]
+   ],
+   "cells": [],
+   "group": "canape",
+   "color": "Bleu"
+  },
+  {
+   "id": "canape_jaune",
+   "name": "Canapé jaune",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.158,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ],
+    [
+     0.5,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ],
+    [
+     1.158,
+     0.0,
+     0.022,
+     0.831,
+     1.387
+    ]
+   ],
+   "seats": [
+    [
+     0.062,
+     0.55,
+     -0.062
+    ],
+    [
+     0.938,
+     0.55,
+     -0.062
+    ]
+   ],
+   "cells": [],
+   "group": "canape",
+   "color": "Jaune"
+  },
+  {
+   "id": "trone",
+   "name": "Trône",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.031,
+     0.875,
+     1.975
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.6,
+     -0.031
+    ]
+   ],
+   "cells": []
+  },
+  {
+   "id": "pouf",
+   "name": "Pouf violet",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.884,
+     0.388
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.388,
+     0.0
+    ]
+   ],
+   "cells": [],
+   "group": "pouf",
+   "color": "Violet"
+  },
+  {
+   "id": "pouf_rouge",
+   "name": "Pouf rouge",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.884,
+     0.388
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.388,
+     0.0
+    ]
+   ],
+   "cells": [],
+   "group": "pouf",
+   "color": "Rouge"
+  },
+  {
+   "id": "pouf_vert",
+   "name": "Pouf vert",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.884,
+     0.388
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.388,
+     0.0
+    ]
+   ],
+   "cells": [],
+   "group": "pouf",
+   "color": "Vert"
+  },
+  {
+   "id": "pouf_bleu",
+   "name": "Pouf bleu",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.884,
+     0.388
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.388,
+     0.0
+    ]
+   ],
+   "cells": [],
+   "group": "pouf",
+   "color": "Bleu"
+  },
+  {
+   "id": "table",
+   "name": "Table",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "table_longue",
+   "name": "Table longue",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "table_banquet",
+   "name": "Table de banquet rouge",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "group": "table_banquet",
+   "color": "Rouge"
+  },
+  {
+   "id": "table_banquet_vert",
+   "name": "Table de banquet verte",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "group": "table_banquet",
+   "color": "Vert"
+  },
+  {
+   "id": "table_banquet_bleu",
+   "name": "Table de banquet bleue",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "group": "table_banquet",
+   "color": "Bleu"
+  },
+  {
+   "id": "table_banquet_jaune",
+   "name": "Table de banquet jaune",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.022
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "group": "table_banquet",
+   "color": "Jaune"
+  },
+  {
+   "id": "table_dressee",
+   "name": "Table de banquet dressée",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.419
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.419
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.419
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "light": [
+    12,
+    0.0,
+    1.375,
+    0.0
+   ]
+  },
+  {
+   "id": "banquet_complet",
+   "name": "Banquet (table et bancs) rouge",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     3.0,
+     1.022
+    ]
+   ],
+   "seats": [
+    [
+     -1.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     0.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     1.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     -1.0,
+     0.562,
+     1.0
+    ],
+    [
+     0.0,
+     0.562,
+     1.0
+    ],
+    [
+     1.0,
+     0.562,
+     1.0
+    ]
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "group": "banquet_complet",
+   "color": "Rouge"
+  },
+  {
+   "id": "banquet_complet_vert",
+   "name": "Banquet (table et bancs) vert",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     3.0,
+     1.022
+    ]
+   ],
+   "seats": [
+    [
+     -1.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     0.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     1.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     -1.0,
+     0.562,
+     1.0
+    ],
+    [
+     0.0,
+     0.562,
+     1.0
+    ],
+    [
+     1.0,
+     0.562,
+     1.0
+    ]
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "group": "banquet_complet",
+   "color": "Vert"
+  },
+  {
+   "id": "banquet_complet_bleu",
+   "name": "Banquet (table et bancs) bleu",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     3.0,
+     1.022
+    ]
+   ],
+   "seats": [
+    [
+     -1.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     0.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     1.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     -1.0,
+     0.562,
+     1.0
+    ],
+    [
+     0.0,
+     0.562,
+     1.0
+    ],
+    [
+     1.0,
+     0.562,
+     1.0
+    ]
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "group": "banquet_complet",
+   "color": "Bleu"
+  },
+  {
+   "id": "banquet_complet_jaune",
+   "name": "Banquet (table et bancs) jaune",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     3.0,
+     1.022
+    ]
+   ],
+   "seats": [
+    [
+     -1.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     0.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     1.0,
+     0.562,
+     -1.0,
+     180
+    ],
+    [
+     -1.0,
+     0.562,
+     1.0
+    ],
+    [
+     0.0,
+     0.562,
+     1.0
+    ],
+    [
+     1.0,
+     0.562,
+     1.0
+    ]
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "group": "banquet_complet",
+   "color": "Jaune"
+  },
+  {
+   "id": "table_ronde",
+   "name": "Table ronde",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     -0.0,
+     1.414,
+     1.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "table_basse",
+   "name": "Table basse",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.938,
+     0.531
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "table_potions",
+   "name": "Paillasse de potions",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.356
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.356
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "light": [
+    8,
+    1.312,
+    1.312,
+    -0.25
+   ]
+  },
+  {
+   "id": "bureau",
+   "name": "Bureau",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.167,
+     0.0,
+     0.0,
+     0.875,
+     1.39
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.875,
+     1.39
+    ],
+    [
+     1.167,
+     0.0,
+     0.0,
+     0.875,
+     1.39
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "light": [
+    8,
+    1.219,
+    1.312,
+    0.188
+   ]
+  },
+  {
+   "id": "lutrin",
+   "name": "Lutrin",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.021,
+     0.75,
+     1.233
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "chevet",
+   "name": "Table de chevet",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.053,
+     0.706,
+     1.119
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    8,
+    0.156,
+    1.062,
+    0.113
+   ]
+  },
+  {
+   "id": "echiquier",
+   "name": "Échiquier version sorcier",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.8,
+     1.094
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "armoire",
+   "name": "Armoire",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.122,
+     0.756,
+     2.0
+    ],
+    [
+     0.25,
+     0.0,
+     0.122,
+     0.756,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "toggle": "armoire_ouverte",
+   "kind": "door",
+   "on": false
+  },
+  {
+   "id": "armoire_ouverte",
+   "name": "Armoire (ouverte)",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.122,
+     0.756,
+     2.0
+    ],
+    [
+     0.25,
+     0.0,
+     0.122,
+     0.756,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "toggle": "armoire",
+   "kind": "door",
+   "on": true,
+   "hidden": true
+  },
+  {
+   "id": "bibliotheque",
+   "name": "Bibliothèque",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ],
+    [
+     0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bibliotheque_basse",
+   "name": "Bibliothèque basse",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.172,
+     0.656,
+     1.0
+    ],
+    [
+     0.25,
+     0.0,
+     0.172,
+     0.656,
+     1.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "etagere_potions",
+   "name": "Étagère à potions",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ],
+    [
+     0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "vaisselier",
+   "name": "Vaisselier",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.131,
+     0.738,
+     1.975
+    ],
+    [
+     0.25,
+     0.0,
+     0.131,
+     0.738,
+     1.975
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "commode",
+   "name": "Commode",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.1,
+     1.0,
+     0.9
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "toggle": "commode_ouverte",
+   "kind": "drawer",
+   "on": false
+  },
+  {
+   "id": "commode_ouverte",
+   "name": "Commode (ouverte)",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.1,
+     1.0,
+     0.9
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "toggle": "commode",
+   "kind": "drawer",
+   "on": true,
+   "hidden": true
+  },
+  {
+   "id": "malle",
+   "name": "Malle",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.237,
+     0.0,
+     -0.009,
+     0.619,
+     0.713
+    ],
+    [
+     0.237,
+     0.0,
+     -0.009,
+     0.619,
+     0.713
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "malle_ouverte",
+   "kind": "chest",
+   "on": false
+  },
+  {
+   "id": "malle_ouverte",
+   "name": "Malle (ouverte)",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.237,
+     0.0,
+     -0.009,
+     0.619,
+     0.713
+    ],
+    [
+     0.237,
+     0.0,
+     -0.009,
+     0.619,
+     0.713
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "malle",
+   "kind": "chest",
+   "on": true,
+   "hidden": true
+  },
+  {
+   "id": "coffre_or",
+   "name": "Coffre au trésor",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.056,
+     0.913,
+     1.075
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "coffre_or_ferme",
+   "kind": "chest",
+   "on": true
+  },
+  {
+   "id": "coffre_or_ferme",
+   "name": "Coffre au trésor (fermé)",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.056,
+     0.913,
+     1.075
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "coffre_or",
+   "kind": "chest",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "vitrine",
+   "name": "Vitrine aux trophées",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.938,
+     1.775
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ratelier_armes",
+   "name": "Râtelier d'armes",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.292,
+     0.0,
+     0.344,
+     0.375,
+     1.5
+    ],
+    [
+     0.0,
+     0.0,
+     0.344,
+     0.375,
+     1.5
+    ],
+    [
+     0.292,
+     0.0,
+     0.344,
+     0.375,
+     1.5
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "tonneau",
+   "name": "Tonneau",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.043,
+     1.044
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "tonneau_couche",
+   "name": "Tonneau couché",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.034,
+     1.006,
+     1.057
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "caisse",
+   "name": "Caisse",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.875,
+     0.938
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sacs",
+   "name": "Sacs de grain",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.002,
+     0.0,
+     -0.028,
+     0.945,
+     0.6
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "etagere_murale",
+   "name": "Étagère murale",
+   "category": "rangement",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.333,
+     0.156,
+     0.281,
+     0.438,
+     0.706
+    ],
+    [
+     0.0,
+     0.156,
+     0.281,
+     0.438,
+     0.706
+    ],
+    [
+     0.333,
+     0.156,
+     0.281,
+     0.438,
+     0.706
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "lit",
+   "name": "Lit rouge",
+   "category": "lits",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.953,
+     0.969,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.016,
+     0.969,
+     1.0
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     -0.5
+    ]
+   ],
+   "cells": [],
+   "group": "lit",
+   "color": "Rouge",
+   "lie": true
+  },
+  {
+   "id": "lit_vert",
+   "name": "Lit vert",
+   "category": "lits",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.953,
+     0.969,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.016,
+     0.969,
+     1.0
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     -0.5
+    ]
+   ],
+   "cells": [],
+   "group": "lit",
+   "color": "Vert",
+   "lie": true
+  },
+  {
+   "id": "lit_bleu",
+   "name": "Lit bleu",
+   "category": "lits",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.953,
+     0.969,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.016,
+     0.969,
+     1.0
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     -0.5
+    ]
+   ],
+   "cells": [],
+   "group": "lit",
+   "color": "Bleu",
+   "lie": true
+  },
+  {
+   "id": "lit_jaune",
+   "name": "Lit jaune",
+   "category": "lits",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.953,
+     0.969,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.016,
+     0.969,
+     1.0
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     -0.5
+    ]
+   ],
+   "cells": [],
+   "group": "lit",
+   "color": "Jaune",
+   "lie": true
+  },
+  {
+   "id": "lit_baldaquin",
+   "name": "Lit à baldaquin rouge",
+   "category": "lits",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     -0.975,
+     1.05,
+     1.975
+    ],
+    [
+     -0.0,
+     0.0,
+     0.037,
+     1.05,
+     1.975
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     -0.5
+    ]
+   ],
+   "cells": [],
+   "group": "lit_baldaquin",
+   "color": "Rouge",
+   "lie": true
+  },
+  {
+   "id": "lit_baldaquin_vert",
+   "name": "Lit à baldaquin vert",
+   "category": "lits",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     -0.975,
+     1.05,
+     1.975
+    ],
+    [
+     -0.0,
+     0.0,
+     0.037,
+     1.05,
+     1.975
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     -0.5
+    ]
+   ],
+   "cells": [],
+   "group": "lit_baldaquin",
+   "color": "Vert",
+   "lie": true
+  },
+  {
+   "id": "lit_baldaquin_bleu",
+   "name": "Lit à baldaquin bleu",
+   "category": "lits",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     -0.975,
+     1.05,
+     1.975
+    ],
+    [
+     -0.0,
+     0.0,
+     0.037,
+     1.05,
+     1.975
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     -0.5
+    ]
+   ],
+   "cells": [],
+   "group": "lit_baldaquin",
+   "color": "Bleu",
+   "lie": true
+  },
+  {
+   "id": "lit_baldaquin_jaune",
+   "name": "Lit à baldaquin jaune",
+   "category": "lits",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     -0.975,
+     1.05,
+     1.975
+    ],
+    [
+     -0.0,
+     0.0,
+     0.037,
+     1.05,
+     1.975
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.562,
+     -0.5
+    ]
+   ],
+   "cells": [],
+   "group": "lit_baldaquin",
+   "color": "Jaune",
+   "lie": true
+  },
+  {
+   "id": "bougeoir",
+   "name": "Bougeoir",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.016,
+     0.0,
+     0.0,
+     0.492,
+     0.588
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    10,
+    0.0,
+    0.5,
+    0.0
+   ],
+   "toggle": "bougeoir_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "bougeoir_eteint",
+   "name": "Bougeoir (éteint)",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.016,
+     0.0,
+     0.0,
+     0.492,
+     0.588
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "bougeoir",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "chandelier",
+   "name": "Chandelier sur pied",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     0.0,
+     0.775,
+     1.825
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    14,
+    0.0,
+    1.5,
+    0.0
+   ],
+   "toggle": "chandelier_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "chandelier_eteint",
+   "name": "Chandelier sur pied (éteint)",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     0.0,
+     0.775,
+     1.825
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "chandelier",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "torchere",
+   "name": "Torchère",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     0.0,
+     0.707,
+     1.936
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    15,
+    0.0,
+    1.625,
+    0.0
+   ],
+   "toggle": "torchere_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "torchere_eteint",
+   "name": "Torchère (éteint)",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     0.0,
+     0.707,
+     1.936
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "torchere",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "lustre",
+   "name": "Lustre",
+   "category": "lumieres",
+   "mount": "ceiling",
+   "hitboxes": [
+    [
+     0.0,
+     0.138,
+     0.0,
+     1.5,
+     0.863
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    15,
+    0.0,
+    0.5,
+    0.0
+   ],
+   "toggle": "lustre_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "lustre_eteint",
+   "name": "Lustre (éteint)",
+   "category": "lumieres",
+   "mount": "ceiling",
+   "hitboxes": [
+    [
+     0.0,
+     0.138,
+     0.0,
+     1.5,
+     0.863
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "lustre",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "applique",
+   "name": "Torche murale",
+   "category": "lumieres",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     0.0,
+     0.188,
+     0.3,
+     0.4,
+     0.993
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    13,
+    0.0,
+    0.812,
+    0.188
+   ],
+   "toggle": "applique_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "applique_eteint",
+   "name": "Torche murale (éteint)",
+   "category": "lumieres",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     0.0,
+     0.188,
+     0.3,
+     0.4,
+     0.993
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "applique",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "candelabre_mural",
+   "name": "Candélabre mural",
+   "category": "lumieres",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.159,
+     0.188,
+     0.303,
+     0.394,
+     0.781
+    ],
+    [
+     0.159,
+     0.188,
+     0.303,
+     0.394,
+     0.781
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    13,
+    0.0,
+    0.75,
+    0.125
+   ],
+   "toggle": "candelabre_mural_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "candelabre_mural_eteint",
+   "name": "Candélabre mural (éteint)",
+   "category": "lumieres",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.159,
+     0.188,
+     0.303,
+     0.394,
+     0.781
+    ],
+    [
+     0.159,
+     0.188,
+     0.303,
+     0.394,
+     0.781
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "candelabre_mural",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "lanterne",
+   "name": "Lanterne",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.425,
+     0.975
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    13,
+    0.0,
+    0.375,
+    0.0
+   ],
+   "toggle": "lanterne_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "lanterne_eteint",
+   "name": "Lanterne (éteint)",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.425,
+     0.975
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "lanterne",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "brasero",
+   "name": "Braséro",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     -0.017,
+     0.0,
+     0.99,
+     1.388
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    15,
+    0.0,
+    1.125,
+    0.0
+   ],
+   "toggle": "brasero_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "brasero_eteint",
+   "name": "Braséro (éteint)",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     -0.017,
+     0.0,
+     0.99,
+     1.388
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "brasero",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "bougies_flottantes",
+   "name": "Bougies flottantes",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.016,
+     0.188,
+     -0.016,
+     0.738,
+     1.794
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    13,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "toggle": "bougies_flottantes_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "bougies_flottantes_eteint",
+   "name": "Bougies flottantes (éteint)",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.016,
+     0.188,
+     -0.016,
+     0.738,
+     1.794
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "bougies_flottantes",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "citrouille",
+   "name": "Citrouille-lanterne",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.972,
+     0.7
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    12,
+    0.0,
+    0.375,
+    0.0
+   ],
+   "toggle": "citrouille_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "citrouille_eteint",
+   "name": "Citrouille-lanterne (éteint)",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.972,
+     0.7
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "citrouille",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "cheminee",
+   "name": "Cheminée",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.167,
+     0.0,
+     0.081,
+     0.838,
+     2.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.081,
+     0.838,
+     2.0
+    ],
+    [
+     1.167,
+     0.0,
+     0.081,
+     0.838,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   "light": [
+    15,
+    0.5,
+    0.375,
+    -0.75
+   ],
+   "toggle": "cheminee_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "cheminee_eteint",
+   "name": "Cheminée (éteint)",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.167,
+     0.0,
+     0.081,
+     0.838,
+     2.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.081,
+     0.838,
+     2.0
+    ],
+    [
+     1.167,
+     0.0,
+     0.081,
+     0.838,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   "toggle": "cheminee",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "cheminette",
+   "name": "Cheminée de Cheminette",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     1.0,
+     2.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     2.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "hidden": true
+  },
+  {
+   "id": "chaudron",
+   "name": "Chaudron",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.061,
+     1.039
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    7,
+    0.0,
+    0.75,
+    0.0
+   ],
+   "use": "brew"
+  },
+  {
+   "id": "chaudron_fumant",
+   "name": "Chaudron sur le feu",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.061,
+     1.788
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    12,
+    0.0,
+    1.062,
+    0.0
+   ],
+   "toggle": "chaudron_fumant_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "chaudron_fumant_eteint",
+   "name": "Chaudron sur le feu (éteint)",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.061,
+     1.788
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "chaudron_fumant",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "pensine",
+   "name": "Pensine",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.131,
+     1.025
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    9,
+    0.0,
+    0.938,
+    0.0
+   ]
+  },
+  {
+   "id": "globe",
+   "name": "Globe",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.7,
+     0.963
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "telescope",
+   "name": "Télescope",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.043,
+     -0.141,
+     1.307,
+     1.36
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "sablier",
+   "name": "Sablier",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.778,
+     1.25
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "boule_cristal",
+   "name": "Boule de cristal",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.672,
+     0.75
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    8,
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "pile_livres",
+   "name": "Pile de livres",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.02,
+     0.0,
+     0.008,
+     0.67,
+     0.512
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "fioles",
+   "name": "Fioles de potions",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.188,
+     0.0,
+     0.012,
+     0.525,
+     0.664
+    ],
+    [
+     0.188,
+     0.0,
+     0.012,
+     0.525,
+     0.664
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "choixpeau",
+   "name": "Choixpeau",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.131,
+     0.864
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "use": "hat"
+  },
+  {
+   "id": "balai",
+   "name": "Balai volant",
+   "category": "magie",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     0.0,
+     -0.014,
+     0.348,
+     0.375,
+     1.821
+    ],
+    [
+     0.0,
+     -0.014,
+     0.646,
+     0.375,
+     1.821
+    ],
+    [
+     0.0,
+     -0.014,
+     0.945,
+     0.375,
+     1.821
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "cage_hibou",
+   "name": "Cage à chouette",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     0.0,
+     0.919,
+     1.163
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "perchoir_phenix",
+   "name": "Perchoir du phénix",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     0.0,
+     0.775,
+     1.793
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "vif_dor",
+   "name": "Vif d'or",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.193,
+     0.0,
+     0.0,
+     0.566,
+     0.776
+    ],
+    [
+     0.193,
+     0.0,
+     0.0,
+     0.566,
+     0.776
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "mandragore",
+   "name": "Mandragore",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     0.0,
+     0.742,
+     0.938
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "crane",
+   "name": "Crâne à la bougie",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.153,
+     0.0,
+     0.0,
+     0.5,
+     0.85
+    ],
+    [
+     0.166,
+     0.0,
+     0.0,
+     0.5,
+     0.85
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    9,
+    0.0,
+    0.75,
+    0.0
+   ],
+   "toggle": "crane_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "crane_eteint",
+   "name": "Crâne à la bougie (éteint)",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.153,
+     0.0,
+     0.0,
+     0.5,
+     0.85
+    ],
+    [
+     0.166,
+     0.0,
+     0.0,
+     0.5,
+     0.85
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "crane",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "harpe",
+   "name": "Harpe enchantée",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.152,
+     0.0,
+     0.031,
+     0.438,
+     1.812
+    ],
+    [
+     0.182,
+     0.0,
+     0.031,
+     0.438,
+     1.812
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "use": "harp"
+  },
+  {
+   "id": "miroir",
+   "name": "Grand miroir",
+   "category": "magie",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.3,
+     0.0,
+     0.281,
+     0.375,
+     2.0
+    ],
+    [
+     -0.0,
+     0.0,
+     0.281,
+     0.375,
+     2.0
+    ],
+    [
+     0.3,
+     0.0,
+     0.281,
+     0.375,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "coupe",
+   "name": "Coupe",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.7,
+     0.9
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "armure",
+   "name": "Armure",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.194,
+     0.0,
+     0.031,
+     0.5,
+     1.9
+    ],
+    [
+     0.194,
+     0.0,
+     0.031,
+     0.5,
+     1.9
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "statue",
+   "name": "Statue de sorcier",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.688,
+     1.962
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "gargouille",
+   "name": "Gargouille",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.304,
+     0.0,
+     0.05,
+     0.825,
+     0.925
+    ],
+    [
+     0.304,
+     0.0,
+     0.05,
+     0.825,
+     0.925
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "fontaine",
+   "name": "Fontaine",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     2.051,
+     1.4
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "colonne",
+   "name": "Colonne de pierre",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.812,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "rambarde",
+   "name": "Balustrade de pierre",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.333,
+     0.0,
+     0.0,
+     0.375,
+     0.938
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.375,
+     0.938
+    ],
+    [
+     0.333,
+     0.0,
+     0.0,
+     0.375,
+     0.938
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "horloge",
+   "name": "Horloge comtoise",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.147,
+     0.7,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "use": "bell"
+  },
+  {
+   "id": "plante",
+   "name": "Plante en pot",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     0.0,
+     0.742,
+     1.25
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "vase",
+   "name": "Vase fleuri",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     0.0,
+     0.707,
+     1.262
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "paravent",
+   "name": "Paravent",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.325,
+     0.0,
+     0.0,
+     0.375,
+     1.625
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.375,
+     1.625
+    ],
+    [
+     0.325,
+     0.0,
+     0.0,
+     0.375,
+     1.625
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "banniere_rouge",
+   "name": "Bannière rouge et or",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.333,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ],
+    [
+     0.0,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ],
+    [
+     0.333,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "banniere",
+   "color": "Rouge"
+  },
+  {
+   "id": "banniere_bleue",
+   "name": "Bannière bleue et bronze",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.333,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ],
+    [
+     0.0,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ],
+    [
+     0.333,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "banniere",
+   "color": "Bleu"
+  },
+  {
+   "id": "banniere_verte",
+   "name": "Bannière verte et argent",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.333,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ],
+    [
+     0.0,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ],
+    [
+     0.333,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "banniere",
+   "color": "Vert"
+  },
+  {
+   "id": "banniere_jaune",
+   "name": "Bannière jaune et noire",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.333,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ],
+    [
+     0.0,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ],
+    [
+     0.333,
+     -0.812,
+     0.431,
+     0.375,
+     1.756
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "banniere",
+   "color": "Jaune"
+  },
+  {
+   "id": "tapis_rouge",
+   "name": "Tapis rouge",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     0.188
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "tapis",
+   "color": "Rouge"
+  },
+  {
+   "id": "tapis_vert",
+   "name": "Tapis vert",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     0.188
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "tapis",
+   "color": "Vert"
+  },
+  {
+   "id": "tapis_bleu",
+   "name": "Tapis bleu",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     0.188
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "tapis",
+   "color": "Bleu"
+  },
+  {
+   "id": "tapis_jaune",
+   "name": "Tapis jaune",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     0.188
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "tapis",
+   "color": "Jaune"
+  },
+  {
+   "id": "rideaux",
+   "name": "Rideaux rouges",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.383,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ],
+    [
+     -0.0,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ],
+    [
+     0.383,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "rideaux",
+   "color": "Rouge"
+  },
+  {
+   "id": "rideaux_vert",
+   "name": "Rideaux verts",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.383,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ],
+    [
+     -0.0,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ],
+    [
+     0.383,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "rideaux",
+   "color": "Vert"
+  },
+  {
+   "id": "rideaux_bleu",
+   "name": "Rideaux bleus",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.383,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ],
+    [
+     -0.0,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ],
+    [
+     0.383,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "rideaux",
+   "color": "Bleu"
+  },
+  {
+   "id": "rideaux_jaune",
+   "name": "Rideaux jaunes",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.383,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ],
+    [
+     -0.0,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ],
+    [
+     0.383,
+     0.0,
+     0.438,
+     0.383,
+     1.938
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "group": "rideaux",
+   "color": "Jaune"
+  },
+  {
+   "id": "tapisserie",
+   "name": "Tapisserie du château",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.261,
+     -0.769,
+     0.438,
+     0.503,
+     1.731
+    ],
+    [
+     0.242,
+     -0.769,
+     0.438,
+     0.503,
+     1.731
+    ],
+    [
+     0.745,
+     -0.769,
+     0.438,
+     0.503,
+     1.731
+    ],
+    [
+     1.248,
+     -0.769,
+     0.438,
+     0.503,
+     1.731
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "tableau",
+   "name": "Portrait de sorcier",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.317,
+     0.0,
+     0.45,
+     0.375,
+     1.1
+    ],
+    [
+     0.0,
+     0.0,
+     0.45,
+     0.375,
+     1.1
+    ],
+    [
+     0.317,
+     0.0,
+     0.45,
+     0.375,
+     1.1
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "tableau_dame",
+   "name": "Portrait de sorcière",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.317,
+     0.0,
+     0.453,
+     0.375,
+     1.1
+    ],
+    [
+     0.0,
+     0.0,
+     0.453,
+     0.375,
+     1.1
+    ],
+    [
+     0.317,
+     0.0,
+     0.453,
+     0.375,
+     1.1
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "paysage",
+   "name": "Grand paysage",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.231,
+     0.087,
+     0.453,
+     0.488,
+     1.013
+    ],
+    [
+     0.256,
+     0.087,
+     0.453,
+     0.488,
+     1.013
+    ],
+    [
+     0.744,
+     0.087,
+     0.453,
+     0.488,
+     1.013
+    ],
+    [
+     1.231,
+     0.087,
+     0.453,
+     0.488,
+     1.013
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "trophee_cerf",
+   "name": "Trophée de cerf",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     0.0,
+     0.037,
+     0.116,
+     0.825,
+     1.188
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "bouclier_mural",
+   "name": "Écu et épées",
+   "category": "decor",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.368,
+     0.01,
+     0.444,
+     0.375,
+     1.105
+    ],
+    [
+     0.0,
+     0.01,
+     0.444,
+     0.375,
+     1.105
+    ],
+    [
+     0.368,
+     0.01,
+     0.444,
+     0.375,
+     1.105
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "sapin",
+   "name": "Sapin de Noël",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.308,
+     2.045
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    9,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cadeaux",
+   "name": "Cadeaux",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.013,
+     0.0,
+     -0.062,
+     0.865,
+     0.45
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "fourneau",
+   "name": "Fourneau en fonte",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.003,
+     0.0,
+     0.069,
+     0.956,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "light": [
+    12,
+    0.0,
+    1.25,
+    -0.125
+   ],
+   "toggle": "fourneau_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "fourneau_eteint",
+   "name": "Fourneau en fonte (éteint)",
+   "category": "lumieres",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.003,
+     0.0,
+     0.069,
+     0.956,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "toggle": "fourneau",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "plan_travail",
+   "name": "Plan de travail de cuisine",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.031,
+     1.0,
+     1.275
+    ],
+    [
+     1.0,
+     0.0,
+     0.031,
+     1.0,
+     1.275
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "etabli_forgeron",
+   "name": "Établi de forgeron",
+   "category": "tables",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.031,
+     1.0,
+     1.562
+    ],
+    [
+     1.0,
+     0.0,
+     -0.031,
+     1.0,
+     1.562
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "garde_manger",
+   "name": "Garde-manger",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ],
+    [
+     0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "panier",
+   "name": "Panier d'osier",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.172,
+     0.0,
+     0.0,
+     0.512,
+     0.738
+    ],
+    [
+     0.172,
+     0.0,
+     0.0,
+     0.512,
+     0.738
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "comptoir",
+   "name": "Comptoir de boutique",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.167,
+     0.0,
+     0.0,
+     0.75,
+     1.375
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.75,
+     1.375
+    ],
+    [
+     1.167,
+     0.0,
+     0.0,
+     0.75,
+     1.375
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "presentoir_bonbons",
+   "name": "Présentoir de bonbons",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ],
+    [
+     0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "etagere_farces",
+   "name": "Étagère de farces et attrapes",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ],
+    [
+     0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "fut_biere",
+   "name": "Fût sur chevalet",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.078,
+     1.094,
+     1.345
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "casiers_poste",
+   "name": "Casiers de la poste",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ],
+    [
+     0.25,
+     0.0,
+     0.172,
+     0.656,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sac_postal",
+   "name": "Sacs de courrier",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.018,
+     -0.013,
+     -0.103,
+     1.18,
+     0.884
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "valises",
+   "name": "Pile de valises",
+   "category": "rangement",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.875,
+     1.087
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "baquet",
+   "name": "Baquet de lessive",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.149,
+     0.957
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "seau",
+   "name": "Seau d'eau",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.575,
+     0.706
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "baignoire",
+   "name": "Baignoire",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.15,
+     0.0,
+     0.0,
+     0.75,
+     1.062
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.75,
+     1.062
+    ],
+    [
+     1.15,
+     0.0,
+     0.0,
+     0.75,
+     1.062
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "porte_manteau",
+   "name": "Portemanteau",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.006,
+     0.0,
+     0.0,
+     0.65,
+     2.0
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "bocaux_bonbons",
+   "name": "Bocaux de bonbons",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.179,
+     0.0,
+     -0.047,
+     0.65,
+     0.606
+    ],
+    [
+     0.232,
+     0.0,
+     -0.047,
+     0.65,
+     0.606
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "chopes",
+   "name": "Chopes de Bièraubeurre",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.209,
+     0.0,
+     0.013,
+     0.632,
+     0.412
+    ],
+    [
+     0.209,
+     0.0,
+     0.013,
+     0.632,
+     0.412
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "soufflet",
+   "name": "Soufflet de forge",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.209,
+     0.0,
+     0.0,
+     0.55,
+     1.15
+    ],
+    [
+     0.33,
+     0.0,
+     0.0,
+     0.55,
+     1.15
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "perchoir_hiboux",
+   "name": "Perchoir à hiboux",
+   "category": "decor",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.219,
+     0.0,
+     0.0,
+     0.672,
+     1.875
+    ],
+    [
+     0.219,
+     0.0,
+     0.0,
+     0.672,
+     1.875
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "banquette_train",
+   "name": "Banquette de train",
+   "category": "sieges",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.044,
+     1.0,
+     2.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.044,
+     1.0,
+     2.0
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.525,
+     -0.062
+    ],
+    [
+     1.0,
+     0.525,
+     -0.062
+    ]
+   ],
+   "cells": []
+  },
+  {
+   "id": "chariot_bagages",
+   "name": "Chariot à bagages",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     -0.062,
+     1.05,
+     1.384
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "charrette",
+   "name": "Charrette de foin",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.094,
+     -0.0,
+     0.0,
+     0.963,
+     1.635
+    ],
+    [
+     1.031,
+     -0.0,
+     0.0,
+     0.963,
+     1.635
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "brouette",
+   "name": "Brouette",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.312,
+     0.75,
+     1.251
+    ],
+    [
+     0.0,
+     0.0,
+     0.438,
+     0.75,
+     1.251
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "puits",
+   "name": "Puits",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.35,
+     1.887
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "panneau",
+   "name": "Poteau indicateur",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.527,
+     0.0,
+     0.0,
+     0.375,
+     1.887
+    ],
+    [
+     -0.176,
+     0.0,
+     0.0,
+     0.375,
+     1.887
+    ],
+    [
+     0.176,
+     0.0,
+     0.0,
+     0.375,
+     1.887
+    ],
+    [
+     0.527,
+     0.0,
+     0.0,
+     0.375,
+     1.887
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "botte_foin",
+   "name": "Bottes de foin",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.006,
+     1.062,
+     1.0
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "epouvantail",
+   "name": "Épouvantail",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.269,
+     0.0,
+     0.0,
+     0.55,
+     1.9
+    ],
+    [
+     0.269,
+     0.0,
+     0.0,
+     0.55,
+     1.9
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "tente",
+   "name": "Tente de toile",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.025,
+     -0.018,
+     0.0,
+     1.5,
+     0.881
+    ],
+    [
+     0.975,
+     -0.018,
+     0.0,
+     1.5,
+     0.881
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "sac_couchage",
+   "name": "Sac de couchage",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -1.135,
+     0.812,
+     0.331
+    ],
+    [
+     0.0,
+     0.0,
+     -0.494,
+     0.812,
+     0.331
+    ],
+    [
+     0.0,
+     0.0,
+     0.148,
+     0.812,
+     0.331
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.188,
+     -0.5
+    ]
+   ],
+   "cells": [],
+   "lie": true
+  },
+  {
+   "id": "feu_camp",
+   "name": "Feu de camp",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     -0.019,
+     0.0,
+     1.1,
+     0.788
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    15,
+    0.0,
+    0.625,
+    0.0
+   ],
+   "toggle": "feu_camp_eteint",
+   "kind": "fire",
+   "on": true
+  },
+  {
+   "id": "feu_camp_eteint",
+   "name": "Feu de camp (éteint)",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     -0.019,
+     0.0,
+     1.1,
+     0.788
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "toggle": "feu_camp",
+   "kind": "fire",
+   "on": false,
+   "hidden": true
+  },
+  {
+   "id": "abreuvoir",
+   "name": "Abreuvoir",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.125,
+     0.0,
+     0.0,
+     0.725,
+     0.65
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.725,
+     0.65
+    ],
+    [
+     1.125,
+     0.0,
+     0.0,
+     0.725,
+     0.65
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "barque",
+   "name": "Barque",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.983,
+     0.908,
+     0.537
+    ],
+    [
+     0.0,
+     0.0,
+     -0.075,
+     0.908,
+     0.537
+    ],
+    [
+     0.0,
+     0.0,
+     0.833,
+     0.908,
+     0.537
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "filet_peche",
+   "name": "Séchoir à filets",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.231,
+     0.0,
+     0.0,
+     0.488,
+     1.688
+    ],
+    [
+     0.256,
+     0.0,
+     0.0,
+     0.488,
+     1.688
+    ],
+    [
+     0.744,
+     0.0,
+     0.0,
+     0.488,
+     1.688
+    ],
+    [
+     1.231,
+     0.0,
+     0.0,
+     0.488,
+     1.688
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "casier_peche",
+   "name": "Casiers de pêche",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.016,
+     0.0,
+     -0.024,
+     0.947,
+     0.662
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "etendoir",
+   "name": "Fil à linge",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.203,
+     0.0,
+     -0.184,
+     0.469,
+     1.75
+    ],
+    [
+     0.266,
+     0.0,
+     -0.184,
+     0.469,
+     1.75
+    ],
+    [
+     0.734,
+     0.0,
+     -0.184,
+     0.469,
+     1.75
+    ],
+    [
+     1.203,
+     0.0,
+     -0.184,
+     0.469,
+     1.75
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "niche_chien",
+   "name": "Niche",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.069,
+     1.188,
+     1.038
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "citrouille_geante",
+   "name": "Citrouille géante",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.0,
+     0.0,
+     0.0,
+     1.485,
+     1.15
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "pierre_tombale",
+   "name": "Pierre tombale",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.003,
+     0.931,
+     1.0
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "croix_tombe",
+   "name": "Croix celtique",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.18,
+     0.0,
+     0.025,
+     0.512,
+     1.762
+    ],
+    [
+     0.173,
+     0.0,
+     0.025,
+     0.512,
+     1.762
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "cercueil",
+   "name": "Cercueil",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -1.099,
+     0.812,
+     0.444
+    ],
+    [
+     0.0,
+     0.0,
+     -0.484,
+     0.812,
+     0.444
+    ],
+    [
+     0.0,
+     0.0,
+     0.13,
+     0.812,
+     0.444
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "tas_buches",
+   "name": "Tas de bûches",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.072,
+     1.0,
+     1.338
+    ],
+    [
+     1.0,
+     0.0,
+     0.072,
+     1.0,
+     1.338
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "etal_marche",
+   "name": "Étal de marché",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.03,
+     1.078,
+     1.736
+    ],
+    [
+     1.0,
+     0.0,
+     -0.03,
+     1.078,
+     1.736
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "caisses_pile",
+   "name": "Pile de caisses",
+   "category": "exterieur",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.027,
+     0.0,
+     -0.034,
+     0.942,
+     1.863
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ossements",
+   "name": "Ossements",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.004,
+     0.0,
+     0.012,
+     0.925,
+     0.338
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "squelette_enchaine",
+   "name": "Squelette enchaîné",
+   "category": "donjon",
+   "mount": "wall",
+   "hitboxes": [
+    [
+     -0.333,
+     0.037,
+     0.279,
+     0.442,
+     1.962
+    ],
+    [
+     0.0,
+     0.037,
+     0.279,
+     0.442,
+     1.962
+    ],
+    [
+     0.333,
+     0.037,
+     0.279,
+     0.442,
+     1.962
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "chaines",
+   "name": "Chaînes et menottes",
+   "category": "donjon",
+   "mount": "ceiling",
+   "hitboxes": [
+    [
+     -0.172,
+     -0.894,
+     0.0,
+     0.375,
+     1.894
+    ],
+    [
+     0.172,
+     -0.894,
+     0.0,
+     0.375,
+     1.894
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "cocon",
+   "name": "Cocon d'araignée",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     -0.007,
+     0.0,
+     0.925,
+     2.007
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "oeufs_araignee",
+   "name": "Œufs d'araignée",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.25,
+     0.394
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "statue_serpent",
+   "name": "Statue de serpent",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.007,
+     0.877,
+     1.637
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "light": [
+    6,
+    0.0,
+    1.562,
+    -0.75
+   ]
+  },
+  {
+   "id": "wagonnet",
+   "name": "Wagonnet de mine",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.019
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "pioches",
+   "name": "Outils de mineur",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.081,
+     -0.014,
+     0.011,
+     1.038,
+     1.415
+    ]
+   ],
+   "seats": [],
+   "cells": [],
+   "light": [
+    12,
+    -0.263,
+    0.375,
+    -0.338
+   ]
+  },
+  {
+   "id": "tas_or",
+   "name": "Tas d'or",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.131,
+     0.537
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "cage_fer",
+   "name": "Cage de fer",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.011,
+     0.834,
+     1.738
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "autel",
+   "name": "Autel de pierre",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.017,
+     1.0,
+     1.35
+    ],
+    [
+     1.0,
+     0.0,
+     -0.017,
+     1.0,
+     1.35
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "light": [
+    12,
+    0.5,
+    1.25,
+    0.0
+   ]
+  },
+  {
+   "id": "sarcophage",
+   "name": "Sarcophage",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -0.953,
+     0.969,
+     0.925
+    ],
+    [
+     0.0,
+     0.0,
+     0.016,
+     0.969,
+     0.925
+    ]
+   ],
+   "seats": [],
+   "cells": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ancre",
+   "name": "Ancre rouillée",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     -0.017,
+     0.002,
+     0.975,
+     1.645
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "barre_navire",
+   "name": "Barre de navire",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.25,
+     0.0,
+     0.084,
+     0.631,
+     1.506
+    ],
+    [
+     0.25,
+     0.0,
+     0.084,
+     0.631,
+     1.506
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "hamac",
+   "name": "Hamac",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.0,
+     0.0,
+     -1.14,
+     0.688,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     -0.469,
+     0.688,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.202,
+     0.688,
+     1.0
+    ]
+   ],
+   "seats": [
+    [
+     0.0,
+     0.494,
+     -0.5
+    ]
+   ],
+   "cells": [],
+   "lie": true
+  },
+  {
+   "id": "amphore",
+   "name": "Amphores",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.02,
+     -0.0,
+     -0.02,
+     1.078,
+     1.063
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "stalagmites",
+   "name": "Stalagmites",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     0.019,
+     0.0,
+     0.019,
+     0.987,
+     1.688
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  },
+  {
+   "id": "toiles",
+   "name": "Toiles d'araignée",
+   "category": "donjon",
+   "mount": "floor",
+   "hitboxes": [
+    [
+     -0.01,
+     0.375,
+     0.01,
+     0.994,
+     1.614
+    ]
+   ],
+   "seats": [],
+   "cells": []
+  }
+ ],
+ "sets": [
+  {
+   "id": "coin_repas",
+   "name": "Table et quatre chaises",
+   "icon": "table",
+   "pieces": [
+    {
+     "type": "table",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "chaise",
+     "x": 0,
+     "y": 0,
+     "z": -1,
+     "yaw": 180
+    },
+    {
+     "type": "chaise",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "yaw": 0
+    },
+    {
+     "type": "chaise",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "yaw": -90
+    },
+    {
+     "type": "chaise",
+     "x": -1,
+     "y": 0,
+     "z": 0,
+     "yaw": 90
+    }
+   ]
+  },
+  {
+   "id": "banquet",
+   "name": "Banquet de la Grande Salle",
+   "icon": "table_dressee",
+   "pieces": [
+    {
+     "type": "table_dressee",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "banc_long",
+     "x": 0,
+     "y": 0,
+     "z": -1,
+     "yaw": 180
+    },
+    {
+     "type": "banc_long",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "id": "coin_cheminee",
+   "name": "Coin cheminée",
+   "icon": "cheminee",
+   "pieces": [
+    {
+     "type": "cheminee",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "tapis_rouge",
+     "x": 0.5,
+     "y": 0,
+     "z": -2,
+     "yaw": 0
+    },
+    {
+     "type": "table_basse",
+     "x": 0.5,
+     "y": 0,
+     "z": -2,
+     "yaw": 0
+    },
+    {
+     "type": "fauteuil",
+     "x": -1,
+     "y": 0,
+     "z": -2.5,
+     "yaw": 157.5
+    },
+    {
+     "type": "fauteuil",
+     "x": 2,
+     "y": 0,
+     "z": -2.5,
+     "yaw": -157.5
+    }
+   ]
+  },
+  {
+   "id": "salon",
+   "name": "Salon",
+   "icon": "canape",
+   "pieces": [
+    {
+     "type": "canape",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "tapis_bleu",
+     "x": 0.5,
+     "y": 0,
+     "z": -1.5,
+     "yaw": 0
+    },
+    {
+     "type": "table_basse",
+     "x": 0.5,
+     "y": 0,
+     "z": -1.5,
+     "yaw": 0
+    },
+    {
+     "type": "fauteuil",
+     "x": -1.5,
+     "y": 0,
+     "z": -1.5,
+     "yaw": 90
+    },
+    {
+     "type": "plante",
+     "x": 2.5,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "id": "coin_lecture",
+   "name": "Coin lecture",
+   "icon": "fauteuil",
+   "pieces": [
+    {
+     "type": "fauteuil",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "table_ronde",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "pile_livres",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "yaw": 22.5
+    },
+    {
+     "type": "chandelier",
+     "x": -1,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "id": "chambre",
+   "name": "Chambre",
+   "icon": "lit_baldaquin",
+   "pieces": [
+    {
+     "type": "lit_baldaquin",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "chevet",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "chevet",
+     "x": -1,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "malle",
+     "x": 0,
+     "y": 0,
+     "z": -2,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "id": "dortoir",
+   "name": "Dortoir (deux lits)",
+   "icon": "lit",
+   "pieces": [
+    {
+     "type": "lit",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "chevet",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "lit",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "malle",
+     "x": 0,
+     "y": 0,
+     "z": -2,
+     "yaw": 0
+    },
+    {
+     "type": "malle",
+     "x": 2,
+     "y": 0,
+     "z": -2,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "id": "bureau_etude",
+   "name": "Bureau d'étude",
+   "icon": "bureau",
+   "pieces": [
+    {
+     "type": "bureau",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "chaise_haute",
+     "x": 0.75,
+     "y": 0,
+     "z": -1,
+     "yaw": 180
+    },
+    {
+     "type": "bibliotheque",
+     "x": -1,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "globe",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "id": "mur_livres",
+   "name": "Mur de bibliothèques",
+   "icon": "bibliotheque",
+   "pieces": [
+    {
+     "type": "bibliotheque",
+     "x": -1,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "bibliotheque",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "bibliotheque",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "chandelier",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "id": "labo_potions",
+   "name": "Laboratoire de potions",
+   "icon": "chaudron_fumant",
+   "pieces": [
+    {
+     "type": "table_potions",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "tabouret",
+     "x": 0.5,
+     "y": 0,
+     "z": -1,
+     "yaw": 180
+    },
+    {
+     "type": "chaudron_fumant",
+     "x": -1.5,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "etagere_potions",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "id": "salle_trone",
+   "name": "Salle du trône",
+   "icon": "trone",
+   "pieces": [
+    {
+     "type": "trone",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "tapis_rouge",
+     "x": 0,
+     "y": 0,
+     "z": -2,
+     "yaw": 0
+    },
+    {
+     "type": "brasero",
+     "x": -2,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "brasero",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "armure",
+     "x": -3,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "armure",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "id": "echecs",
+   "name": "Partie d'échecs",
+   "icon": "echiquier",
+   "pieces": [
+    {
+     "type": "echiquier",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "yaw": 0
+    },
+    {
+     "type": "tabouret",
+     "x": 0,
+     "y": 0,
+     "z": -1,
+     "yaw": 180
+    },
+    {
+     "type": "tabouret",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "yaw": 0
+    }
+   ]
+  }
+ ]
+}

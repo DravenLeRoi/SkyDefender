@@ -1,0 +1,1 @@
+Développé par \_Pqin, construit par FFManchot, pack de ressources par Kearraa, hébergé par Skyvence. Projet de fans non officiel, inspiré de l'univers de Harry Potter, sans lien avec Warner Bros., J.K. Rowling, Mojang ou Microsoft.

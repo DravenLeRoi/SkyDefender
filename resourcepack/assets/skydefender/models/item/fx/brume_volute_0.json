@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "tex": "skydefender:item/fx/brume_volute_0",
+    "particle": "skydefender:item/fx/brume_volute_0"
+  },
+  "elements": [
+    {
+      "from": [
+        -16,
+        -16,
+        8
+      ],
+      "to": [
+        32,
+        32,
+        8
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tex"
+        },
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#tex"
+        }
+      }
+    }
+  ]
+}

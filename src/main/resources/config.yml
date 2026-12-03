@@ -1,0 +1,359 @@
+# Lu au démarrage du plugin. Modifier ce fichier serveur arrêté : le menu Paramètres réécrit tout le fichier, et il n'est
+# jamais relu en route. Un fichier déjà installé garde ses valeurs et ses commentaires (les clés nouvelles y sont ajoutées).
+# Illisible (faute de frappe) : le serveur démarre avec les réglages d'origine, sans y toucher, et prévient les opérateurs.
+
+# Playtest : aucune limite d'attaquants ni de défenseurs (zéro accepté), et les défenseurs ne peuvent pas gagner.
+# Remettre à false pour une vraie partie.
+playtest: true
+
+# ── Équipes ──────────────────────────────────────────────────────────────────
+def:
+  # Nombre maximum de défenseurs
+  max: 4
+  # Tirs alliés entre défenseurs
+  pvp: false
+  # Vies de chaque défenseur (les attaquants n'en ont qu'une)
+  lives: 3
+  # Points de vie de TOUS les joueurs, attaquants compris (2 = 1 cœur ; le nom « def. » est historique)
+  health: 30
+  # Secondes d'attente avant la réapparition d'un défenseur
+  respawn-delay: 15
+  # Secondes de Force 5 et de Résistance 5 d'un défenseur qui revient (réapparition ou Pierre philosophale), même s'il
+  # attaque ; 0 = aucune
+  respawn-power: 5
+
+# Secondes sans dégâts ni sort hostile d'un attaquant ramené au cimetière (levées dès qu'il attaque, même par un sort ;
+# 0 = aucune)
+respawn-protection: 3
+
+# Prise du drapeau : après l'activation du PvP, un attaquant frappe le drapeau puis doit rester près de lui ce nombre de
+# secondes. L'interrompent : un coup (même paré au bouclier), un sort qui blesse, une chute, une explosion, un monstre, la
+# noyade, le brouillard, le gel, le désarmement, Stupéfix, la Cape d'invisibilité et Apparition. Pas la lave, le feu, le
+# cactus, le magma ni les dégâts du deathmatch.
+flag:
+  capture-seconds: 12
+  # Durée de la prise pendant le deathmatch (jamais plus longue que la normale)
+  deathmatch-capture-seconds: 5
+  # Hauteur maximale où un défenseur peut poser le drapeau (257 : la pointe de la plus haute flèche du château)
+  max-y: 257
+
+# Deathmatch : à la minute donnée, les défenseurs n'ont plus de vie bonus (une mort = éliminé), le drapeau est
+# révélé à tous (en surbrillance) et rester sous la hauteur minimale, ou hors du rayon de l'île (map.island-radius),
+# fait perdre de la vie, de plus en plus vite.
+# Annonces 10, 5, 3 et 1 minute avant ; à 3 et 1 minute, les joueurs hors de l'île reçoivent aussi un titre.
+# Le bouclier du château l'empêche de commencer avant le PvP : le lancement est refusé.
+deathmatch:
+  enabled: true
+  time: 60              # minute de début
+  min-y: 150            # en dessous de cette hauteur, on perd de la vie
+  ramp-seconds: 180     # 1 cœur toutes les 5 s pendant 30 s, puis montée jusqu'aux dégâts maximum à ce temps passé en dessous
+  max-damage: 50        # dégâts maximum, en % de la vie maximale, toutes les 2 s
+
+# Minute à laquelle le PvP s'active
+pvp: 20
+
+# Bouclier du château : jusqu'au PvP, les attaquants ne peuvent pas entrer sur l'île (ni blocs, ni perles, ni sorts).
+# Ils peuvent préparer leur tour en dessous ; les défenseurs passent librement. Il éclate à l'activation du PvP.
+shield:
+  enabled: true
+  radius: 136           # rayon autour du centre de la carte (l'île et ses îlots vont jusqu'à 133)
+  min-y: 138            # hauteur du fond, sous la roche de l'île (143)
+
+# Minutes laissées à un joueur déconnecté (en pleine partie, ou pendant le lancement) pour revenir avant d'être éliminé
+# (0 = immédiat)
+disconnect-grace: 5
+
+# ── Survie (toute la partie, sauf Felix Felicis : jusqu'au PvP) ──────────────
+# La vie ne remonte jamais toute seule (ultra hardcore, sans réglage) : pommes dorées, potions et sorts soignent toujours.
+pve:
+  # Felix Felicis : la première mort PvE de chaque joueur est annulée, tant que le PvP n'est pas activé
+  felix-felicis:
+    enabled: true
+    # Points de vie au retour (8 = 4 cœurs)
+    health: 8
+    # Secondes de régénération et de résistance au feu offertes
+    effect-seconds: 8
+  # Multiplicateur des dégâts des monstres (0.5 = moitié)
+  mob-damage: 0.5
+  # Multiplicateur des dégâts de chute
+  fall-damage: 0.5
+  # Minutes pendant lesquelles feu et lave ne blessent pas (0 = jamais)
+  fire-safe-minutes: 10
+  # Vitesse de la faim (1 = normale, 0.5 = deux fois plus lente)
+  hunger-rate: 0.5
+  # Créatures qui n'apparaissent pas en partie
+  blocked-mobs: [CREEPER, PHANTOM, GHAST, VEX, BLAZE, BREEZE]
+
+# ── Donjons ──────────────────────────────────────────────────────────────────
+# Les coffres des structures dangereuses sont scellés : des gardiens surgissent quand on approche, et le coffre ne
+# s'ouvre qu'une fois tous vaincus (une seule vague). Pas de générateur ; loots au niveau de la Chambre des Secrets.
+dungeons:
+  # false : coffres libres, loots d'origine ET générateurs de monstres de la carte (retirés seulement si les donjons sont actifs)
+  enabled: true
+  # Nombre de gardiens (1 = normal, 2 = deux fois plus)
+  guards: 1.0
+  # Vie des gardiens (encore multipliée par la rareté de la salle : ×1,25 moyen, ×1,5 rare, ×1,75 très rare ; chef ×1,9)
+  health: 1.0
+  # Dégâts des gardiens (1 = Minecraft ; les autres monstres suivent pve.mob-damage)
+  damage: 0.7
+  # Modèles 3D des gardiens et de leur chef (avec le pack de ressources ; sinon l'apparence de Minecraft)
+  models: true
+  # Compétences du chef de chaque donjon (elles demandent les modèles 3D)
+  skills: true
+  # Dégâts des compétences (1 = normal ; « damage » ci-dessus s'y applique aussi)
+  skill-damage: 1.0
+  # Secondes de repos d'un chef après une compétence (2 au moins ; de 1 s de moins à 1,5 s de plus, au hasard)
+  skill-cooldown: 7
+  # true : détails des gardiens et de leurs modèles dans la console (mise au point)
+  debug: false
+
+# ── Bordure ──────────────────────────────────────────────────────────────────
+border:
+  # false : le brouillard reste fixe, au rayon de départ
+  activated: true
+  # Minute à laquelle la bordure commence à se réduire
+  time: 10
+  # Rayons de départ et final (en blocs). 500 = toute la carte. Sous 200, la carte n'a pas de points d'apparition au sol : les
+  # attaquants partent du ciel, ou du sol sous l'île si le ciel est dans le bouclier ; sous 203, l'autel du cimetière est
+  # dans le brouillard dès le début. Le drapeau ne se pose pas au-delà du rayon final (sauf bordure fixe).
+  max: 150
+  min: 50
+  # Vitesse de réduction (blocs/seconde)
+  speed: 2.0
+  # La bordure est un brouillard : dégâts par seconde et par bloc à l'intérieur, en plus d'un point de vie par seconde
+  # (20 au plus)
+  damage: 0.2
+
+# ── Préparation ──────────────────────────────────────────────────────────────
+harvest:
+  # (cuir ×2 et flèches de squelette ×3 : toujours actifs, sans réglage)
+  # Casser une bûche abat tout l'arbre (s'accroupir pour casser un seul bloc)
+  timber: true
+  timber-max: 128
+  # CutClean : minerais de fer et d'or déjà fondus, viandes déjà cuites (zombies : steak cuit)
+  cutclean: true
+  # Flèches données en plus en cassant du gravier (0 = aucune ; le gravier posé par un joueur n'en donne pas)
+  gravel-arrows: 1
+  # Multiplicateur des diamants, or, redstone et lapis tirés des minerais
+  loot-multiplier: 2
+  # Chance qu'une feuille (cassée ou qui pourrit) donne une pomme (0.05 = 5 %) ; elle ne donne rien d'autre
+  apple-chance: 0.05
+
+# ── Minerais (Paramètres → Récolte → Minerais) ───────────────────────────────
+# La carte ne contient aucun minerai (hors île). Le plugin ne les pose que quand l'hôte clique « Générer » sur cette page, au
+# lobby : à refaire après chaque redémarrage (la carte est recréée) et après un changement de quantité. Ils sont semés au
+# hasard dans toute la roche (volume tiré de minerais_sites.csv), au pourcentage de Minecraft normal.
+ores:
+  # Quantité : multiplicateur de ×1 (autant que dans Minecraft normal) à ×10
+  multiplier: 1
+  # Expérience donnée par les minerais, en % de la normale (fonte automatique comprise)
+  xp-percent: 100
+  # TODO (fin du développement) : passer à true pour interdire le lancement tant que les minerais ne sont pas générés
+  required-to-launch: false
+  # Minerais spéciaux, tous ensemble, en % des blocs de diamant (20 = cinq fois moins que le diamant)
+  special-percent: 20
+  # Niveaux d'expérience donnés par une Pierre de lune
+  moonstone-levels: 3
+  # Patronus (Souvenir heureux = 8 Cristaux de Patronus)
+  patronus:
+    seconds: 30          # durée de la protection
+    absorb-percent: 50   # part des dégâts absorbée
+    absorb-max: 12       # dégâts absorbés au total avant qu'il se dissipe (12 = 6 cœurs)
+  # Pierre philosophale (3 Éclats) : une seconde vie une fois le PvP actif. Un défenseur revient aussitôt sur l'île, un
+  # attaquant à un endroit au hasard de la carte
+  philosopher:
+    delay: 4             # secondes avant le retour d'un attaquant
+    health: 50           # vie au retour, en % de la vie maximale
+    deathmatch: false    # true : elle fonctionne aussi pendant le deathmatch
+
+# Enchantements ajoutés d'office à tous les outils (pioches, haches, pelles, houes, cisailles) : ceux de l'inventaire
+# au démarrage et ceux fabriqués pendant la partie (0 = aucun)
+tools:
+  efficiency: 3
+  unbreaking: 3
+
+# ── Modèle de carte ──────────────────────────────────────────────────────────
+# true : la partie se joue dans une copie de la carte (monde « sd_game »), recréée depuis le dossier
+# plugins/SkyDefender/map à chaque démarrage ou rechargement du plugin, jamais en fin de partie : pour rejouer sur une
+# carte neuve, redémarrer le serveur. Le modèle est créé la première fois à partir du monde principal du serveur, et refait
+# depuis ce monde quand le numéro « version » de plugins/SkyDefender/skydefender_map.yml change (l'ancien modèle est gardé
+# dans map_backups, trois copies). Le mode édition du lobby (page principale des Paramètres → « Éditer le lobby ») et
+# l'import d'objets 3D le réécrivent.
+# false : la partie se joue directement dans le monde « map.world », qui n'est jamais restauré.
+# reset-on-load : true = carte remise à neuf depuis le modèle à chaque démarrage ou rechargement ;
+# false = carte gardée telle quelle d'un démarrage à l'autre (réglage des tests).
+template:
+  enabled: true
+  reset-on-load: true
+
+# ── Objets 3D (meubles) ──────────────────────────────────────────────────────
+# Posés depuis le panel « Objets 3D » du mode édition du lobby, ou par le fichier furniture_import.yml.
+# seat-offset : hauteur ajoutée aux assises, en blocs (négatif : le joueur s'assoit plus bas).
+# lie-yaw : angle ajouté au corps du joueur allongé sur un lit, en degrés (180 si la tête est du mauvais côté).
+# view-distance : distance d'affichage selon la taille du meuble, en blocs (pour un joueur à 100 % de « distance des
+#   entités ») : petit = chaise, bougeoir, fioles ; moyen = bureau, bibliothèque, lustre ; grand = table de banquet, canapé.
+# culling : ne pas dessiner un meuble hors du champ de vision (false pour revenir à l'ancien comportement).
+furniture:
+  seat-offset: 0.0
+  lie-yaw: 0.0
+  view-distance:
+    small: 32
+    medium: 48
+    large: 64
+  culling: true
+  # Zones de clic qui ne servent à aucun joueur (meuble de l'île où l'on ne peut ni s'asseoir, ni rien ouvrir ou
+  # allumer) : envoyées seulement aux éditeurs. false : envoyées à tout le monde, comme avant.
+  hide-idle-zones: true
+
+# ── Carte ────────────────────────────────────────────────────────────────────
+# Valeurs de secours : celles de la carte générée par maps/skydefender (section « map » de
+# maps/skydefender/sortie/skydefender_map.yml). Seuls world, island-radius et floo servent avec use-map-file: true.
+map:
+  world: world
+  # true : lobby, center, defender-spawn, flag, campfire-arrival et island-min-y sont lus dans skydefender_map.yml (dossier
+  # du plugin, sinon la copie embarquée dans le jar), comme les points d'apparition au sol, les coffres, les générateurs et
+  # le cimetière. world, island-radius et floo sont toujours lus ici.
+  # false : tout est lu ici ; les attaquants partent du ciel, il n'y a ni donjons gardés ni Reliques, et les générateurs restent.
+  use-map-file: true
+  # Hauteur sous laquelle un joueur est considéré comme tombé de l'île
+  island-min-y: 140
+  # Rayon de l'île autour du centre, îlots compris : le drapeau ne peut pas être posé plus loin, et on n'est en
+  # sécurité pendant le deathmatch que dans ce rayon (0 = pas de limite)
+  island-radius: 134
+  # Apparition dans le lobby
+  lobby: {x: 22.5, y: 192.0, z: -8.5, yaw: 90, pitch: 0}
+  # Centre de la carte (bordure, cercle des attaquants, boussole)
+  center: {x: 0.5, y: 192.0, z: 0.5}
+  # Apparition / réapparition des défenseurs
+  defender-spawn: {x: 0.5, y: 192.0, z: 13.5, yaw: 0, pitch: 0}
+  # Position initiale du drapeau (bloc)
+  flag: {x: 0, y: 192, z: 22}
+  # Cheminée de l'île où un défenseur reste 5 secondes pour descendre au sol (modèle 3D affiché par le plugin ;
+  # yaw : côté par lequel on entre, 180 = nord, 0 = sud, 90 = ouest, -90 = est)
+  floo: {x: 12.5, y: 192.0, z: -16.5, yaw: 180}
+  # Arrivée sur l'île depuis un feu de camp posé au sol
+  campfire-arrival: {x: 0.5, y: 192.0, z: -26.5, yaw: 0, pitch: 0}
+
+# ── Sorts ────────────────────────────────────────────────────────────────────
+# Temps de recharge de chaque sort, en secondes
+cooldowns:
+  fireball: 12        # Boule du Phénix
+  teleport: 25        # Portus Instantum
+  speed: 35           # Celeritas
+  accio: 30           # Accio
+  fulgurchaine: 60    # Fulgur Dumbledore
+  switch: 40          # Switch
+  ventus: 20          # Ventus
+  apparition: 50      # Apparition
+  freeze: 30          # Imobulus
+  lumos: 30           # Lumos
+  avadakedavra: 35    # Avada Kedavra
+  episkey: 40         # Episkey
+  protegomaxima: 45   # Protego Maxima
+  portals: 90         # Umbra Porta
+  expelliarmus: 15    # Expelliarmus
+  protego: 18         # Protego
+  stupefix: 20        # Stupéfix
+  bombarda: 20        # Bombarda
+  reparo: 25          # Reparo
+  skyvence: 60        # Bon anniversaire Skyvence !
+
+# Sorts retirés de la partie (identifiants ci-dessus, ex. [skyvence, avadakedavra])
+disabled-spells: []
+
+# Coût de déblocage de chaque sort, en niveaux d'expérience (0 = disponible d'office)
+unlock-levels:
+  lumos: 3            # Lumos
+  speed: 3            # Celeritas
+  teleport: 5         # Portus Instantum
+  accio: 5            # Accio
+  ventus: 5           # Ventus
+  switch: 6           # Switch
+  fireball: 6         # Boule du Phénix
+  episkey: 8          # Episkey
+  freeze: 8           # Imobulus
+  fulgurchaine: 8     # Fulgur Dumbledore
+  portals: 8          # Umbra Porta
+  apparition: 10      # Apparition
+  protegomaxima: 10   # Protego Maxima
+  avadakedavra: 12    # Avada Kedavra
+  protego: 4          # Protego
+  expelliarmus: 5     # Expelliarmus
+  reparo: 5           # Reparo
+  stupefix: 6         # Stupéfix
+  bombarda: 7         # Bombarda
+  skyvence: 0         # Bon anniversaire Skyvence !
+
+# Réglages propres à certains sorts (modifiables dans Paramètres → Sorts → le sort, carte du bas à droite)
+spell-settings:
+  expelliarmus:
+    duration: 3.0     # secondes de désarmement (ni sorts, ni coups, ni tirs, objet en main bloqué)
+    range: 30         # portée du trait (blocs)
+  stupefix:
+    duration: 2.0     # secondes d'étourdissement (immobilisé, ni sorts ni coups)
+    range: 30         # portée du trait (blocs)
+  protego:
+    duration: 2.5     # secondes de bouclier (sorts hostiles, coups, projectiles, explosions ; ni chute, ni feu, ni lave)
+  reparo:
+    radius: 4         # rayon de réparation autour du point visé (blocs)
+    memory: 90        # ancienneté maximale d'un bloc cassé pour être réparé (secondes, 300 au plus)
+    max-blocks: 64    # blocs remis en place par lancer
+  bombarda:
+    radius: 2.5       # rayon où les blocs sont pulvérisés (blocs) ; ennemis touchés 1,5 bloc plus loin ; rien n'est cassé avant le PvP
+    damage: 6         # dégâts au centre, en points de vie (moitié à la limite de la zone)
+
+# ── Musiques du pack ─────────────────────────────────────────────────────────
+# Elles suivent le curseur « Musique » de chaque joueur. Sans pack de ressources, rien n'est joué.
+music:
+  lobby: true     # boucle « Les Îles du Ciel » dans le lobby
+  combat: true    # boucle « Défendre l'île » à partir de l'activation du PvP
+  jingles: true   # fanfare du début de partie (les musiques de victoire et de défaite sont toujours jouées)
+  volume: 1.0     # de 0 à 1, pour toutes
+
+# Page ouverte par le livre des règles (lien https)
+wiki-url: "https://dravenleroi.github.io/SkyDefender/"
+
+# Pack de ressources (baguette, icônes des sorts, HUD, menus, sons, musiques).
+# Le zip est construit depuis resourcepack/ et embarqué dans le jar. Par défaut il est servi en HTTP
+# sur le port du serveur Minecraft lui-même : rien à ouvrir en plus.
+resource-pack:
+  enabled: true
+  required: true          # refuser le pack = déconnexion
+  prompt: "Ce pack ajoute la baguette, les sorts, les menus et les musiques de SkyDefender."
+  public-url: ""          # URL externe du zip (sinon servi par le plugin)
+  host: ""                # adresse fixe dans l'URL (sinon celle utilisée par chaque joueur)
+  same-port: true         # servi sur le port Minecraft ; false = port séparé ci-dessous
+  port: 8766              # port séparé (same-port: false, ou si le port du jeu ne peut pas servir le pack)
+  bind: "0.0.0.0"         # adresse d'écoute de ce port
+
+# ── Cimetière ────────────────────────────────────────────────────────────────
+# Un attaquant y ramène un attaquant éliminé, en restant quelques secondes près de l'autel sans être touché.
+# Impossible pendant le deathmatch ou quand le brouillard a recouvert le cimetière.
+graveyard:
+  enabled: true
+  ritual-seconds: 10
+  health-cost: 25          # part de la vie maximale de départ que perd celui qui fait le rituel, à chaque retour, jusqu'à la fin (en %)
+  max-revives: 3           # rituels que chaque attaquant peut réussir (un même éliminé peut être ramené sans limite)
+  # Position de l'autel si le fichier de la carte ne connaît pas le cimetière (hauteur : sol cherché autour)
+  x: -150
+  y: 90
+  z: 136
+
+# ── Reliques de la Mort ──────────────────────────────────────────────────────
+# Trois reliques uniques, cachées à chaque partie dans des coffres de trois structures différentes.
+relics:
+  enabled: true
+  elder-wand:
+    cooldown-reduction: 30   # Baguette de Sureau : sorts rechargés plus vite (en %)
+    damage-bonus: 15         # Baguette de Sureau : dégâts des sorts en plus (en %)
+  resurrection-stone:
+    # Pierre de Résurrection : les joueurs tués par le porteur se relèvent en ombres qui combattent pour lui
+    shade-seconds: 15        # durée d'une ombre (doublée pour le Maître de la Mort)
+    max-shades: 2            # ombres en même temps (la plus ancienne se dissout)
+    shade-health: 20         # vie d'une ombre (20 = 10 cœurs)
+    shade-damage: 4          # dégâts par coup (4 = 2 cœurs)
+  invisibility-cloak:
+    attack-delay: 1          # Cape d'invisibilité : secondes après l'avoir retirée avant de pouvoir frapper ou lancer un sort
+  master:
+    terror-radius: 8         # Maître de la Mort (les trois reliques) : rayon de l'aura de terreur (blocs)
+    terror-slowness: 1       # niveau de lenteur des ennemis dans l'aura (ils ne régénèrent plus non plus)

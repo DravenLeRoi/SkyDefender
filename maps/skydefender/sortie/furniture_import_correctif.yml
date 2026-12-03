@@ -1,0 +1,332 @@
+# Amenagement en objets 3D de la carte du bas, ecrit par maps/skydefender/meubles_carte.py.
+# A deposer dans plugins/SkyDefender/ : applique au demarrage du plugin (ou depuis le panel Objets 3D),
+# puis renomme en furniture_import.fait.yml. Rejoue, il ne pose que les meubles qui manquent.
+blocks:
+  # Gare de Pre-au-Lard
+  - {at: [-96, 108, -285], set: "air"}
+  - {at: [-107, 108, -285], set: "air"}
+  # Coin de nature 02 (NO, camp, x -37, z -410)
+  - {at: [-36, 125, -413], set: "air"}
+  - {at: [-40, 125, -411], set: "air"}
+  - {at: [-35, 125, -409], set: "air"}
+  - {at: [-34, 125, -407], set: "air"}
+  # Coin de nature 04 (NO, halte, x -214, z -384)
+  - {at: [-214, 145, -384], set: "air"}
+  - {at: [-216, 145, -382], set: "air"}
+  # Coin de nature 06 (NO, mineur, x -196, z -28)
+  - {at: [-194, 86, -27], set: "air"}
+  - {at: [-198, 87, -29], set: "air"}
+  - {at: [-195, 86, -31], set: "air"}
+  # Coin de nature 09 (NO, charrette, x -256, z -63)
+  - {at: [-258, 92, -64], set: "air"}
+  - {at: [-254, 92, -61], set: "air"}
+  # Coin de nature 13 (NO, ruines, x -228, z -192)
+  - {at: [-230, 111, -194], set: "air"}
+  - {at: [-226, 110, -194], set: "air"}
+  - {at: [-228, 110, -194], set: "air"}
+  - {at: [-226, 110, -191], set: "air"}
+  - {at: [-230, 111, -191], set: "air"}
+  # Coin de nature 17 (NO, halte, x -193, z -99)
+  - {at: [-193, 92, -99], set: "air"}
+  - {at: [-195, 92, -97], set: "air"}
+  # Coin de nature 18 (SO, halte, x -311, z 26)
+  - {at: [-311, 96, 26], set: "air"}
+  - {at: [-313, 96, 28], set: "air"}
+  - {at: [-309, 96, 28], set: "air"}
+  # Coin de nature 22 (NO, mineur, x -334, z -166)
+  - {at: [-334, 132, -166], set: "air"}
+  - {at: [-333, 132, -169], set: "air"}
+  # Coin de nature 26 (NO, charrette, x -136, z -444)
+  - {at: [-136, 143, -444], set: "air"}
+  - {at: [-138, 144, -443], set: "air"}
+  - {at: [-138, 143, -445], set: "air"}
+  - {at: [-134, 143, -442], set: "air"}
+  # Coin de nature 28 (NO, ruines, x -215, z -324)
+  - {at: [-217, 132, -326], set: "air"}
+  - {at: [-213, 132, -326], set: "air"}
+  - {at: [-215, 132, -326], set: "air"}
+  - {at: [-213, 131, -323], set: "air"}
+  - {at: [-217, 131, -323], set: "air"}
+  # Coin de nature 33 (NE, halte, x 35, z -290)
+  - {at: [35, 98, -290], set: "air"}
+  - {at: [33, 98, -288], set: "air"}
+clear:
+  - {from: [-95, 108, -297], to: [-95, 108, -297]}   # banc_dossier
+  - {from: [-87, 108, -296], to: [-87, 108, -296]}   # comptoir
+  - {from: [-87, 108, -297], to: [-87, 108, -297]}   # tabouret
+  - {from: [-85, 108, -299], to: [-85, 108, -299]}   # casiers_poste
+  - {from: [-85, 108, -295], to: [-85, 108, -295]}   # valises
+  - {from: [-89, 108, -301], to: [-89, 108, -301]}   # horloge
+  - {from: [-87, 109, -293], to: [-87, 109, -293]}   # banc_dossier
+  - {from: [-96, 109, -293], to: [-96, 109, -293]}   # banc_dossier
+  - {from: [-100, 109, -290], to: [-100, 109, -290]}   # chariot_bagages
+  - {from: [-82, 109, -291], to: [-82, 109, -291]}   # chariot_bagages
+  - {from: [-90, 109, -289], to: [-90, 109, -289]}   # valises
+  - {from: [-109, 109, -292], to: [-109, 109, -292]}   # caisses_pile
+  - {from: [-108, 109, -292], to: [-108, 109, -292]}   # tonneau
+  - {from: [-75, 109, -292], to: [-75, 109, -292]}   # sac_postal
+  - {from: [-77, 109, -292], to: [-77, 109, -292]}   # panneau
+  - {from: [-95, 109, -285], to: [-95, 109, -285]}   # banquette_train
+  - {from: [-91, 109, -285], to: [-91, 109, -285]}   # banquette_train
+  - {from: [-106, 109, -285], to: [-106, 109, -285]}   # banquette_train
+  - {from: [-102, 109, -285], to: [-102, 109, -285]}   # banquette_train
+  - {from: [-30, 102, -285], to: [-30, 102, -285]}   # feu_camp
+  - {from: [-29, 103, -288], to: [-29, 103, -288]}   # tente
+  - {from: [-33, 103, -286], to: [-33, 103, -286]}   # sac_couchage
+  - {from: [-28, 102, -284], to: [-28, 102, -284]}   # tabouret
+  - {from: [-27, 102, -282], to: [-27, 102, -282]}   # tas_buches
+place:
+  # Gare de Pre-au-Lard
+  - {type: banc_dossier, block: [-97, 108, -295], yaw: 180}
+  - {type: tabouret, block: [-92, 108, -300], yaw: 0}
+  - {type: casiers_poste, block: [-93, 108, -301], yaw: 0}
+  - {type: casiers_poste, block: [-91, 108, -301], yaw: 0}
+  - {type: pile_livres, pos: [-90.500, 109.000, -297.500], yaw: 20}
+  - {type: lanterne, block: [-94, 109, -298], yaw: 0}
+  - {type: banc_dossier, block: [-85, 108, -298], yaw: 90}
+  - {type: horloge, block: [-85, 108, -295], yaw: 90}
+  - {type: valises, block: [-87, 108, -301], yaw: 0}
+  - {type: sac_postal, block: [-85, 108, -301], yaw: 0}
+  - {type: banc_dossier, block: [-87, 108, -293], yaw: 0}
+  - {type: banc_dossier, block: [-96, 108, -293], yaw: 0}
+  - {type: chariot_bagages, block: [-100, 108, -290], yaw: -90}
+  - {type: chariot_bagages, block: [-82, 108, -291], yaw: 90}
+  - {type: valises, block: [-90, 108, -289], yaw: 0}
+  - {type: caisses_pile, block: [-109, 108, -292], yaw: 0}
+  - {type: tonneau, block: [-108, 108, -292], yaw: 0}
+  - {type: sac_postal, block: [-75, 108, -292], yaw: 0}
+  - {type: panneau, block: [-77, 108, -292], yaw: 0}
+  - {type: banquette_train, block: [-95, 108, -285], yaw: 0}
+  - {type: banquette_train, block: [-91, 108, -285], yaw: 180}
+  - {type: banquette_train, block: [-106, 108, -285], yaw: 0}
+  - {type: banquette_train, block: [-102, 108, -285], yaw: 180}
+  # Greniers de Pre-au-Lard
+  - {type: toiles, block: [-152, 90, -154], yaw: 0}
+  - {type: toiles, block: [-152, 90, -147], yaw: 90}
+  - {type: toiles, block: [-158, 90, -147], yaw: 180}
+  - {type: epouvantail, pos: [-154.500, 90.000, -148.500], yaw: 238}
+  - {type: cadeaux, pos: [-157.500, 90.000, -150.500], yaw: 71}
+  - {type: amphore, pos: [-156.500, 90.000, -150.500], yaw: 163}
+  - {type: paravent, pos: [-155.500, 90.000, -148.500], yaw: 104}
+  - {type: chandelier_eteint, pos: [-155.500, 90.000, -147.500], yaw: 307}
+  - {type: sacs, pos: [-155.500, 90.000, -153.500], yaw: 33}
+  - {type: amphore, pos: [-155.500, 90.000, -150.500], yaw: 256}
+  - {type: cage_hibou, pos: [-156.500, 90.000, -147.500], yaw: 307}
+  - {type: valises, pos: [-154.500, 90.000, -149.500], yaw: 215}
+  - {type: toiles, block: [-94, 90, -154], yaw: 0}
+  - {type: toiles, block: [-94, 90, -147], yaw: 90}
+  - {type: toiles, block: [-100, 90, -147], yaw: 180}
+  - {type: horloge, pos: [-95.500, 90.000, -149.500], yaw: 149}
+  - {type: valises, pos: [-97.500, 90.000, -149.500], yaw: 33}
+  - {type: sacs, pos: [-94.500, 90.000, -148.500], yaw: 128}
+  - {type: malle, pos: [-95.500, 90.000, -146.500], yaw: 281}
+  - {type: caisse, pos: [-94.500, 90.000, -151.500], yaw: 163}
+  - {type: cage_hibou, pos: [-97.500, 90.000, -148.500], yaw: 163}
+  - {type: tabouret, pos: [-95.500, 90.000, -150.500], yaw: 281}
+  - {type: miroir, pos: [-93.500, 90.000, -151.500], yaw: 256}
+  - {type: botte_foin, pos: [-94.500, 90.000, -149.500], yaw: 104}
+  - {type: toiles, block: [-158, 90, -130], yaw: 0}
+  - {type: toiles, block: [-158, 90, -123], yaw: 90}
+  - {type: toiles, block: [-163, 90, -123], yaw: 180}
+  - {type: porte_manteau, pos: [-159.500, 90.000, -123.500], yaw: 163}
+  - {type: botte_foin, pos: [-160.500, 90.000, -129.500], yaw: 33}
+  - {type: tabouret, pos: [-159.500, 90.000, -126.500], yaw: 163}
+  - {type: caisses_pile, pos: [-158.500, 90.000, -128.500], yaw: 307}
+  - {type: baquet, pos: [-161.500, 90.000, -124.500], yaw: 104}
+  - {type: pile_livres, pos: [-162.500, 90.000, -125.500], yaw: 71}
+  - {type: amphore, pos: [-161.500, 90.000, -122.500], yaw: 256}
+  - {type: malle_ouverte, pos: [-162.500, 90.000, -123.500], yaw: 52}
+  - {type: toiles, block: [-90, 90, -130], yaw: 0}
+  - {type: toiles, block: [-90, 90, -123], yaw: 90}
+  - {type: toiles, block: [-95, 90, -123], yaw: 180}
+  - {type: armure, pos: [-89.500, 90.000, -127.500], yaw: 128}
+  - {type: pile_livres, pos: [-89.500, 90.000, -126.500], yaw: 307}
+  - {type: paravent, pos: [-89.500, 90.000, -124.500], yaw: 104}
+  - {type: tabouret, pos: [-89.500, 90.000, -123.500], yaw: 128}
+  - {type: miroir, pos: [-90.500, 90.000, -124.500], yaw: 281}
+  - {type: botte_foin, pos: [-91.500, 90.000, -124.500], yaw: 8}
+  - {type: miroir, pos: [-93.500, 90.000, -125.500], yaw: 256}
+  - {type: caisses_pile, pos: [-90.500, 90.000, -128.500], yaw: 238}
+  - {type: toiles, block: [-117, 95, -157], yaw: 0}
+  - {type: toiles, block: [-117, 95, -146], yaw: 90}
+  - {type: toiles, block: [-135, 95, -146], yaw: 180}
+  - {type: fut_biere, pos: [-122.500, 95.000, -154.500], yaw: 197}
+  - {type: fut_biere, pos: [-120.500, 95.000, -149.500], yaw: 8}
+  - {type: tonneau, pos: [-116.500, 95.000, -153.500], yaw: 104}
+  - {type: tonneau_couche, pos: [-124.500, 95.000, -147.500], yaw: 215}
+  - {type: chopes, pos: [-129.500, 95.000, -150.500], yaw: 128}
+  - {type: lit, pos: [-119.500, 95.000, -153.500], yaw: 341}
+  - {type: table, pos: [-132.500, 95.000, -146.500], yaw: 256}
+  - {type: chaise, pos: [-124.500, 95.000, -155.500], yaw: 215}
+  - {type: banc, pos: [-118.500, 95.000, -154.500], yaw: 8}
+  - {type: chaise, pos: [-118.500, 95.000, -153.500], yaw: 149}
+  - {type: malle_ouverte, pos: [-130.500, 95.000, -145.500], yaw: 197}
+  - {type: caisses_pile, pos: [-133.500, 95.000, -146.500], yaw: 8}
+  - {type: amphore, pos: [-131.500, 95.000, -156.500], yaw: 281}
+  - {type: miroir, pos: [-122.500, 95.000, -153.500], yaw: 17}
+  - {type: botte_foin, pos: [-126.500, 95.000, -156.500], yaw: 104}
+  - {type: chaise, pos: [-129.500, 95.000, -148.500], yaw: 197}
+  - {type: malle, pos: [-120.500, 95.000, -151.500], yaw: 197}
+  - {type: chaise, pos: [-119.500, 95.000, -148.500], yaw: 33}
+  - {type: botte_foin, pos: [-120.500, 95.000, -146.500], yaw: 281}
+  - {type: botte_foin, pos: [-125.500, 95.000, -151.500], yaw: 52}
+  - {type: sacs, pos: [-119.500, 95.000, -149.500], yaw: 341}
+  - {type: chaise, pos: [-121.500, 95.000, -156.500], yaw: 215}
+  - {type: globe, pos: [-123.500, 95.000, -153.500], yaw: 71}
+  - {type: lanterne_eteint, pos: [-126.500, 95.000, -153.500], yaw: 341}
+  - {type: malle, pos: [-134.500, 95.000, -148.500], yaw: 149}
+  - {type: valises, pos: [-130.500, 95.000, -156.500], yaw: 71}
+  - {type: tabouret, pos: [-116.500, 95.000, -149.500], yaw: 163}
+  - {type: caisses_pile, pos: [-123.500, 95.000, -145.500], yaw: 17}
+  - {type: panier, pos: [-133.500, 95.000, -154.500], yaw: 215}
+  - {type: toiles, block: [-103, 95, -132], yaw: 0}
+  - {type: toiles, block: [-103, 95, -122], yaw: 90}
+  - {type: toiles, block: [-111, 95, -122], yaw: 180}
+  - {type: presentoir_bonbons, pos: [-106.500, 95.000, -131.500], yaw: 33}
+  - {type: bocaux_bonbons, pos: [-107.500, 95.000, -125.500], yaw: 197}
+  - {type: bocaux_bonbons, pos: [-102.500, 95.000, -124.500], yaw: 238}
+  - {type: sacs, pos: [-110.500, 95.000, -129.500], yaw: 149}
+  - {type: caisses_pile, pos: [-108.500, 95.000, -129.500], yaw: 8}
+  - {type: malle, pos: [-105.500, 95.000, -128.500], yaw: 128}
+  - {type: lanterne_eteint, pos: [-105.500, 95.713, -128.500], yaw: 50}
+  - {type: baquet, pos: [-110.500, 95.000, -122.500], yaw: 17}
+  - {type: baquet, pos: [-106.500, 95.000, -121.500], yaw: 128}
+  - {type: pile_livres, pos: [-109.500, 95.000, -124.500], yaw: 197}
+  - {type: seau, pos: [-102.500, 95.000, -127.500], yaw: 33}
+  - {type: malle_ouverte, pos: [-110.500, 95.000, -124.500], yaw: 341}
+  - {type: valises, pos: [-108.500, 95.000, -130.500], yaw: 281}
+  - {type: tonneau_couche, pos: [-104.500, 95.000, -127.500], yaw: 256}
+  - {type: caisses_pile, pos: [-110.500, 95.000, -128.500], yaw: 8}
+  - {type: amphore, pos: [-107.500, 95.000, -121.500], yaw: 341}
+  - {type: sablier, pos: [-104.500, 95.000, -122.500], yaw: 307}
+  - {type: baquet, pos: [-108.500, 95.000, -131.500], yaw: 281}
+  - {type: lanterne_eteint, pos: [-102.500, 95.000, -126.500], yaw: 17}
+  - {type: toiles, block: [-141, 95, -132], yaw: 0}
+  - {type: toiles, block: [-141, 95, -122], yaw: 90}
+  - {type: toiles, block: [-149, 95, -122], yaw: 180}
+  - {type: etagere_farces, pos: [-142.500, 95.000, -125.500], yaw: 149}
+  - {type: cadeaux, pos: [-141.500, 95.000, -129.500], yaw: 281}
+  - {type: cadeaux, pos: [-141.500, 95.000, -124.500], yaw: 52}
+  - {type: citrouille_eteint, pos: [-144.500, 95.000, -121.500], yaw: 163}
+  - {type: choixpeau, pos: [-143.500, 95.000, -123.500], yaw: 341}
+  - {type: baquet, pos: [-144.500, 95.000, -122.500], yaw: 341}
+  - {type: tonneau_couche, pos: [-144.500, 95.000, -128.500], yaw: 238}
+  - {type: seau, pos: [-145.500, 95.000, -128.500], yaw: 128}
+  - {type: commode_ouverte, pos: [-145.500, 95.000, -125.500], yaw: 104}
+  - {type: botte_foin, pos: [-148.500, 95.000, -122.500], yaw: 238}
+  - {type: cadeaux, pos: [-143.500, 95.000, -122.500], yaw: 163}
+  - {type: tonneau, pos: [-147.500, 95.000, -122.500], yaw: 71}
+  - {type: lanterne_eteint, pos: [-146.500, 95.000, -127.500], yaw: 128}
+  - {type: botte_foin, pos: [-144.500, 95.000, -126.500], yaw: 71}
+  - {type: caisse, pos: [-145.500, 95.000, -127.500], yaw: 128}
+  - {type: lanterne_eteint, pos: [-145.500, 95.000, -129.500], yaw: 238}
+  - {type: baquet, pos: [-144.500, 95.000, -124.500], yaw: 128}
+  - {type: sablier, pos: [-147.500, 95.000, -129.500], yaw: 281}
+  - {type: toiles, block: [-104, 95, -112], yaw: 0}
+  - {type: toiles, block: [-104, 95, -103], yaw: 90}
+  - {type: toiles, block: [-112, 95, -103], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-107.500, 95.000, -102.500], yaw: 163}
+  - {type: pile_livres, pos: [-106.500, 95.000, -107.500], yaw: 281}
+  - {type: pile_livres, pos: [-105.500, 95.000, -104.500], yaw: 307}
+  - {type: pile_livres, pos: [-105.500, 95.000, -103.500], yaw: 104}
+  - {type: lutrin, pos: [-107.500, 95.000, -109.500], yaw: 281}
+  - {type: telescope, pos: [-104.500, 95.000, -103.500], yaw: 281}
+  - {type: vase, pos: [-104.500, 95.000, -106.500], yaw: 256}
+  - {type: baquet, pos: [-108.500, 95.000, -102.500], yaw: 197}
+  - {type: malle_ouverte, pos: [-106.500, 95.000, -108.500], yaw: 197}
+  - {type: valises, pos: [-103.500, 95.000, -105.500], yaw: 238}
+  - {type: chaise, pos: [-104.500, 95.000, -104.500], yaw: 33}
+  - {type: panier, pos: [-104.500, 95.000, -109.500], yaw: 149}
+  - {type: tonneau, pos: [-105.500, 95.000, -105.500], yaw: 197}
+  - {type: lanterne_eteint, pos: [-105.500, 96.044, -105.500], yaw: 348}
+  - {type: cage_hibou, pos: [-107.500, 95.000, -105.500], yaw: 238}
+  - {type: pile_livres, pos: [-107.500, 95.000, -104.500], yaw: 8}
+  - {type: pile_livres, pos: [-109.500, 95.000, -102.500], yaw: 238}
+  - {type: paravent, pos: [-106.500, 95.000, -103.500], yaw: 52}
+  - {type: commode_ouverte, pos: [-103.500, 95.000, -110.500], yaw: 128}
+  - {type: toiles, block: [-140, 91, -112], yaw: 0}
+  - {type: toiles, block: [-140, 91, -105], yaw: 90}
+  - {type: toiles, block: [-148, 91, -105], yaw: 180}
+  - {type: ratelier_armes, pos: [-139.500, 91.000, -107.500], yaw: 281}
+  - {type: armure, pos: [-147.500, 91.000, -109.500], yaw: 163}
+  - {type: caisses_pile, pos: [-146.500, 91.000, -106.500], yaw: 17}
+  - {type: sacs, pos: [-140.500, 91.000, -109.500], yaw: 281}
+  - {type: brasero_eteint, pos: [-141.500, 91.000, -110.500], yaw: 17}
+  - {type: tabouret, pos: [-146.500, 91.000, -104.500], yaw: 238}
+  - {type: globe, pos: [-142.500, 91.000, -109.500], yaw: 163}
+  - {type: pile_livres, pos: [-141.500, 91.000, -105.500], yaw: 238}
+  - {type: commode_ouverte, pos: [-140.500, 91.000, -104.500], yaw: 197}
+  - {type: commode_ouverte, pos: [-144.500, 91.000, -111.500], yaw: 33}
+  - {type: botte_foin, pos: [-143.500, 91.000, -110.500], yaw: 33}
+  - {type: caisse, pos: [-142.500, 91.000, -108.500], yaw: 104}
+  - {type: crane_eteint, pos: [-142.500, 91.938, -108.500], yaw: 101}
+  - {type: tabouret, pos: [-140.500, 91.000, -108.500], yaw: 215}
+  - {type: caisse, pos: [-139.500, 91.000, -108.500], yaw: 238}
+  - {type: crane_eteint, pos: [-139.500, 91.938, -108.500], yaw: 159}
+  - {type: miroir, pos: [-145.500, 91.000, -107.500], yaw: 128}
+  # Grenier des Gaunt
+  - {type: toiles, block: [-238, 98, 219], yaw: 0}
+  - {type: toiles, block: [-238, 98, 224], yaw: 90}
+  - {type: toiles, block: [-246, 98, 224], yaw: 180}
+  - {type: ossements, pos: [-242.500, 98.000, 220.500], yaw: 215}
+  - {type: crane_eteint, pos: [-243.500, 98.000, 224.500], yaw: 215}
+  - {type: ossements, pos: [-241.500, 98.000, 219.500], yaw: 33}
+  - {type: cage_fer, pos: [-237.500, 98.000, 221.500], yaw: 52}
+  - {type: vase, pos: [-240.500, 98.000, 222.500], yaw: 8}
+  - {type: caisses_pile, pos: [-244.500, 98.000, 221.500], yaw: 149}
+  - {type: tonneau, pos: [-243.500, 98.000, 220.500], yaw: 341}
+  - {type: commode_ouverte, pos: [-240.500, 98.000, 219.500], yaw: 149}
+  - {type: chaise, pos: [-243.500, 98.000, 222.500], yaw: 71}
+  - {type: tonneau, pos: [-239.500, 98.000, 221.500], yaw: 238}
+  - {type: sacs, pos: [-239.500, 98.000, 224.500], yaw: 341}
+  # Grenier de la gare
+  - {type: toiles, block: [-85, 113, -301], yaw: 0}
+  - {type: toiles, block: [-85, 113, -295], yaw: 90}
+  - {type: toiles, block: [-99, 113, -295], yaw: 180}
+  - {type: valises, pos: [-88.500, 113.000, -295.500], yaw: 197}
+  - {type: valises, pos: [-97.500, 113.000, -296.500], yaw: 215}
+  - {type: chariot_bagages, pos: [-97.500, 113.000, -297.500], yaw: 71}
+  - {type: sac_postal, pos: [-97.500, 113.000, -298.500], yaw: 71}
+  - {type: sac_postal, pos: [-93.500, 113.000, -297.500], yaw: 163}
+  - {type: banquette_train, pos: [-87.500, 113.000, -294.500], yaw: 71}
+  - {type: seau, pos: [-96.500, 113.000, -294.500], yaw: 52}
+  - {type: paravent, pos: [-89.500, 113.000, -300.500], yaw: 281}
+  - {type: valises, pos: [-86.500, 113.000, -300.500], yaw: 341}
+  - {type: paravent, pos: [-90.500, 113.000, -294.500], yaw: 307}
+  - {type: cadeaux, pos: [-90.500, 113.000, -300.500], yaw: 149}
+  - {type: valises, pos: [-85.500, 113.000, -298.500], yaw: 341}
+  - {type: tabouret, pos: [-88.500, 113.000, -297.500], yaw: 8}
+  - {type: valises, pos: [-85.500, 113.000, -297.500], yaw: 197}
+  - {type: malle_ouverte, pos: [-91.500, 113.000, -298.500], yaw: 341}
+  - {type: globe, pos: [-84.500, 113.000, -298.500], yaw: 256}
+  - {type: sacs, pos: [-85.500, 113.000, -295.500], yaw: 52}
+  - {type: sacs, pos: [-95.500, 113.000, -294.500], yaw: 8}
+  - {type: botte_foin, pos: [-91.500, 113.000, -296.500], yaw: 281}
+  - {type: chandelier_eteint, pos: [-95.500, 113.000, -300.500], yaw: 52}
+  # Grenier du bureau de la mine
+  - {type: toiles, block: [-121, 90, 284], yaw: 0}
+  - {type: pioches, pos: [-122.500, 90.000, 288.500], yaw: 149}
+  - {type: wagonnet, pos: [-124.500, 90.000, 287.500], yaw: 71}
+  - {type: caisses_pile, pos: [-120.500, 90.000, 287.500], yaw: 104}
+  - {type: caisse, pos: [-121.500, 90.000, 288.500], yaw: 238}
+  - {type: panier, pos: [-121.500, 90.938, 288.500], yaw: 359}
+  - {type: seau, pos: [-120.500, 90.000, 286.500], yaw: 71}
+  - {type: sacs, pos: [-124.500, 90.000, 288.500], yaw: 17}
+  - {type: pile_livres, pos: [-122.500, 90.000, 284.500], yaw: 256}
+  - {type: commode_ouverte, pos: [-122.500, 90.000, 286.500], yaw: 238}
+  - {type: paravent, pos: [-123.500, 90.000, 287.500], yaw: 215}
+  - {type: cage_hibou, pos: [-121.500, 90.000, 287.500], yaw: 197}
+  # Comble de la chapelle
+  - {type: toiles, block: [-135, 96, 124], yaw: 0}
+  - {type: toiles, block: [-135, 96, 130], yaw: 90}
+  - {type: toiles, block: [-141, 96, 130], yaw: 180}
+  - {type: cercueil, pos: [-136.500, 96.000, 127.500], yaw: 307}
+  - {type: croix_tombe, pos: [-135.500, 96.000, 129.500], yaw: 128}
+  - {type: chandelier_eteint, pos: [-138.500, 96.000, 130.500], yaw: 71}
+  - {type: banc, pos: [-138.500, 96.000, 127.500], yaw: 197}
+  - {type: caisse, pos: [-135.500, 96.000, 130.500], yaw: 281}
+  - {type: seau, pos: [-136.500, 96.000, 126.500], yaw: 17}
+  - {type: miroir, pos: [-139.500, 96.000, 130.500], yaw: 33}
+  - {type: paravent, pos: [-140.500, 96.000, 129.500], yaw: 281}
+  - {type: vase, pos: [-138.500, 96.000, 128.500], yaw: 52}
+  - {type: chandelier_eteint, pos: [-136.500, 96.000, 128.500], yaw: 256}

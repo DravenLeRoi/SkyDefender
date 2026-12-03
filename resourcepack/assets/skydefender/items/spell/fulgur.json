@@ -1,0 +1,37 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "none",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 0,
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "skydefender:item/radial/frame_selected"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "skydefender:item/radial/frame"
+              }
+            },
+            {
+              "type": "minecraft:model",
+              "model": "skydefender:item/spell/fulgur"
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "skydefender:item/spell/fulgur"
+    }
+  }
+}

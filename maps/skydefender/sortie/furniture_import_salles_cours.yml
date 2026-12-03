@@ -1,0 +1,274 @@
+# Salles de cours jumelles (nord et sud) décorées comme la salle de référence (x -15..7, z -3..9, y 205).
+# Écrit le 2026-12-01 à partir du registre et de la carte en ligne.
+blocks:
+  # salle nord : 46 bloc(s)
+  - {at: [-15, 205, -16], set: "air"}
+  - {at: [-15, 206, -16], set: "air"}
+  - {at: [-15, 207, -16], set: "air"}
+  - {at: [-15, 208, -16], set: "air"}
+  - {at: [-15, 209, -16], set: "spruce_trapdoor[facing=east,half=bottom,open=false,powered=false,waterlogged=false]"}
+  - {at: [-14, 209, -13], set: "air"}
+  - {at: [-14, 210, -13], set: "air"}
+  - {at: [-11, 209, -13], set: "air"}
+  - {at: [-11, 210, -13], set: "air"}
+  - {at: [-9, 210, -13], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-9, 210, -9], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-8, 205, -11], set: "stripped_jungle_wood[axis=y]"}
+  - {at: [-8, 209, -13], set: "air"}
+  - {at: [-8, 209, -8], set: "air"}
+  - {at: [-8, 210, -13], set: "air"}
+  - {at: [-8, 210, -8], set: "air"}
+  - {at: [-6, 205, -11], set: "stripped_jungle_wood[axis=y]"}
+  - {at: [-6, 210, -13], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-6, 210, -9], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-5, 209, -13], set: "air"}
+  - {at: [-5, 209, -8], set: "air"}
+  - {at: [-5, 210, -13], set: "air"}
+  - {at: [-5, 210, -8], set: "air"}
+  - {at: [-4, 205, -11], set: "stripped_jungle_wood[axis=y]"}
+  - {at: [-3, 210, -13], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-3, 210, -9], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-2, 205, -11], set: "stripped_jungle_wood[axis=y]"}
+  - {at: [-2, 209, -13], set: "air"}
+  - {at: [-2, 209, -8], set: "air"}
+  - {at: [-2, 210, -13], set: "air"}
+  - {at: [-2, 210, -8], set: "air"}
+  - {at: [0, 205, -11], set: "stripped_jungle_wood[axis=y]"}
+  - {at: [0, 205, -5], set: "air"}
+  - {at: [0, 206, -5], set: "air"}
+  - {at: [0, 207, -5], set: "air"}
+  - {at: [0, 208, -5], set: "air"}
+  - {at: [0, 210, -13], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [0, 210, -9], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [1, 209, -13], set: "air"}
+  - {at: [1, 209, -8], set: "air"}
+  - {at: [1, 210, -13], set: "air"}
+  - {at: [1, 210, -8], set: "air"}
+  - {at: [4, 209, -13], set: "air"}
+  - {at: [4, 209, -8], set: "air"}
+  - {at: [4, 210, -13], set: "air"}
+  - {at: [4, 210, -8], set: "air"}
+  # salle sud : 48 bloc(s)
+  - {at: [-15, 205, 12], set: "air"}
+  - {at: [-15, 206, 12], set: "air"}
+  - {at: [-15, 207, 12], set: "air"}
+  - {at: [-15, 208, 12], set: "air"}
+  - {at: [-15, 209, 12], set: "spruce_trapdoor[facing=east,half=bottom,open=false,powered=false,waterlogged=false]"}
+  - {at: [-15, 209, 18], set: "air"}
+  - {at: [-14, 209, 15], set: "air"}
+  - {at: [-14, 209, 18], set: "spruce_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]"}
+  - {at: [-14, 210, 15], set: "air"}
+  - {at: [-14, 210, 18], set: "air"}
+  - {at: [-13, 209, 18], set: "spruce_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]"}
+  - {at: [-13, 210, 18], set: "air"}
+  - {at: [-12, 209, 18], set: "air"}
+  - {at: [-11, 209, 15], set: "air"}
+  - {at: [-11, 210, 15], set: "air"}
+  - {at: [-9, 210, 15], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-9, 210, 19], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-8, 205, 17], set: "stripped_jungle_wood[axis=y]"}
+  - {at: [-8, 209, 15], set: "air"}
+  - {at: [-8, 209, 20], set: "air"}
+  - {at: [-8, 210, 15], set: "air"}
+  - {at: [-8, 210, 20], set: "air"}
+  - {at: [-6, 205, 17], set: "stripped_jungle_wood[axis=y]"}
+  - {at: [-6, 210, 15], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-6, 210, 19], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-5, 209, 15], set: "air"}
+  - {at: [-5, 209, 20], set: "air"}
+  - {at: [-5, 210, 15], set: "air"}
+  - {at: [-5, 210, 20], set: "air"}
+  - {at: [-4, 205, 17], set: "stripped_jungle_wood[axis=y]"}
+  - {at: [-3, 210, 15], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-3, 210, 19], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [-2, 205, 17], set: "stripped_jungle_wood[axis=y]"}
+  - {at: [-2, 209, 15], set: "air"}
+  - {at: [-2, 209, 20], set: "air"}
+  - {at: [-2, 210, 15], set: "air"}
+  - {at: [-2, 210, 20], set: "air"}
+  - {at: [0, 205, 17], set: "stripped_jungle_wood[axis=y]"}
+  - {at: [0, 210, 15], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [0, 210, 19], set: "iron_chain[axis=y,waterlogged=false]"}
+  - {at: [1, 209, 15], set: "air"}
+  - {at: [1, 209, 20], set: "air"}
+  - {at: [1, 210, 15], set: "air"}
+  - {at: [1, 210, 20], set: "air"}
+  - {at: [4, 209, 15], set: "air"}
+  - {at: [4, 209, 20], set: "air"}
+  - {at: [4, 210, 15], set: "air"}
+  - {at: [4, 210, 20], set: "air"}
+place:
+  - {type: bureau, pos: [0.5, 205, -15.5], yaw: 90}
+  - {type: bureau, pos: [-1.5, 205, -15.5], yaw: 90}
+  - {type: bureau, pos: [-3.5, 205, -15.5], yaw: 90}
+  - {type: bureau, pos: [-7.5, 205, -15.5], yaw: 90}
+  - {type: bureau, pos: [0.5, 205, -4.5], yaw: 90}
+  - {type: bureau, pos: [-1.5, 205, -4.5], yaw: 90}
+  - {type: bureau, pos: [-3.5, 205, -4.5], yaw: 90}
+  - {type: bureau, pos: [-5.5, 205, -4.5], yaw: 90}
+  - {type: bureau, pos: [-7.5, 205, -4.5], yaw: 90}
+  - {type: chaise, pos: [-2.125, 205, -16.25], yaw: -90}
+  - {type: chaise, pos: [-4.125, 205, -16.25], yaw: -90}
+  - {type: chaise, pos: [-6.125, 205, -16.25], yaw: -90}
+  - {type: chaise, pos: [-8.125, 205, -16.25], yaw: -90}
+  - {type: chaise, pos: [-0.375, 205, -16.25], yaw: -45}
+  - {type: chaise, pos: [-0.125, 205, -5.25], yaw: -90}
+  - {type: chaise, pos: [-2, 205, -5.25], yaw: -90}
+  - {type: chaise, pos: [-4.5, 205, -5.25], yaw: -90}
+  - {type: chaise, pos: [-6, 205, -5.375], yaw: -112.5}
+  - {type: chaise, pos: [-8.125, 205, -5.25], yaw: -67.5}
+  - {type: bureau, pos: [0.5, 205, -11.5], yaw: 90}
+  - {type: bureau, pos: [0.5, 205, -8.5], yaw: 90}
+  - {type: bureau, pos: [-1.5, 205, -8.5], yaw: 90}
+  - {type: bureau, pos: [-1.5, 205, -11.5], yaw: 90}
+  - {type: bureau, pos: [-3.5, 205, -8.5], yaw: 90}
+  - {type: bureau, pos: [-3.5, 205, -11.5], yaw: 90}
+  - {type: bureau, pos: [-5.5, 205, -11.5], yaw: 90}
+  - {type: bureau, pos: [-7.5, 205, -11.5], yaw: 90}
+  - {type: chaise, pos: [-0.125, 205, -12.125], yaw: -157.5}
+  - {type: chaise, pos: [-0.125, 205, -9.25], yaw: -67.5}
+  - {type: chaise, pos: [-2, 205, -9.25], yaw: -90}
+  - {type: chaise, pos: [-2, 205, -12.25], yaw: -90}
+  - {type: chaise, pos: [-4.5, 205, -11.75], yaw: -157.5}
+  - {type: chaise, pos: [-4.125, 205, -9.375], yaw: -67.5}
+  - {type: chaise, pos: [-6, 205, -9.375], yaw: -90}
+  - {type: chaise, pos: [-6, 205, -12.25], yaw: -90}
+  - {type: chaise, pos: [-9.25, 205, -11.75], yaw: -112.5}
+  - {type: bureau, pos: [-5.5, 205, -8.5], yaw: 90}
+  - {type: bureau, pos: [-5.5, 205, -15.5], yaw: 90}
+  - {type: bureau, pos: [-7.5, 205, -8.5], yaw: 90}
+  - {type: chaise, pos: [-7.5, 206, -9], yaw: -90}
+  - {type: comptoir, pos: [4.5, 205, -9.5], yaw: -90}
+  - {type: bureau, pos: [4.5, 205, -11.5], yaw: -90}
+  - {type: chaise_haute, pos: [5, 205, -10.75], yaw: 90}
+  - {type: lustre, pos: [0.5, 209, -12.5], yaw: 90}
+  - {type: lustre, pos: [0.5, 209, -8.5], yaw: 90}
+  - {type: lustre, pos: [-2.5, 209, -12.5], yaw: 90}
+  - {type: lustre, pos: [-2.5, 209, -8.5], yaw: 90}
+  - {type: lustre, pos: [-5.5, 209, -12.5], yaw: 90}
+  - {type: lustre, pos: [-5.5, 209, -8.5], yaw: 90}
+  - {type: lustre, pos: [-8.5, 209, -12.5], yaw: 90}
+  - {type: lustre, pos: [-8.5, 209, -8.5], yaw: 90}
+  - {type: applique, pos: [0.5, 208, -16.5], yaw: 0}
+  - {type: applique, pos: [-3.5, 208, -16.5], yaw: 0}
+  - {type: applique, pos: [-7.5, 208, -16.5], yaw: 0}
+  - {type: applique, pos: [-3.5, 208, -4.5], yaw: 180}
+  - {type: applique, pos: [0.5, 208, -4.5], yaw: 180}
+  - {type: applique, pos: [-7.5, 208, -4.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-12.5, 205, -9.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-13.5, 205, -9.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-13.5, 206, -9.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-12.5, 206, -9.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-12.5, 207, -9.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-12.5, 208, -9.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-13.5, 207, -9.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-13.5, 208, -9.5], yaw: 180}
+  - {type: etagere_potions, pos: [-14.5, 205, -15.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-13.5, 205, -15.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-13.5, 206, -15.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-12.5, 206, -15.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-12.5, 205, -15.5], yaw: 0}
+  - {type: etagere_potions, pos: [-14.5, 207, -15.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-13.5, 207, -15.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-13.5, 208, -15.5], yaw: 0}
+  - {type: etagere_potions, pos: [-12.5, 207, -15.5], yaw: 0}
+  - {type: commode, pos: [-14.5, 205, -12.5], yaw: -90}
+  - {type: commode, pos: [-14.5, 205, -11.5], yaw: -90}
+  - {type: commode, pos: [-14.5, 205, -13.5], yaw: -90}
+  - {type: tapisserie, pos: [-9.5, 207, -4.5], yaw: 180}
+  - {type: tapisserie, pos: [-0.5, 208, -16.5], yaw: 0}
+  - {type: etagere_murale, pos: [-14.5, 207, -10.5], yaw: -90}
+  - {type: etagere_murale, pos: [-14.5, 207, -14.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 206, -6.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 206, -7.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 206, -8.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 207, -6.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 207, -8.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 207, -7.5], yaw: -90}
+  - {type: bureau, pos: [0.5, 205, 12.5], yaw: 90}
+  - {type: bureau, pos: [-1.5, 205, 12.5], yaw: 90}
+  - {type: bureau, pos: [-3.5, 205, 12.5], yaw: 90}
+  - {type: bureau, pos: [-7.5, 205, 12.5], yaw: 90}
+  - {type: bureau, pos: [0.5, 205, 23.5], yaw: 90}
+  - {type: bureau, pos: [-1.5, 205, 23.5], yaw: 90}
+  - {type: bureau, pos: [-3.5, 205, 23.5], yaw: 90}
+  - {type: bureau, pos: [-5.5, 205, 23.5], yaw: 90}
+  - {type: bureau, pos: [-7.5, 205, 23.5], yaw: 90}
+  - {type: chaise, pos: [-2.125, 205, 11.75], yaw: -90}
+  - {type: chaise, pos: [-4.125, 205, 11.75], yaw: -90}
+  - {type: chaise, pos: [-6.125, 205, 11.75], yaw: -90}
+  - {type: chaise, pos: [-8.125, 205, 11.75], yaw: -90}
+  - {type: chaise, pos: [-0.375, 205, 11.75], yaw: -45}
+  - {type: chaise, pos: [-0.125, 205, 22.75], yaw: -90}
+  - {type: chaise, pos: [-2, 205, 22.75], yaw: -90}
+  - {type: chaise, pos: [-4.5, 205, 22.75], yaw: -90}
+  - {type: chaise, pos: [-6, 205, 22.625], yaw: -112.5}
+  - {type: chaise, pos: [-8.125, 205, 22.75], yaw: -67.5}
+  - {type: bureau, pos: [0.5, 205, 16.5], yaw: 90}
+  - {type: bureau, pos: [0.5, 205, 19.5], yaw: 90}
+  - {type: bureau, pos: [-1.5, 205, 19.5], yaw: 90}
+  - {type: bureau, pos: [-1.5, 205, 16.5], yaw: 90}
+  - {type: bureau, pos: [-3.5, 205, 19.5], yaw: 90}
+  - {type: bureau, pos: [-3.5, 205, 16.5], yaw: 90}
+  - {type: bureau, pos: [-5.5, 205, 16.5], yaw: 90}
+  - {type: bureau, pos: [-7.5, 205, 16.5], yaw: 90}
+  - {type: chaise, pos: [-0.125, 205, 15.875], yaw: -157.5}
+  - {type: chaise, pos: [-0.125, 205, 18.75], yaw: -67.5}
+  - {type: chaise, pos: [-2, 205, 18.75], yaw: -90}
+  - {type: chaise, pos: [-2, 205, 15.75], yaw: -90}
+  - {type: chaise, pos: [-4.5, 205, 16.25], yaw: -157.5}
+  - {type: chaise, pos: [-4.125, 205, 18.625], yaw: -67.5}
+  - {type: chaise, pos: [-6, 205, 18.625], yaw: -90}
+  - {type: chaise, pos: [-6, 205, 15.75], yaw: -90}
+  - {type: chaise, pos: [-9.25, 205, 16.25], yaw: -112.5}
+  - {type: bureau, pos: [-5.5, 205, 19.5], yaw: 90}
+  - {type: bureau, pos: [-5.5, 205, 12.5], yaw: 90}
+  - {type: bureau, pos: [-7.5, 205, 19.5], yaw: 90}
+  - {type: chaise, pos: [-7.5, 206, 19], yaw: -90}
+  - {type: comptoir, pos: [4.5, 205, 18.5], yaw: -90}
+  - {type: bureau, pos: [4.5, 205, 16.5], yaw: -90}
+  - {type: chaise_haute, pos: [5, 205, 17.25], yaw: 90}
+  - {type: lustre, pos: [0.5, 209, 15.5], yaw: 90}
+  - {type: lustre, pos: [0.5, 209, 19.5], yaw: 90}
+  - {type: lustre, pos: [-2.5, 209, 15.5], yaw: 90}
+  - {type: lustre, pos: [-2.5, 209, 19.5], yaw: 90}
+  - {type: lustre, pos: [-5.5, 209, 15.5], yaw: 90}
+  - {type: lustre, pos: [-5.5, 209, 19.5], yaw: 90}
+  - {type: lustre, pos: [-8.5, 209, 15.5], yaw: 90}
+  - {type: lustre, pos: [-8.5, 209, 19.5], yaw: 90}
+  - {type: applique, pos: [0.5, 208, 11.5], yaw: 0}
+  - {type: applique, pos: [-3.5, 208, 11.5], yaw: 0}
+  - {type: applique, pos: [-7.5, 208, 11.5], yaw: 0}
+  - {type: applique, pos: [-3.5, 208, 23.5], yaw: 180}
+  - {type: applique, pos: [0.5, 208, 23.5], yaw: 180}
+  - {type: applique, pos: [-7.5, 208, 23.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-12.5, 205, 18.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-13.5, 205, 18.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-13.5, 206, 18.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-12.5, 206, 18.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-12.5, 207, 18.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-12.5, 208, 18.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-13.5, 207, 18.5], yaw: 180}
+  - {type: bibliotheque_basse, pos: [-13.5, 208, 18.5], yaw: 180}
+  - {type: etagere_potions, pos: [-14.5, 205, 12.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-13.5, 205, 12.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-13.5, 206, 12.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-12.5, 206, 12.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-12.5, 205, 12.5], yaw: 0}
+  - {type: etagere_potions, pos: [-14.5, 207, 12.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-13.5, 207, 12.5], yaw: 0}
+  - {type: bibliotheque_basse, pos: [-13.5, 208, 12.5], yaw: 0}
+  - {type: etagere_potions, pos: [-12.5, 207, 12.5], yaw: 0}
+  - {type: commode, pos: [-14.5, 205, 15.5], yaw: -90}
+  - {type: commode, pos: [-14.5, 205, 16.5], yaw: -90}
+  - {type: commode, pos: [-14.5, 205, 14.5], yaw: -90}
+  - {type: tapisserie, pos: [-9.5, 207, 23.5], yaw: 180}
+  - {type: tapisserie, pos: [-0.5, 208, 11.5], yaw: 0}
+  - {type: etagere_murale, pos: [-14.5, 207, 17.5], yaw: -90}
+  - {type: etagere_murale, pos: [-14.5, 207, 13.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 206, 21.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 206, 20.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 206, 19.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 207, 21.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 207, 19.5], yaw: -90}
+  - {type: etagere_murale, pos: [-10.5, 207, 20.5], yaw: -90}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki SkyDefender</title>
+<meta name="description" content="Les règles et les particularités de SkyDefender, mode de jeu Minecraft en event.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/lumos.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Grenze:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1b2850;--ink:#14233f;--sky:#dbeaf8;--line:#a8c2de;--parch:#ead7a6;--red:#9c2413;--blue:#164f9c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 1.2rem/1.5 Grenze,Georgia,serif}
+aside{position:fixed;inset:0 auto 0 0;width:270px;background:var(--night);color:#e9f0ff;padding:2rem 1.2rem;overflow-y:auto}
+aside .name{font:700 2.1rem/1 "Grenze Gotisch",Georgia,serif;display:block;padding:0 .8rem;margin-bottom:1.6rem;color:inherit;text-decoration:none}
+aside p{margin:1.5rem 0 .3rem;padding:0 .8rem;color:var(--parch);font-weight:600}
+aside ul{list-style:none;margin:0;padding:0}
+aside li a{display:block;padding:.4rem .8rem;color:inherit;text-decoration:none}
+aside li a:hover{background:#2a3b70}
+aside li a[aria-current]{background:var(--parch);color:var(--ink);font-weight:600}
+#menu{display:none}
+main{margin-left:270px;padding:0 clamp(1.25rem,5vw,4.5rem)}
+main>section,main>footer{max-width:880px}
+section{padding:3.2rem 0;border-bottom:2px solid var(--line)}
+h1,h2,h3,h4{font-family:"Grenze Gotisch",Georgia,serif;line-height:1.1;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(3.2rem,8vw,5.5rem);font-weight:500;margin:0 0 1.2rem}
+h2{font-size:clamp(2.2rem,5vw,3.1rem);margin:0 0 1.2rem}
+h3,h2.sub{font-size:1.75rem;margin:2.2rem 0 .6rem}
+h4,h3.item{font-size:1.55rem;margin:2rem 0 .6rem;display:flex;align-items:center;gap:1rem}
+p,li{max-width:68ch}p{margin:0 0 1rem}li{margin-bottom:.35rem}
+ul,ol{margin:0 0 1rem;padding-left:1.3em}
+section img{max-width:100%;height:auto}
+#Home>p:first-of-type{max-width:none}#Home>p img{display:block;width:100%}
+td img{image-rendering:pixelated;display:block;max-width:none!important}
+h4 img,h3 img{height:60px!important}
+a{color:var(--blue);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+aside :focus-visible{outline-color:var(--parch)}
+code{font-family:inherit;font-weight:600}
+.table{overflow-x:auto;margin:0 0 1.2rem}
+table{border-collapse:collapse;width:100%;line-height:1.35}
+th,td{text-align:left;padding:.55rem .9rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+#Les-sorts td{vertical-align:middle}
+#La-carte>p:first-of-type img{display:block;width:100%;max-width:512px}
+.clock{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:2rem;align-items:center;background:var(--parch);padding:1.5rem;margin-bottom:2rem}
+.map{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.map img,.map svg{position:absolute;inset:0;width:100%;height:100%}
+#time{font:500 2.4rem/1.1 "Grenze Gotisch",Georgia,serif;display:block;margin-bottom:.5rem}
+#phase{min-height:6em}
+input[type=range]{width:100%;height:2rem;margin:0;accent-color:var(--red);cursor:pointer}
+.marks{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .8rem}
+.marks button{font:600 1.05rem Grenze,serif;color:var(--ink);background:none;border:2px solid var(--ink);padding:.3rem .75rem;cursor:pointer}
+.marks button[aria-pressed=true]{background:var(--ink);color:var(--parch)}
+.hint{font-size:1.02rem;margin:0}
+footer{padding:2rem 0 3rem;font-size:1.02rem}
+@media(max-width:900px){
+ html{scroll-padding-top:4.6rem}
+ #menu{display:block;position:fixed;inset:0 0 auto 0;z-index:3;font:600 1.2rem Grenze,serif;background:var(--night);color:#e9f0ff;border:0;padding:.9rem 1.25rem;text-align:left;cursor:pointer}
+ aside{inset:3.4rem auto 0 0;z-index:2;width:min(300px,86vw);padding-top:1.2rem;visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s}
+ aside.open{visibility:visible;transform:none}
+ aside .name{display:none}
+ main{margin-left:0;padding-top:3.4rem}
+ section{padding:2.4rem 0}
+ #Les-tresors th,#Les-tresors td{padding-right:.5rem}
+ #Les-tresors td img{width:28px}
+ #Les-tresors table{font-size:1.05rem}
+ .clock{grid-template-columns:minmax(0,1fr);margin-inline:-1.25rem;padding:1.5rem 1.25rem}
+ #Les-sorts .table:last-of-type thead{display:none}
+ #Les-sorts .table:last-of-type tr{display:grid;grid-template-columns:46px 1fr;column-gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+ #Les-sorts .table:last-of-type td{border:0;padding:0;align-self:start}
+ #Les-sorts .table:last-of-type td:first-child{grid-row:1/3}
+ #Les-sorts .table:last-of-type td:nth-child(3){grid-column:2;grid-row:2}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}aside{transition:none!important}}
+@media print{aside,#menu,.clock{display:none}main{margin:0}}
+</style>
+</head>
+<body>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">☰ Sommaire</button>
+<aside id="nav"><a class="name" href="#Home">SkyDefender</a><nav aria-label="Sommaire">
+<ul><li><a href="#Home">Accueil</a></li></ul>
+<p>Règles</p><ul><li><a href="#Les-camps">Les camps</a></li><li><a href="#Deroule">Déroulé d&#x27;une partie</a></li><li><a href="#Le-drapeau">Le drapeau</a></li><li><a href="#Le-chateau">Le château</a></li></ul>
+<p>Particularités</p><ul><li><a href="#La-survie">La survie</a></li><li><a href="#Les-sorts">Les sorts</a></li><li><a href="#Les-tresors">Les trésors</a></li><li><a href="#Les-reliques">Les Reliques de la Mort</a></li><li><a href="#La-carte">La carte</a></li></ul>
+<ul><li><a href="#FAQ">Questions fréquentes</a></li></ul>
+</nav></aside>
+<main>
+<section id="Home" aria-labelledby="t-Home"><h1 id="t-Home">SkyDefender</h1>
+<p><img src="images/chateau.jpg" alt="Le château sur son île flottante"></p>
+<p><strong>SkyDefender</strong> est un mode de jeu Minecraft joué en event. Un château flotte dans le ciel, les défenseurs y gardent un drapeau ensemble, et les attaquants partent du sol pour aller le prendre. <strong>Un seul attaquant peut gagner.</strong></p>
+<h2 class="sub">Les règles en bref</h2>
+<ol><li>Pendant X minutes, tout le monde mine, s'équipe et apprend des sorts. Un bouclier ferme le château aux attaquants.</li><li>À X minutes, le bouclier éclate et le PvP s'active.</li><li>À X minutes, un brouillard se referme vers le château.</li><li>À X minutes, c'est le deathmatch : une mort élimine, et le drapeau est révélé à tous.</li><li>L'attaquant qui tient X secondes près du drapeau (5 en deathmatch) gagne seul. Si plus aucun attaquant n'est en vie, les défenseurs gagnent ensemble.</li></ol>
+<p>Partout dans ce wiki, <strong>X</strong> est une valeur que l'hôte règle à chaque event : horaires, nombre de joueurs, vies, cœurs, durées…</p>
+<h2 class="sub">Pour jouer</h2>
+<ul><li>Le mode se joue uniquement en event, sur un serveur privé. L'adresse est donnée au moment de l'event.</li><li><strong>Simple Voice Chat</strong> est obligatoire, le pack de ressources du serveur aussi.</li></ul></section>
+<section id="Les-camps" aria-labelledby="t-Les-camps"><h2 id="t-Les-camps">Les camps</h2>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Défenseurs</th><th scope="col">Attaquants</th></tr></thead><tbody><tr><td><strong>But</strong></td><td>Protéger le drapeau</td><td>Prendre le drapeau</td></tr><tr><td><strong>Victoire</strong></td><td>Ensemble, quand plus aucun attaquant n'est en vie</td><td><strong>Seul</strong> : celui qui prend le drapeau</td></tr><tr><td><strong>Places</strong></td><td>X</td><td>Pas de limite</td></tr><tr><td><strong>Vies</strong></td><td>X</td><td>1</td></tr><tr><td><strong>Cœurs</strong></td><td>X</td><td>X (les mêmes pour tous)</td></tr><tr><td><strong>Départ</strong></td><td>Grande Salle du château</td><td>Au sol, dispersés autour de la carte</td></tr><tr><td><strong>Dégâts entre alliés</strong></td><td>Selon l'hôte</td><td>Oui</td></tr><tr><td><strong>Chat écrit</strong></td><td>Entre défenseurs, <code>!</code> pour parler à tous</td><td>Lu par tout le monde</td></tr><tr><td><strong>Après une mort</strong></td><td>Retour sur l'île X s plus tard, stuff conservé</td><td>Éliminé, le stuff tombe</td></tr></tbody></table></div>
+<h3>La particularité : un seul attaquant gagne</h3>
+<p>Les attaquants peuvent s'allier, mais ils n'ont pas de chat d'équipe : tout le monde lit leurs messages. À la fin, celui qui prend le drapeau est l'unique vainqueur : <strong>tous les autres attaquants perdent</strong>, même ses alliés. Ils peuvent donc se frapper, s'ensorceler, et interrompre la prise d'un autre.</p>
+<p>Les défenseurs, eux, gagnent ou perdent ensemble.</p>
+<h3>Mourir</h3>
+<ul><li><strong>Défenseur</strong> : écran noir pendant l'attente, sans voir la partie ni parler dans le chat écrit. Il revient toujours au même endroit, avec <strong>X secondes de Force 5 et de Résistance 5</strong>, même s'il attaque. Un feu d'artifice y détruit les blocs et les liquides que des joueurs ont posés autour.</li><li><strong>Dernière vie</strong> : le joueur devient spectateur. Dans le chat écrit, seuls les spectateurs et les éliminés lisent ses messages.</li><li><strong>Mort indirecte</strong> : poussé dans le vide, la mort compte pour le dernier adversaire qui vous a touché dans les 10 secondes.</li><li><strong>Déconnexion</strong> : X minutes pour revenir, sinon éliminé (son stuff ne tombe pas). Même délai pour qui part pendant le lancement.</li></ul></section>
+<section id="Deroule" aria-labelledby="t-Deroule"><h2 id="t-Deroule">Déroulé d&#x27;une partie</h2>
+<div class="clock"><div class="map"><img src="images/carte.jpg" width="512" height="512" alt="Carte vue de dessus">
+<svg viewBox="-512 -512 1024 1024" aria-hidden="true"><path id="fog" fill="#3a4257" fill-opacity=".82" fill-rule="evenodd"/><circle id="ring" fill="none" stroke="#14233f" stroke-width="7"/><circle id="shield" r="136" fill="#4a90e8" fill-opacity=".35" stroke="#164f9c" stroke-width="7"/></svg></div>
+<div class="panel"><output id="time" for="min">0 min</output><p id="phase" aria-live="polite"></p>
+<input id="min" type="range" min="0" max="5" value="0" aria-label="Étape de la partie">
+<div class="marks"><button type="button" data-m="0">Départ</button><button type="button" data-m="2">PvP</button><button type="button" data-m="3">Brouillard</button><button type="button" data-m="5">Deathmatch</button></div>
+<p class="hint">Faites glisser pour voir la partie avancer. Les minutes (X) et les rayons sont réglés par l'hôte : la carte est indicative.</p></div></div>
+<p>Les horaires notés X sont réglés par l'hôte à chaque event.</p>
+<div class="table"><table><thead><tr><th scope="col">Moment</th><th scope="col">Ce qui se passe</th></tr></thead><tbody><tr><td><strong>Lancement</strong></td><td>Décompte, serment sur écran noir, puis chacun découvre son camp</td></tr><tr><td><strong>0 min</strong></td><td>Départ. Tout le monde est invulnérable 30 secondes</td></tr><tr><td><strong>0 à 10 min</strong></td><td>Le feu et la lave ne blessent pas</td></tr><tr><td><strong>0 à X min</strong></td><td><strong>Préparation</strong> : pas de PvP, bouclier levé, drapeau déplaçable par les défenseurs</td></tr><tr><td><strong>1 min avant le PvP</strong></td><td>Le bouclier se fissure</td></tr><tr><td><strong>X min</strong></td><td><strong>PvP activé</strong> : tout le monde est soigné, le bouclier éclate, le drapeau ne bouge plus</td></tr><tr><td><strong>X min</strong></td><td><strong>Le brouillard avance</strong>, de X à X blocs de rayon, à X bloc par seconde</td></tr><tr><td><strong>Avant le deathmatch</strong></td><td>Annonces : 10, 5, 3 et 1 minutes avant</td></tr><tr><td><strong>X min</strong></td><td><strong>Deathmatch</strong>, sans limite de temps</td></tr><tr><td><strong>Fin</strong></td><td>Tableau des scores et titres, puis tout le monde reste en spectateur</td></tr></tbody></table></div>
+<h3>Le brouillard</h3>
+<p>La zone de jeu est entourée d'un mur de brouillard rond. On peut y entrer, mais on n'y voit presque plus rien et on perd de la vie chaque seconde, de plus en plus en s'y enfonçant. L'hôte peut aussi le laisser fixe toute la partie.</p>
+<h3>Le deathmatch</h3>
+<ul><li>Les défenseurs perdent leurs vies bonus : <strong>une mort élimine</strong>.</li><li>La position du drapeau est <strong>révélée à tous</strong>, visible à travers les murs, et il se prend en <strong>5 secondes</strong>.</li><li>Sous la couche X, ou à plus de 134 blocs du centre, on perd de la vie : d'abord 1 cœur toutes les 5 secondes, puis de plus en plus vite.</li></ul></section>
+<section id="Le-drapeau" aria-labelledby="t-Le-drapeau"><h2 id="t-Le-drapeau">Le drapeau</h2>
+<h3>Avant le PvP : le cacher</h3>
+<p>Un défenseur frappe le drapeau pour le prendre en main, puis le repose où il veut sur l'île : entre les couches 140 et 257, à 134 blocs du centre au plus, et jamais au-delà du rayon final du brouillard. Il reste visible à sa place tant qu'il n'est pas reposé. Les attaquants ne peuvent pas y toucher.</p>
+<h3>Après le PvP : le prendre</h3>
+<ol><li>Un attaquant frappe le drapeau.</li><li>Il reste à moins de <strong>4 blocs</strong> pendant <strong>X secondes</strong> (<strong>5</strong> en deathmatch).</li><li>Il gagne seul.</li></ol>
+<p>Tout le monde voit qui prend le drapeau et la barre qui avance. Un seul joueur peut le prendre à la fois. La prise est impossible sous la <a href="#Les-reliques">Cape d'invisibilité</a>, ou si vous êtes gelé, désarmé ou stupéfixé. Protego est autorisé.</p>
+<div class="table"><table><thead><tr><th scope="col">Annule la prise</th><th scope="col">N'annule pas la prise</th></tr></thead><tbody><tr><td>Un coup ou une flèche, même parés au bouclier</td><td>La lave, le feu, le magma, les cactus</td></tr><tr><td>Un sort qui blesse, une explosion</td><td>Un coup arrêté par Protego</td></tr><tr><td>Être gelé, désarmé ou stupéfixé</td><td></td></tr><tr><td>Une chute qui blesse, un monstre, la noyade, le brouillard</td><td></td></tr><tr><td>Lancer Apparition, mettre la Cape d'invisibilité</td><td></td></tr><tr><td>S'éloigner, mourir, se déconnecter</td><td></td></tr></tbody></table></div>
+<p>Entourer le drapeau de lave ne suffit donc pas : <strong>il faut toucher le preneur</strong>. Les autres attaquants peuvent aussi l'arrêter.</p>
+<p>Le drapeau et le bloc qui le soutient ne peuvent être ni cassés ni détruits par une explosion.</p></section>
+<section id="Le-chateau" aria-labelledby="t-Le-chateau"><h2 id="t-Le-chateau">Le château</h2>
+<h3>Le bouclier</h3>
+<p>Du départ jusqu'au PvP, un bouclier magique entoure l'île (l'hôte peut le retirer).</p>
+<ul><li><strong>Attaquants</strong> : impossible d'entrer, d'y poser ou d'y casser un bloc, d'y ouvrir un coffre ou de s'y téléporter. Celui qui essaie est reposé à son dernier endroit sûr, sans dégâts.</li><li><strong>Défenseurs</strong> : ils le traversent librement.</li><li>Flèches, sorts, explosions et liquides ne passent dans aucun sens.</li><li>Les attaquants peuvent <strong>préparer leur tour en dessous</strong>.</li></ul>
+<h3>Monter, pour les attaquants</h3>
+<p>Aucun ascenseur et aucun balai : il faut construire jusqu'à l'île. Les sorts de déplacement peuvent aider une fois le bouclier tombé.</p>
+<h3>Descendre et remonter, pour les défenseurs</h3>
+<ul><li><strong>Descendre</strong> : rester 5 secondes dans la cheminée aux flammes vertes, devant le château.</li><li><strong>Remonter</strong> : rester 5 secondes sur un feu de camp, au sol. Celui que vous avez posé disparaît après usage. Un feu de camp posé sur l'île ne téléporte pas.</li></ul>
+<p>Être frappé n'interrompt pas l'attente. À l'arrivée sur l'île, ce que des joueurs ont posé autour est détruit.</p></section>
+<section id="La-survie" aria-labelledby="t-La-survie"><h2 id="t-La-survie">La survie</h2>
+<h3>Ultra hardcore</h3>
+<p>La vie ne remonte jamais toute seule, même le ventre plein. Pour se soigner : pommes dorées, sort Episkey et autres effets de soin.</p>
+<h3>Vous êtes mieux protégés</h3>
+<ul><li><strong>Felix Felicis</strong> : avant le PvP, votre première mort due au monde ou aux monstres est annulée. Vous repartez avec 4 cœurs. Ce n'est pas un objet : c'est automatique, une fois par joueur.</li><li>Les monstres et les chutes font deux fois moins de dégâts. Les gardiens des coffres scellés frappent plus fort que les autres monstres.</li><li>La faim descend deux fois moins vite.</li><li>Pas de creepers, de phantoms, de ghasts, de vex, de blazes ni de breezes.</li></ul>
+<h3>Vous récoltez plus vite</h3>
+<div class="table"><table><thead><tr><th scope="col">Récolte</th><th scope="col">Effet</th></tr></thead><tbody><tr><td>Arbres</td><td>Abattus d'un coup. Accroupi : un seul bloc (selon l'hôte)</td></tr><tr><td>Fer, or</td><td>Déjà fondus (selon l'hôte)</td></tr><tr><td>Viandes</td><td>Déjà cuites (selon l'hôte). Les zombies donnent un steak</td></tr><tr><td>Diamant, or, redstone, lapis</td><td>Multipliés par X</td></tr><tr><td>Gravier</td><td>Une flèche en plus, sauf s'il a été posé par un joueur</td></tr><tr><td>Feuilles</td><td>X % de chance de donner une pomme, et rien d'autre</td></tr><tr><td>Outils</td><td>Efficacité X et Solidité X d'office (kit de départ et outils fabriqués)</td></tr></tbody></table></div>
+<h3>Les minerais</h3>
+<p>Au sol, les minerais sont tirés au hasard par le plugin avant la partie, dans les grottes et dans la roche, X fois plus que dans Minecraft normal. L'île a ses propres filons. Trois minerais spéciaux s'y ajoutent au sol : voir <a href="#Les-tresors">Les trésors</a>.</p>
+<p>Il n'y a pas de Nether.</p></section>
+<section id="Les-sorts" aria-labelledby="t-Les-sorts"><h2 id="t-Les-sorts">Les sorts</h2>
+<p>Tout le monde reçoit une baguette et commence à <strong>0 niveau</strong>. Les sorts s'apprennent avec des <strong>niveaux d'expérience</strong>, dans le Livre des sorts. Les deux camps ont les mêmes.</p>
+<h3>Utiliser la baguette</h3>
+<div class="table"><table><thead><tr><th scope="col">Action</th><th scope="col">Effet</th></tr></thead><tbody><tr><td><strong>Clic droit</strong></td><td>Lance le sort choisi</td></tr><tr><td><strong>Accroupi + molette</strong></td><td>Change de sort</td></tr><tr><td><strong>Jeter</strong> (Q par défaut)</td><td>Ouvre la roue des sorts et le Livre des sorts</td></tr></tbody></table></div>
+<p>La baguette porte <strong>4 sorts</strong> à la fois. Lancer un sort ne coûte rien : il faut seulement attendre sa recharge. Chaque sort s'apprend pour X niveaux et se recharge en X secondes ; l'hôte règle les deux, et peut interdire des sorts. Les sorts appris restent acquis après une mort. Baguette perdue : 1 diamant et 2 bâtons, en diagonale sur l'établi.</p>
+<h3>Les 20 sorts</h3>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Sort</th><th scope="col">Effet</th></tr></thead><tbody><tr><td><img src="images/lumos.png" width="32" alt=""></td><td><strong>Lumos</strong></td><td>Vous seul voyez tous les joueurs et les créatures à 15 blocs pendant 5 s, même à travers les murs. Vous êtes aveuglé 1 s.</td></tr><tr><td><img src="images/celeritas.png" width="32" alt=""></td><td><strong>Celeritas</strong></td><td>Vitesse doublée, qui retombe en 10 s.</td></tr><tr><td><img src="images/protego.png" width="32" alt=""></td><td><strong>Protego</strong></td><td>Bulle de X s contre les coups, projectiles, explosions et sorts hostiles.</td></tr><tr><td><img src="images/portus_instantum.png" width="32" alt=""></td><td><strong>Portus Instantum</strong></td><td>Téléportation jusqu'à 12 blocs, jamais à travers un mur.</td></tr><tr><td><img src="images/accio.png" width="32" alt=""></td><td><strong>Accio</strong></td><td>Attire ennemis, créatures et objets au sol à 8 blocs.</td></tr><tr><td><img src="images/ventus.png" width="32" alt=""></td><td><strong>Ventus</strong></td><td>Tornade de 5 s, jusqu'à 30 blocs, qui aspire les ennemis et les créatures proches.</td></tr><tr><td><img src="images/expelliarmus.png" width="32" alt=""></td><td><strong>Expelliarmus</strong></td><td>Trait à X blocs : X s sans sorts, coups ni tirs.</td></tr><tr><td><img src="images/reparo.png" width="32" alt=""></td><td><strong>Reparo</strong></td><td>Remet en place, autour du point visé, les blocs cassés depuis moins de X s.</td></tr><tr><td><img src="images/switch.png" width="32" alt=""></td><td><strong>Switch</strong></td><td>Échange votre place avec celle d'un ennemi ou d'une créature à 15 blocs.</td></tr><tr><td><img src="images/boule_du_phenix.png" width="32" alt=""></td><td><strong>Boule du Phénix</strong></td><td>Boule de feu explosive. Elle détruit et enflamme après le PvP.</td></tr><tr><td><img src="images/stupefix.png" width="32" alt=""></td><td><strong>Stupéfix</strong></td><td>Trait à X blocs : X s immobile, sans sorts ni coups.</td></tr><tr><td><img src="images/bombarda.png" width="32" alt=""></td><td><strong>Bombarda</strong></td><td>Trait explosif à 40 blocs, jusqu'à X cœurs. Il détruit après le PvP.</td></tr><tr><td><img src="images/episkey.png" width="32" alt=""></td><td><strong>Episkey</strong></td><td>Zone de soin de 5 s, 1 cœur par seconde. Elle soigne aussi vos ennemis.</td></tr><tr><td><img src="images/imobulus.png" width="32" alt=""></td><td><strong>Imobulus</strong></td><td>Gèle les ennemis à 10 blocs pendant 2,5 s. Ils peuvent encore frapper.</td></tr><tr><td><img src="images/fulgur.png" width="32" alt=""></td><td><strong>Fulgur Dumbledore</strong></td><td>Éclair à 10 blocs qui rebondit sur 4 cibles au plus, 4 cœurs sur la première.</td></tr><tr><td><img src="images/umbra_porta.png" width="32" alt=""></td><td><strong>Umbra Porta</strong></td><td>Jusqu'à 10 portails reliés par paires pendant 20 s, ouverts à tous.</td></tr><tr><td><img src="images/apparition.png" width="32" alt=""></td><td><strong>Apparition</strong></td><td>Vous place dans le dos d'un ennemi à 20 blocs, qui subit 25 % de dégâts en plus pendant 5 s.</td></tr><tr><td><img src="images/protego_maxima.png" width="32" alt=""></td><td><strong>Protego Maxima</strong></td><td>Dôme fixe de 8 s qui arrête les projectiles. Les joueurs passent.</td></tr><tr><td><img src="images/avada_kedavra.png" width="32" alt=""></td><td><strong>Avada Kedavra</strong></td><td>Retire un quart de la vie maximale. La limite remonte cœur par cœur, mais les cœurs perdus restent vides.</td></tr><tr><td><img src="images/skyvence.png" width="32" alt=""></td><td><strong>Bon anniversaire Skyvence !</strong></td><td>Un gâteau et des confettis. C'est tout.</td></tr></tbody></table></div>
+<h3>À savoir</h3>
+<ul><li><strong>Avant le PvP</strong>, aucun sort n'affecte un ennemi.</li><li><strong>Contrôles</strong> : Expelliarmus, Stupéfix, Imobulus, Ventus, Accio et Switch. En subir deux d'affilée (moins de 5 secondes d'écart) vous rend insensible aux suivants pendant quelques secondes.</li><li><strong>Expelliarmus</strong> ne fait pas tomber l'objet : il le bloque dans la main. Ni lui ni Stupéfix n'annulent ce que la cible a déjà lancé.</li><li><strong>Imobulus</strong> : un joueur gelé ne peut ni lancer Portus Instantum, Apparition ou Switch, ni passer un portail.</li><li><strong>Avada Kedavra</strong> ne tue pas d'un coup.</li><li><strong>Protego</strong> arrête les attaques, sans les renvoyer.</li><li>Au lobby, le <strong>camp d'entraînement</strong> permet d'essayer tous les sorts sur un mannequin.</li></ul></section>
+<section id="Les-tresors" aria-labelledby="t-Les-tresors"><h2 id="t-Les-tresors">Les trésors</h2>
+<p>Trois minerais spéciaux sont cachés sous terre.</p>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Trésor</th><th scope="col">Comment l'obtenir</th><th scope="col">Effet</th></tr></thead><tbody><tr><td><img src="images/moonstone.png" width="48" alt=""></td><td><strong>Pierre de lune</strong></td><td>À miner</td><td>Clic droit : X niveaux d'expérience</td></tr><tr><td><img src="images/happy_memory.png" width="48" alt=""></td><td><strong>Souvenir heureux</strong></td><td>8 Cristaux de Patronus</td><td>Clic droit : appelle un Patronus</td></tr><tr><td><img src="images/philosopher_stone.png" width="48" alt=""></td><td><strong>Pierre philosophale</strong></td><td>3 Éclats de pierre philosophale</td><td>Annule votre mort</td></tr></tbody></table></div>
+<h3>Le Patronus</h3>
+<p>Pendant <strong>X secondes</strong>, il absorbe la moitié des dégâts, jusqu'à 6 cœurs au total, sauf ceux du brouillard, du deathmatch, de la noyade, de l'étouffement, de la faim et du vide. Il arrête les flèches, protège de l'aura du Maître de la Mort et tient les ombres à distance. Il ne bloque pas les sorts et n'empêche pas l'interruption de la prise du drapeau.</p>
+<p>Son animal est tiré au hasard : cerf, loutre, chat, lièvre, loup ou cygne.</p>
+<h3>La Pierre philosophale</h3>
+<p>Il suffit de l'avoir dans l'inventaire. Votre mort est annulée, ne compte pour personne, et vous revenez avec la <strong>moitié de vos cœurs</strong>, sans vos effets de potion :</p>
+<ul><li><strong>Défenseur</strong> : aussitôt, à son point de retour sur l'île, avec ses X secondes de Force 5 et de Résistance 5.</li><li><strong>Attaquant</strong> : après <strong>4 secondes</strong>, quelque part au hasard sur la carte, hors du brouillard et jamais sur l'île.</li></ul>
+<p>Elle fonctionne pour les deux camps, <strong>une fois le PvP actif et jusqu'au deathmatch</strong>.</p></section>
+<section id="Les-reliques" aria-labelledby="t-Les-reliques"><h2 id="t-Les-reliques">Les Reliques de la Mort</h2>
+<p>Trois objets <strong>uniques</strong> (si l'hôte les active), cachés à chaque partie dans les coffres de trois structures différentes. Quand une relique est trouvée, tout le monde l'apprend, mais sans nom ni lieu.</p>
+<h3 class="item"><img src="images/elder_wand.png" height="60" alt=""> Baguette de Sureau</h3>
+<p>Les sorts se rechargent X % plus vite et font X % de dégâts en plus.</p>
+<h3 class="item"><img src="images/resurrection_stone.png" height="60" alt=""> Pierre de Résurrection</h3>
+<p>Après le PvP, les joueurs que vous tuez se relèvent en <strong>ombres</strong> à leur apparence. Elles combattent pour vous pendant X secondes, X à la fois au plus. Elles n'attaquent que votre adversaire du moment (celui que vous avez frappé, ou qui vous a frappé, depuis moins de 5 secondes) et ne peuvent pas prendre le drapeau.</p>
+<p>Elle ne vous ressuscite pas.</p>
+<h3 class="item"><img src="images/invisibility_cloak.png" height="60" alt=""> Cape d'invisibilité</h3>
+<p>Portée à la place du plastron, elle vous rend totalement invisible, armure et pseudo compris, et les créatures ne vous voient plus. Les sorts qui choisissent seuls leur cible (Fulgur Dumbledore, Switch, Accio, Apparition) ne peuvent pas vous prendre. Mais on peut toujours vous toucher, et vous ne pouvez ni blesser un joueur ni lancer un sort, jusqu'à X secondes après l'avoir retirée. Elle empêche aussi de prendre le drapeau. Un défenseur sous la Cape reste visible sur la carte de ses coéquipiers.</p>
+<h3>Le Maître de la Mort</h3>
+<p>Celui qui réunit les trois reliques devient Maître de la Mort :</p>
+<ul><li>à <strong>8 blocs</strong>, ses ennemis sont ralentis et ne régénèrent plus ;</li><li>ses ombres durent deux fois plus longtemps ;</li><li>en échange, il <strong>brille</strong> et sa position s'affiche sur la carte de tous.</li></ul>
+<p>Son aura touche tous les autres joueurs : seul un Maître <strong>défenseur</strong> épargne son camp. Et il ne gagne pas pour autant : il faut toujours le drapeau.</p>
+<h3>Perdre une relique</h3>
+<p>Les reliques ne se rangent pas dans un coffre. Si vous mourez, la Baguette de Sureau passe à celui qui vous a tué. La Pierre et la Cape tombent au sol. Si vous vous déconnectez, toutes vos reliques tombent à vos pieds.</p></section>
+<section id="La-carte" aria-labelledby="t-La-carte"><h2 id="t-La-carte">La carte</h2>
+<p><img src="images/carte.jpg" alt="La carte vue de dessus"></p>
+<p>La carte est un disque de 500 blocs de rayon, avec le château au-dessus du centre. Au départ, le brouillard laisse X blocs de rayon. Chaque losange marque un lieu.</p>
+<div class="table"><table><thead><tr><th scope="col">Zone</th><th scope="col">Lieux à explorer</th></tr></thead><tbody><tr><td><strong>Centre</strong> : le parc</td><td>Cercle de pierres, cabane de Hagrid, Saule Cogneur, Chambre des Secrets</td></tr><tr><td><strong>Nord-ouest</strong> : les montagnes</td><td>Pré-au-Lard, Cabane hurlante, gare</td></tr><tr><td><strong>Nord-est</strong> : la Forêt Interdite</td><td>Repaire d'Aragog, clairière des centaures, voiture volante</td></tr><tr><td><strong>Sud-est</strong> : le Lac Noir et les marais</td><td>Cabanes sur pilotis, épave de Durmstrang, village des êtres de l'eau, Tombeau blanc, grotte inondée</td></tr><tr><td><strong>Sud-ouest</strong> : la lande</td><td>Cimetière, maison des Gaunt, mine des gobelins</td></tr></tbody></table></div>
+<p>Presque tous ces lieux ont des coffres, qui peuvent cacher une <a href="#Les-reliques">relique</a>. Dans les 13 lieux dangereux (tous sauf Pré-au-Lard, la gare, la cabane de Hagrid, la voiture volante et le cercle de pierres, qui n'a pas de coffre), les coffres sont <strong>scellés</strong> : à 10 blocs, des <strong>gardiens</strong> surgissent, une seule fois, et le coffre ne s'ouvre qu'une fois le dernier vaincu. Dans les meilleures salles, un <strong>chef</strong> les mène : il a sa barre de vie et une ou deux compétences. Tous ces lieux valent la <strong>Chambre des Secrets</strong>.</p>
+<h3>L'île</h3>
+<p>Le château, sa Grande Salle et le terrain de Quidditch, au-dessus de la couche 143. Trois îlots flottent autour, sans pont.</p>
+<h3>La Carte du Maraudeur</h3>
+<p>Elle s'affiche en haut à gauche de l'écran et montre les lieux, le château et votre position. Les défenseurs y voient leurs coéquipiers. Les attaquants n'y voient personne. Le drapeau et les reliques n'y figurent pas. Seule exception : le <a href="#Les-reliques">Maître de la Mort</a>, visible de tous.</p></section>
+<section id="FAQ" aria-labelledby="t-FAQ"><h2 id="t-FAQ">Questions fréquentes</h2>
+<p><strong>Les attaquants gagnent-ils en tuant tous les défenseurs ?</strong><br>Non. Il faut prendre le drapeau, même s'il n'y a plus personne pour le garder.</p>
+<p><strong>Si mon allié prend le drapeau, est-ce que je gagne aussi ?</strong><br>Pas si vous êtes attaquant. Seul celui qui prend le drapeau gagne.</p>
+<p><strong>Deux attaquants peuvent-ils prendre le drapeau en même temps ?</strong><br>Non, un seul à la fois.</p>
+<p><strong>Un attaquant peut-il entrer dans le château avant le PvP ?</strong><br>Non, le bouclier l'arrête. Il peut préparer sa tour en dessous.</p>
+<p><strong>Peut-on déplacer le drapeau après le PvP ?</strong><br>Non.</p>
+<p><strong>Un attaquant a-t-il vraiment une seule vie ?</strong><br>Oui. Trois choses peuvent quand même lui éviter une mort : Felix Felicis avant le PvP, une <a href="#Les-tresors">Pierre philosophale</a> entre le PvP et le deathmatch, et un totem d'immortalité trouvé dans un coffre.</p>
+<p><strong>Y a-t-il des classes ou des kits à choisir ?</strong><br>Non. Votre style dépend des <a href="#Les-sorts">sorts</a> que vous apprenez.</p>
+<p><strong>Y a-t-il une limite de temps ?</strong><br>Non. Le deathmatch pousse la partie à se terminer.</p>
+<p><strong>Comment parler à tout le monde dans le chat ?</strong><br>Attaquant : écrivez normalement, tout le monde vous lit. Défenseur : mettez <code>!</code> devant votre message, sinon seuls les défenseurs le reçoivent.</p>
+<p><strong>Peut-on s'envoyer des messages privés ?</strong><br>Pas pendant la partie : <code>/msg</code>, <code>/tell</code>, <code>/w</code> et <code>/me</code> sont coupés pour tout le monde.</p>
+<p><strong>Où trouver les règles en jeu ?</strong><br>Faites un clic droit avec le livre des règles, au lobby ou en partie : il ouvre ce wiki.</p>
+<p><strong>Quelle est l'adresse du serveur ?</strong><br>Elle est donnée uniquement au moment de l'event.</p></section>
+<footer>Développé par _Pqin, construit par FFManchot, pack de ressources par Kearraa, hébergé par Skyvence. Projet de fans non officiel, inspiré de l'univers de Harry Potter, sans lien avec Warner Bros., J.K. Rowling, Mojang ou Microsoft.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// Bandeau : partie en cours de lecture
+const links = [...document.querySelectorAll("#nav li a")];
+const parts = links.map(a => $(a.hash.slice(1)));
+function spy() {
+ let k = 0;
+ parts.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * .3) k = i; });
+ if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = parts.length - 1;
+ links.forEach((a, i) => i === k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}
+addEventListener("scroll", spy, {passive: true});
+addEventListener("resize", spy);
+spy();
+// Menu mobile
+function toggle(open) { $("nav").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", open); }
+$("menu").addEventListener("click", () => toggle(!$("nav").classList.contains("open")));
+$("nav").addEventListener("click", e => { if (e.target.closest("a")) toggle(false); });
+document.querySelector("main").addEventListener("click", () => toggle(false));
+addEventListener("keydown", e => { if (e.key === "Escape" && $("nav").classList.contains("open")) { toggle(false); $("menu").focus(); } });
+// Carte de la partie
+const PHASES = [
+ ["Départ", "Préparation : pas de PvP. Le bouclier ferme le château aux attaquants, les défenseurs peuvent cacher le drapeau.", 500],
+ ["PvP − 1 min", "Le bouclier se fissure : plus qu'une minute avant le PvP.", 500],
+ ["X min : PvP", "PvP activé : tout le monde est soigné, le bouclier éclate et le drapeau ne bouge plus.", 500],
+ ["X min : brouillard", "Le brouillard avance vers le château, à X bloc par seconde.", 330],
+ ["Rayon final", "Le brouillard s'arrête à son rayon final. Le deathmatch approche.", 160],
+ ["X min : deathmatch", "Deathmatch : une mort élimine, le drapeau est révélé, et il faut être sur l'île pour ne pas perdre de vie.", 160]
+];
+function draw() {
+ const m = +$("min").value, r = PHASES[m][2];
+ $("time").textContent = PHASES[m][0];
+ const t = PHASES[m][1];
+ if ($("phase").textContent !== t) $("phase").textContent = t;
+ $("fog").setAttribute("d", `M-512-512H512V512H-512ZM${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`);
+ $("ring").setAttribute("r", r);
+ $("shield").style.display = m < 2 ? "" : "none";
+ document.querySelectorAll(".marks button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === m));
+}
+$("min").addEventListener("input", draw);
+document.querySelectorAll(".marks button").forEach(b => b.addEventListener("click", () => { $("min").value = b.dataset.m; draw(); }));
+draw();
+</script>
+</body>
+</html>

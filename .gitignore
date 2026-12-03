@@ -1,0 +1,43 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Serveur de test (run-paper)
+run/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Réglages locaux de Claude et captures d'écran (tools/pilotage)
+.claude/
+previews/
+
+# Divers
+*.log
+*.class
+
+# Outils audio lourds (copiés de PartyGames)
+tools/audio/fluidsynth/
+tools/audio/dl/
+tools/audio/*.sf2
+__pycache__/
+
+# Joueurs simulés (tools/bots) : dépendances, journaux et résultats de parties
+tools/bots/node_modules/
+tools/bots/resultats/
+tools/bots/essai.log
+tools/bots/.stratege/
+tools/bots/plugin-test/build/
+
+# Adresse du serveur, lue par tools/deploy_serveur.sh (dépôt public : ne jamais la commiter)
+tools/deploy_serveur.env

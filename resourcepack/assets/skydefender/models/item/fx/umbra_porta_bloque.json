@@ -1,0 +1,41 @@
+{
+  "textures": {
+    "tex": "skydefender:item/fx/umbra_porta_bloque",
+    "particle": "skydefender:item/fx/umbra_porta_bloque"
+  },
+  "elements": [
+    {
+      "from": [
+        -1.6,
+        -1.6,
+        7.9
+      ],
+      "to": [
+        17.6,
+        29.6,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tex"
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

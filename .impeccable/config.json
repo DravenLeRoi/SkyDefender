@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-11-29T15:50:47.270Z",
+        "reason": "Claude: full-bleed colored sections have 4.5rem vertical padding and an inner .wrap with 1.25rem side gutters; text never touches the edge, checked in screenshots at 1280 and 375 px"
+      }
+    ]
+  }
+}

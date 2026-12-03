@@ -1,0 +1,13 @@
+name: SkyDefenderTest
+version: '1.0'
+main: fr.dravenleroi.sdtest.SkyDefenderTest
+api-version: '26.1.2'
+description: Pause et vitesse de la partie pour le spectateur du serveur de test (jamais déployé en ligne).
+commands:
+  sdtest:
+    description: Pause et vitesse de la partie de test
+    usage: /sdtest pause | reprendre | vitesse <0.25|0.5|1|2|3|4>
+    permission: sdtest.use
+permissions:
+  sdtest.use:
+    default: op

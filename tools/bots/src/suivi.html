@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi des joueurs</title>
+<style>
+  :root {
+    --fond: #f4f2ee; --carte: #ffffff; --trait: #dedad2; --texte: #1f1d1a; --doux: #6d6860;
+    --def: #2f6fb3; --att: #c2542d; --pensee: #7a4fb5; --voix: #2e8a63; --alerte: #b3261e; --choix: #ece8df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #17171a; --carte: #202025; --trait: #34343b; --texte: #ecebe7; --doux: #9a978f;
+      --def: #6ea8e6; --att: #ee8a62; --pensee: #b594ea; --voix: #63c79a; --alerte: #f2776f; --choix: #2b2b32;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; display: flex; flex-direction: column; }
+  header { padding: 10px 16px; border-bottom: 1px solid var(--trait); display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; }
+  header span { color: var(--doux); font-variant-numeric: tabular-nums; }
+  main { flex: 1; min-height: 0; display: flex; }
+  nav { width: 290px; flex: none; overflow-y: auto; border-right: 1px solid var(--trait); padding: 8px; }
+  nav h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); margin: 12px 8px 4px; }
+  nav button { display: block; width: 100%; text-align: left; background: none; border: 0; border-left: 3px solid transparent; border-radius: 6px; padding: 7px 8px; color: inherit; font: inherit; cursor: pointer; }
+  nav button:hover { background: var(--choix); }
+  nav button[aria-current="true"] { background: var(--choix); border-left-color: var(--c); }
+  nav button:focus-visible { outline: 2px solid var(--c, var(--def)); outline-offset: -2px; }
+  nav .nom { font-weight: 600; color: var(--c); display: flex; justify-content: space-between; gap: 8px; }
+  nav .nom small { font-weight: 400; color: var(--doux); font-variant-numeric: tabular-nums; }
+  nav .act { color: var(--doux); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  nav .mort .nom, nav .mort .act { text-decoration: line-through; opacity: .6; }
+  section { flex: 1; min-width: 0; overflow-y: auto; padding: 16px 20px 40px; }
+  .vide { color: var(--doux); margin-top: 30px; }
+  .fiche { background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+  .fiche h2 { margin: 0 0 2px; font-size: 20px; color: var(--c); }
+  .fiche .enCours { font-size: 15px; margin: 6px 0 10px; }
+  .fiche dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 18px; margin: 0; }
+  .fiche dt { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--doux); }
+  .fiche dd { margin: 0; overflow-wrap: anywhere; }
+  .fil { list-style: none; margin: 0; padding: 0; }
+  .fil li { display: grid; grid-template-columns: 64px 1fr; gap: 0 10px; padding: 7px 0; border-top: 1px solid var(--trait); }
+  .fil time { color: var(--doux); font-variant-numeric: tabular-nums; font-size: 12.5px; padding-top: 1px; }
+  .fil .quoi { overflow-wrap: anywhere; }
+  .fil .pourquoi { color: var(--doux); font-style: italic; }
+  .fil .contexte { color: var(--doux); font-size: 12px; }
+  .fil .pensee .quoi { color: var(--pensee); }
+  .fil .dit .quoi, .fil .entendu .quoi { color: var(--voix); }
+  .fil .erreur .quoi { color: var(--alerte); }
+  .fil .annonce .quoi { font-weight: 600; }
+  .fil details { font-size: 12.5px; color: var(--doux); }
+  .fil pre { white-space: pre-wrap; margin: 4px 0 0; font: 12px/1.4 ui-monospace, Consolas, monospace; }
+  .etiquette { font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; margin-right: 6px; opacity: .85; }
+  @media (max-width: 720px) {
+    main { flex-direction: column; }
+    nav { width: auto; max-height: 38vh; border-right: 0; border-bottom: 1px solid var(--trait); }
+    section { padding: 12px 16px 30px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Suivi des joueurs</h1>
+  <span id="resume">en attente des joueurs…</span>
+</header>
+<main>
+  <nav id="liste" aria-label="Joueurs"></nav>
+  <section id="detail"><p class="vide">Choisis un joueur à gauche pour voir où il en est et toute sa réflexion.</p></section>
+</main>
+<script>
+const liste = document.getElementById('liste')
+const detail = document.getElementById('detail')
+const resume = document.getElementById('resume')
+let joueurs = []
+let choisi = null
+let lus = 0
+let debutPartie = null   // instant (ms) de la minute 0, estimé d'après l'état des joueurs
+
+const el = (balise, classe, texte) => {
+  const e = document.createElement(balise)
+  if (classe) e.className = classe
+  if (texte != null) e.textContent = texte
+  return e
+}
+const objet = n => n ? n.replace(/_/g, ' ') : 'aucune'
+const PHASES = { lobby: 'lobby', 'préparation': 'préparation', pvp: 'PvP', deathmatch: 'deathmatch', fin: 'partie finie' }
+const TYPES = { pensee: 'pense', dit: 'dit', entendu: 'entend', erreur: 'erreur', annonce: 'partie' }
+
+function minuteDe (ligne) {
+  const m = ligne.etat && ligne.etat.minute
+  if (m != null) return Math.floor(m) + ' min ' + String(Math.round((m % 1) * 60)).padStart(2, '0')
+  return new Date(ligne.t).toTimeString().slice(0, 8)
+}
+
+function contexte (e) {
+  if (!e || e.pv == null) return ''
+  return [e.pv + ' PV', e.surIle ? 'sur l’île' : 'au sol', 'y ' + e.pos[1], e.arme ? objet(e.arme) : 'sans arme',
+    e.pioche ? objet(e.pioche) : 'sans pioche', 'niveau ' + e.niveau].join(' · ')
+}
+
+let boutons = new Map()   // nom → bouton, réutilisé d'un rafraîchissement à l'autre (un clic ne se perd pas)
+function remplir (b, j) {
+  b.className = j.elimine || j.vivant === false ? 'mort' : ''
+  if (j.nom === choisi) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current')
+  const nom = el('div', 'nom', j.titre || j.nom.replace('_', ' '))
+  if (j.pv != null) nom.append(el('small', null, j.elimine ? 'éliminé' : j.pv + ' PV'))
+  b.replaceChildren(nom, el('div', 'act', j.intention ? j.activite + '  (Claude : ' + j.intention + ')' : j.activite || PHASES[j.phase] || ''))
+}
+
+function dessinerListe () {
+  const tous = [{ nom: '_partie', titre: 'Annonces de la partie', activite: 'PvP, morts, alliances, drapeau' }, ...joueurs]
+  if (tous.length === boutons.size && tous.every(j => boutons.has(j.nom))) {
+    for (const j of tous) remplir(boutons.get(j.nom), j)
+    return
+  }
+  boutons = new Map()
+  liste.textContent = ''
+  const groupes = [['Partie', [{ nom: '_partie', titre: 'Annonces de la partie', activite: 'PvP, morts, alliances, drapeau' }]],
+    ['Défenseurs', joueurs.filter(j => j.equipe === 'defenseur')], ['Attaquants', joueurs.filter(j => j.equipe === 'attaquant')]]
+  for (const [titre, membres] of groupes) {
+    if (!membres.length) continue
+    liste.append(el('h2', null, titre))
+    for (const j of membres) {
+      const b = el('button')
+      b.style.setProperty('--c', j.equipe === 'defenseur' ? 'var(--def)' : j.equipe === 'attaquant' ? 'var(--att)' : 'var(--texte)')
+      remplir(b, j)
+      boutons.set(j.nom, b)
+      b.onclick = () => choisir(j.nom)
+      liste.append(b)
+    }
+  }
+}
+
+function dessinerFiche () {
+  const ancienne = detail.querySelector('.fiche')
+  const j = joueurs.find(x => x.nom === choisi)
+  if (!j) { if (ancienne) ancienne.remove(); return }
+  const f = el('div', 'fiche')
+  f.style.setProperty('--c', j.equipe === 'defenseur' ? 'var(--def)' : 'var(--att)')
+  f.append(el('h2', null, j.nom.replace('_', ' ')))
+  f.append(el('div', 'contexte', (j.equipe === 'defenseur' ? 'Défenseur' : 'Attaquant') + ' · ' +
+    (j.cerveau === 'claude' ? (j.stratege && j.stratege.hors ? 'stratège Claude hors service, scripté' : 'stratège Claude') : 'scripté') +
+    (j.caractere ? ' · ' + j.caractere.replace(/, tu .*/, '') : '')))
+  f.append(el('div', 'enCours', j.elimine ? 'Éliminé.' : j.vivant === false ? 'Mort, en attente de réapparition.' : (j.activite || 'dans le lobby')))
+  if (j.pv != null) {
+    const dl = el('dl')
+    const champ = (t, v) => { const d = el('div'); d.append(el('dt', null, t), el('dd', null, v)); dl.append(d) }
+    champ('Vie et faim', j.pv + ' / 20 PV · faim ' + j.faim + ' / 20')
+    champ('Position', j.pos.join(' ') + (j.surIle ? ' (sur l’île)' : ' (au sol)'))
+    champ('Arme', objet(j.arme))
+    champ('Pioche', objet(j.pioche))
+    champ('Armure', j.armure.length ? j.armure.map(objet).join(', ') : 'aucune')
+    champ('Réserves', j.blocs + ' blocs · ' + j.nourriture + ' nourriture · niveau ' + j.niveau)
+    champ('Sorts', j.sorts.length ? j.sorts.join(', ') : 'aucun')
+    champ('Drapeau', j.drapeau ? 'connu en ' + j.drapeau.join(' ') : 'position inconnue')
+    if (j.groupe) champ('Alliance', j.groupe.length ? 'avec ' + j.groupe.join(', ') : 'joue seul')
+    if (j.intention) champ('Consigne de Claude', j.intention)
+    if (j.stratege) champ('Décisions de Claude', j.stratege.appels + ' · ' + Math.round((j.stratege.jetons.entree + j.stratege.jetons.sortie) / 1000) + ' k jetons')
+    f.append(dl)
+  }
+  if (ancienne) ancienne.replaceWith(f); else detail.prepend(f)
+}
+
+function ajouterLignes (lignes) {
+  const fil = detail.querySelector('.fil')
+  if (!fil) return
+  for (const l of lignes) {
+    const li = el('li', l.type)
+    li.append(el('time', null, minuteDe(l)))
+    const corps = el('div')
+    const quoi = el('div', 'quoi')
+    if (TYPES[l.type]) quoi.append(el('span', 'etiquette', TYPES[l.type]))
+    quoi.append(l.type === 'pensee' ? l.texte.replace(/^Claude : /, '') : l.texte)
+    corps.append(quoi)
+    if (l.pourquoi) corps.append(el('div', 'pourquoi', l.pourquoi))
+    const c = contexte(l.etat)
+    if (c) corps.append(el('div', 'contexte', c))
+    if (l.situation) {
+      const d = el('details')
+      d.append(el('summary', null, 'Ce qu’il savait à ce moment-là'), el('pre', null, l.situation))
+      corps.append(d)
+    }
+    li.append(corps)
+    fil.prepend(li)
+  }
+}
+
+function choisir (nom) {
+  choisi = nom
+  lus = 0
+  detail.textContent = ''
+  detail.append(el('ul', 'fil'))
+  dessinerListe()
+  dessinerFiche()
+  lireJournal()
+}
+
+let lecture = false
+async function lireJournal () {
+  if (!choisi || lecture) return
+  lecture = true
+  const pour = choisi
+  try {
+    const r = await (await fetch('/api/journal?nom=' + encodeURIComponent(pour) + '&depuis=' + lus)).json()
+    if (pour === choisi) { ajouterLignes(r.lignes); lus = r.total }
+  } catch (e) {}
+  lecture = false
+}
+
+async function tic () {
+  try {
+    const r = await (await fetch('/api/etat')).json()
+    joueurs = r.joueurs.sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { numeric: true }))
+    const ref = joueurs.find(j => j.minute != null)
+    const vivants = joueurs.filter(j => j.pv != null && !j.elimine).length
+    resume.textContent = !joueurs.length ? 'en attente des joueurs…'
+      : !ref ? joueurs.length + ' joueurs dans le lobby'
+        : 'minute ' + Math.floor(ref.minute) + ' · ' + (PHASES[ref.phase] || ref.phase) +
+          (ref.phase === 'préparation' ? ' (PvP dans ' + ref.pvpDans + ' min)' : '') + ' · ' + vivants + ' / ' + joueurs.length + ' en jeu'
+    const perdu = joueurs.length && r.maintenant - Math.max(...joueurs.map(j => j.maj)) > 15000
+    if (perdu) resume.textContent += ' · partie arrêtée (dernier état connu)'
+    dessinerListe()
+    dessinerFiche()
+  } catch (e) { resume.textContent = 'lanceur arrêté — dernière image affichée' }
+  lireJournal()
+}
+tic()
+setInterval(tic, 2000)
+</script>
+</body>
+</html>

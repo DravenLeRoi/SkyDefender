@@ -1,6 +1,10 @@
 name: SkyDefender
 version: '${version}'
 
-main: fr.DravenLeRoi.skyDefender.SkyDefender
+main: fr.dravenleroi.skydefender.SkyDefender
 api-version: '26.1.2'
 load: POSTWORLD
+# Simple Voice Chat : bandeau « parole à tous » quand un administrateur parle en broadcast
+softdepend:
+  - voicechat
+
