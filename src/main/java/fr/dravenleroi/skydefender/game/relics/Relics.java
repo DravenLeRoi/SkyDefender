@@ -617,6 +617,28 @@ public final class Relics {
         updateMaster();
     }
 
+    /**
+     * Commande d'opérateur (/sd give) : la relique, toujours unique, passe chez ce joueur d'où qu'elle soit (coffre, sol,
+     * autre joueur). Annoncée comme une relique trouvée ou ramassée.
+     * @return ce qui l'empêche, ou null si elle est donnée
+     */
+    public static String give(Relic r, Player p) {
+        State s = active() ? states.get(r) : null;
+        if (s == null) return "Les Reliques de la Mort n'existent que pendant une partie, et si elles sont activées.";
+        if (s.where == Where.PLAYER && p.getUniqueId().equals(s.holder)) return p.getName() + " tient déjà " + lower(r.title) + ".";
+        if (p.getInventory().firstEmpty() < 0) return "L'inventaire de " + p.getName() + " est plein.";
+        if (s.where == Where.CHEST && s.chest != null) takeFromChest(r, s.chest.getBlock());
+        if (s.where == Where.PLAYER && s.holder != null && Bukkit.getPlayer(s.holder) instanceof Player old) {
+            PlayerInventory inv = old.getInventory();
+            for (int i = 0; i < inv.getSize(); i++)
+                if (Relic.of(inv.getItem(i)) == r) inv.setItem(i, null);
+            if (Relic.of(old.getItemOnCursor()) == r) old.setItemOnCursor(null);
+        }
+        p.getInventory().addItem(r.create(token));
+        onHeld(r, p);   // retire aussi l'exemplaire au sol et son halo
+        return null;
+    }
+
     /** Relique de cette partie (sinon : à détruire). */
     private static boolean valid(ItemStack item, Relic r) {
         return token.equals(Relic.tokenOf(item)) && states.get(r) != null;

@@ -23,7 +23,7 @@ public class ScoreboardManager {
     Player p;
     Scoreboard sb;
     Objective sidebar;
-    public static final Component version = Component.text("     V1.9.9  ").color(TextColor.color(58, 0, 0)).decorate(TextDecoration.BOLD);
+    public static final Component version = Component.text("      V2.0   ").color(TextColor.color(58, 0, 0)).decorate(TextDecoration.BOLD);
 
     /** Repart d'un scoreboard vierge (seulement par GameManager.reset, plus appelée). */
     /**

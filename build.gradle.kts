@@ -62,6 +62,8 @@ tasks {
         // Une copie dans plugins/SkyDefender/ passe avant celle-ci.
         from(layout.projectDirectory.file("maps/skydefender/sortie/minerais_sites.csv"))
         val props = mapOf("version" to version)
+        // sans cette entrée, un changement de version seul ne refait pas plugin.yml
+        inputs.property("version", version.toString())
         filesMatching("plugin.yml") {
             expand(props)
         }

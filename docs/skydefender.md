@@ -84,7 +84,7 @@
 - Les sorts, leurs coûts et leurs recharges sont **identiques** pour les deux camps.
 - **Départ des attaquants** : en event (carte entière), **au sol**, sur des points répartis près du bord du disque (70 points prévus, à environ 480 blocs du centre). Avec une bordure de départ sous 200 blocs, ils partiraient du ciel, ou du sol sous l'île si ce point du ciel est dans le bouclier.
 - **Spectateurs** : toute personne sans équipe, éliminée, ou arrivée en cours de partie. Une boussole dans l'inventaire permet de rejoindre un joueur, le drapeau ou l'île.
-- **Hôte** : un opérateur du serveur, qui règle et lance la partie par le menu. Commande `/skydefender` (alias `/sd`, sans plugin.yml : posée et retirée par le plugin, voir `command/SkyDefenderCommand.java`) : `info` (panneau du joueur, aussi ouvert par le livre des règles : crafts, carte affichée ou non et sa taille ×0,5 / ×0,75 / ×1 / ×1,25 / ×1,5, tableau de droite, détail des meubles 3D, wiki ; voir `command/InfoMenu.java`, fonds dessinés par le pack comme les menus du lobby : menus `info`, `crafts` et `recipe` de `tools/resourcepack/lobby_menu.py`), `craft`, `sidebar` et `map` (raccourcis, choix gardé sur le joueur) pour tous ; `give`, `revive` (là où le joueur est mort, Résistance 2 et Résistance au feu 15 s), `addlife`, `pvp`, `bordure`, `deathmatch` (qui active aussi le PvP s'il ne l'est pas) pour les opérateurs. La Carte du Maraudeur s'affiche aussi au lobby.
+- **Hôte** : un opérateur du serveur, qui règle et lance la partie par le menu. Commande `/skydefender` (alias `/sd`, sans plugin.yml : posée et retirée par le plugin, voir `command/SkyDefenderCommand.java`) : `info` (panneau du joueur, aussi ouvert par le livre des règles : crafts, carte affichée ou non et sa taille ×0,5 / ×0,75 / ×1 / ×1,25 / ×1,5, tableau de droite, détail des meubles 3D, wiki ; voir `command/InfoMenu.java`, fonds dessinés par le pack comme les menus du lobby : menus `info`, `crafts` et `recipe` de `tools/resourcepack/lobby_menu.py`), `craft`, `sidebar` et `map` (raccourcis, choix gardé sur le joueur) pour tous ; `give` (baguette, minerais, blocs de minerai ; en partie, les trois Reliques de la Mort `baguette_sureau`, `pierre_resurrection`, `cape_invisibilite` : la relique reste unique, elle quitte son coffre, le sol ou son porteur), `revive` (là où le joueur est mort, Résistance 2 et Résistance au feu 15 s), `addlife`, `pvp`, `bordure`, `deathmatch` (qui active aussi le PvP s'il ne l'est pas) pour les opérateurs. La Carte du Maraudeur s'affiche aussi au lobby.
 
 ---
 
@@ -422,7 +422,7 @@ Trois objets **uniques**, cachés à chaque partie dans les coffres de **trois s
 
 ## 12. État du mode
 
-**Statut affiché : V1.9.9** (presque la 2.0 : garde-fous de lancement remis le 5 décembre 2026). Le cycle complet (lobby, partie, fin) est codé. Le mode n'est pas présenté comme terminé.
+**Statut affiché : V2.0** (5 décembre 2026 : le mode de jeu est déclaré prêt à jouer ; garde-fous de lancement remis en 1.9.9). Le cycle complet (lobby, partie, fin) est codé.
 
 ### Codé, mais listé « à vérifier en jeu » (`TODO.md`)
 

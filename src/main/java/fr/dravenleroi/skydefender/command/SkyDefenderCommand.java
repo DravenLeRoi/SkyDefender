@@ -38,6 +38,8 @@ import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import fr.dravenleroi.skydefender.game.relics.Relic;
+import fr.dravenleroi.skydefender.game.relics.Relics;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -194,7 +196,7 @@ public final class SkyDefenderCommand extends Command implements PluginIdentifia
         s.sendMessage(Msg.hl(c + " sidebar").append(Msg.muted(" : masque ou remet le tableau de droite")));
         s.sendMessage(Msg.hl(c + " map").append(Msg.muted(" : masque ou remet la Carte du Maraudeur")));
         if (admin(s)) {
-            s.sendMessage(Msg.hl(c + " give [joueur] <objet> [quantité]").append(Msg.muted(" : baguette, minerais, blocs de minerai")));
+            s.sendMessage(Msg.hl(c + " give [joueur] <objet> [quantité]").append(Msg.muted(" : baguette, minerais, blocs de minerai, Reliques de la Mort (en partie)")));
             s.sendMessage(Msg.hl(c + " revive <joueur>").append(Msg.muted(" : ramène un éliminé là où il est mort")));
             s.sendMessage(Msg.hl(c + " addlife <défenseur> [nombre]").append(Msg.muted(" : vies en plus pour un défenseur")));
             s.sendMessage(Msg.hl(c + " pvp").append(Msg.muted(" : active le PvP maintenant")));
@@ -216,13 +218,34 @@ public final class SkyDefenderCommand extends Command implements PluginIdentifia
                     : "Carte du Maraudeur masquée. /sd map pour la remettre.");
     }
 
+    /** Reliques de la Mort de /sd give : uniques, données seulement pendant une partie (voir Relics.give). */
+    private static final Map<String, Relic> RELICS = new LinkedHashMap<>();
+
+    static {
+        RELICS.put("baguette_sureau", Relic.ELDER_WAND);
+        RELICS.put("pierre_resurrection", Relic.RESURRECTION_STONE);
+        RELICS.put("cape_invisibilite", Relic.INVISIBILITY_CLOAK);
+    }
+
+    /** Tout ce que /sd give sait donner, dans l'ordre de la complétion. */
+    private static List<String> givable() {
+        List<String> all = new ArrayList<>(ITEMS.keySet());
+        all.addAll(RELICS.keySet());
+        return all;
+    }
+
+    private static boolean isGivable(String name) {
+        String n = name.toLowerCase(Locale.ROOT);
+        return ITEMS.containsKey(n) || RELICS.containsKey(n);
+    }
+
     // ── give ─────────────────────────────────────────────────────────────────
 
     private static void give(CommandSender sender, String[] args) {
         // /sd give <objet> [quantité] (à soi) ou /sd give <joueur|@a> <objet> [quantité]
         int i = 1;
         List<Player> targets;
-        if (args.length > 1 && ITEMS.containsKey(args[1].toLowerCase(Locale.ROOT))) {
+        if (args.length > 1 && isGivable(args[1])) {
             if (!(sender instanceof Player p)) {
                 Msg.error(sender, "Précisez le joueur : /sd give <joueur> <objet> [quantité].");
                 return;
@@ -230,7 +253,7 @@ public final class SkyDefenderCommand extends Command implements PluginIdentifia
             targets = List.of(p);
         } else {
             if (args.length < 3) {
-                Msg.error(sender, "Usage : /sd give [joueur] <objet> [quantité]. Objets : " + String.join(", ", ITEMS.keySet()) + ".");
+                Msg.error(sender, "Usage : /sd give [joueur] <objet> [quantité]. Objets : " + String.join(", ", givable()) + ".");
                 return;
             }
             targets = players(sender, args[1]);
@@ -238,9 +261,23 @@ public final class SkyDefenderCommand extends Command implements PluginIdentifia
             i = 2;
         }
 
+        Relic relic = RELICS.get(args[i].toLowerCase(Locale.ROOT));
+        if (relic != null) {
+            // une relique est unique : un seul joueur, pas de quantité ; elle quitte son coffre, le sol ou son porteur
+            if (targets.size() != 1) {
+                Msg.error(sender, "Une relique est unique : donnez-la à un seul joueur.");
+                return;
+            }
+            String blocker = Relics.give(relic, targets.get(0));
+            if (blocker != null) Msg.error(sender, blocker);
+            else Msg.ok(sender, Msg.text("Donné : ").append(Msg.hl(relic.displayName()))
+                    .append(Msg.text(" à " + targets.get(0).getName() + ".")));
+            return;
+        }
+
         IntFunction<ItemStack> item = ITEMS.get(args[i].toLowerCase(Locale.ROOT));
         if (item == null) {
-            Msg.error(sender, "Objet inconnu : " + args[i] + ". Objets : " + String.join(", ", ITEMS.keySet()) + ".");
+            Msg.error(sender, "Objet inconnu : " + args[i] + ". Objets : " + String.join(", ", givable()) + ".");
             return;
         }
         int amount = 1;
@@ -472,10 +509,10 @@ public final class SkyDefenderCommand extends Command implements PluginIdentifia
             switch (sub) {
                 case "give" -> {
                     if (n == 2) {
-                        out.addAll(ITEMS.keySet());
+                        out.addAll(givable());
                         out.add("@a");
                         out.addAll(names(null));
-                    } else if (n == 3 && !ITEMS.containsKey(args[1].toLowerCase(Locale.ROOT))) out.addAll(ITEMS.keySet());
+                    } else if (n == 3 && !isGivable(args[1])) out.addAll(givable());
                 }
                 case "revive" -> {
                     if (n == 2) out.addAll(names(p -> {

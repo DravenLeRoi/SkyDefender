@@ -173,6 +173,12 @@ public class RelicListener implements Listener {
         if (e.getEntity() instanceof Item it && Relic.isRelic(it.getItemStack())) e.setCancelled(true);
     }
 
+    /** Une ombre ne prend jamais feu : ni au soleil (son porteur invisible est un zombie), ni dans la lave ou un feu. */
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onShadeCombust(EntityCombustEvent e) {
+        if (Shades.isPart(e.getEntity())) e.setCancelled(true);
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onDespawn(ItemDespawnEvent e) {
         if (Relic.isRelic(e.getEntity().getItemStack())) e.setCancelled(true);

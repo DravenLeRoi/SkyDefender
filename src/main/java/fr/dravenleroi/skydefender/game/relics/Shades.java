@@ -194,6 +194,9 @@ public final class Shades {
             Location l = s.driver.getLocation();
             s.body.teleport(l);
             s.body.setFallDistance(0);
+            // Jamais en feu : le porteur est un zombie (soleil), et ses flammes se verraient malgré son invisibilité
+            if (s.driver.getFireTicks() > 0) s.driver.setFireTicks(0);
+            if (s.body.getFireTicks() > 0) s.body.setFireTicks(0);
             World w = l.getWorld();
             if (ticks % 3 == 0) w.spawnParticle(Particle.SOUL, l.clone().add(0, 1, 0), 1, 0.25, 0.5, 0.25, 0.01);
             if (ticks % 6 == 0) w.spawnParticle(Particle.SMOKE, l.clone().add(0, 0.2, 0), 2, 0.2, 0.05, 0.2, 0.01);
@@ -266,6 +269,11 @@ public final class Shades {
         if (!(e instanceof Mannequin)) return null;
         for (Shade s : shades) if (s.body.equals(e)) return s;
         return null;
+    }
+
+    /** Cette entité est le corps ou le porteur invisible d'une ombre. */
+    static boolean isPart(Entity e) {
+        return byBody(e) != null || byDriver(e) != null;
     }
 
     /** Cette entité (corps ou porteur invisible) est une ombre au service de ce joueur : ses sorts l'épargnent. */

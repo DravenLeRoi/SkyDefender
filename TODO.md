@@ -2,17 +2,17 @@
 
 ## Avant la mise en production
 
-**Version 1.9.9 (5 décembre 2026)** : garde-fous remis dans `src/main/resources/config.yml` (`playtest: false`, `ores.required-to-launch: true`, au moins un attaquant et un défenseur pour lancer). Reste à les écrire dans le `config.yml` du serveur, qui garde ses anciennes valeurs.
+**Version 2.0 (5 décembre 2026)** : mode de jeu déclaré prêt à jouer, en ligne. Garde-fous actifs dans le dépôt et sur le serveur (`playtest: false`, `ores.required-to-launch: true`, au moins un attaquant et un défenseur pour lancer).
 
 Le `config.yml` du serveur ne se modifie que **serveur arrêté** : il n'est pas relu en route, et le menu Paramètres réécrit tout le fichier.
 
-- [ ] **Mode playtest** : fait dans `src/main/resources/config.yml` (1.9.9) ; reste à repasser `playtest` à `false` dans `plugins/SkyDefender/config.yml` du serveur (limites d'équipes et victoire des défenseurs désactivées le 2026-11-30, à sa demande).
+- [x] **Mode playtest** : fait dans `src/main/resources/config.yml` (1.9.9) et sur le serveur le 5 décembre à 15 h 11 ; c'était : repasser `playtest` à `false` dans `plugins/SkyDefender/config.yml` du serveur (limites d'équipes et victoire des défenseurs désactivées le 2026-11-30, à sa demande).
 
 - [x] **Remise à neuf de la carte** : réactivée le 2026-11-29 (`template.reset-on-load: true`, nouveau nom de `reset-on-start` pour que l'ancien `false` du serveur ne compte plus).
 
 - [ ] **Modèle de la carte** : vérifier que `plugins/SkyDefender/map` du serveur (réécrit par le mode édition le 2026-11-29 à 17h48) ne contient pas de dégâts de parties de test ; `map_backups` garde les trois versions précédentes.
 
-- [ ] **Minerais obligatoires au lancement** : fait dans `src/main/resources/config.yml` (1.9.9) ; reste à passer `ores.required-to-launch` à `true` dans `plugins/SkyDefender/config.yml` du serveur. La partie ne pourra plus démarrer tant que les minerais n'ont pas été générés (Paramètres → Récolte → Minerais → Générer). Désactivé pendant le développement.
+- [x] **Minerais obligatoires au lancement** : fait dans `src/main/resources/config.yml` (1.9.9) et sur le serveur le 5 décembre à 15 h 11 ; c'était : passer `ores.required-to-launch` à `true` dans `plugins/SkyDefender/config.yml` du serveur. La partie ne pourra plus démarrer tant que les minerais n'ont pas été générés (Paramètres → Récolte → Minerais → Générer). Désactivé pendant le développement.
 
 - [ ] **Réglages d'event** dans Paramètres : PvP 40, bordure à 60 min, rayon de départ 500 (203 au moins pour l'autel, 200 pour les départs au sol), rayon final 100 à 130, vitesse ~0,5, deathmatch 90, minerais ×3 ou ×4 (le serveur est resté à ×2) puis Générer.
 
