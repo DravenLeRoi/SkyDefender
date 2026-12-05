@@ -3,6 +3,7 @@ package fr.dravenleroi.skydefender.end;
 import fr.dravenleroi.skydefender.end.EndHonors.Honor;
 import fr.dravenleroi.skydefender.game.spells.system.SpellVisuals;
 import fr.dravenleroi.skydefender.game.Stats;
+import fr.dravenleroi.skydefender.lobby.LobbyGui;
 import fr.dravenleroi.skydefender.TeamIds;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
@@ -41,7 +42,7 @@ public final class EndBoard {
     private static final TextColor LABEL = TextColor.color(170, 180, 210);
     private static final TextColor VALUE = NamedTextColor.WHITE;
     private static final int[] HONOR_SLOTS = {1, 2, 6, 7, 3};
-    public static final int SLOT_PREV = 0, SLOT_CLOCK = 4, SLOT_NEXT = 8;
+    public static final int SLOT_PREV = 0, SLOT_BOARD = 4, SLOT_NEXT = 8;
 
     /** {@code won} : page du camp gagnant, ou de l'attaquant seul vainqueur. */
     private record Page(TeamIds team, List<UUID> players, boolean won) {}
@@ -65,13 +66,11 @@ public final class EndBoard {
     private final Map<Honor, UUID> honors;
     private final List<Page> pages = new ArrayList<>();
     private final Map<UUID, Integer> pageOf = new HashMap<>();
-    private int secondsLeft;
 
-    private EndBoard(TeamIds winner, UUID solo, Map<UUID, Stats> stats, Map<Honor, UUID> honors, int seconds) {
+    private EndBoard(TeamIds winner, UUID solo, Map<UUID, Stats> stats, Map<Honor, UUID> honors) {
         this.solo = solo;
         this.stats = new HashMap<>(stats);
         this.honors = new EnumMap<>(honors);
-        this.secondsLeft = seconds;
         stats.forEach((u, s) -> names.put(u, s.getName()));
 
         int perPage = EndGui.get().lines();
@@ -95,8 +94,8 @@ public final class EndBoard {
 
     // ── Cycle de vie ─────────────────────────────────────────────────────────
 
-    public static EndBoard start(TeamIds winner, UUID solo, Map<UUID, Stats> stats, Map<Honor, UUID> honors, int seconds) {
-        current = new EndBoard(winner, solo, stats, honors, seconds);
+    public static EndBoard start(TeamIds winner, UUID solo, Map<UUID, Stats> stats, Map<Honor, UUID> honors) {
+        current = new EndBoard(winner, solo, stats, honors);
         return current;
     }
 
@@ -126,6 +125,11 @@ public final class EndBoard {
         View view = new View();
         Inventory inv = Bukkit.createInventory(view, 54, title(pg));
         view.inventory = inv;
+        // Les icônes des colonnes sont peintes sur le fond : un objet invisible par-dessus les explique au survol
+        inv.setItem(5, hint("Éliminations", "Épée : joueurs éliminés"));
+        inv.setItem(6, hint("Morts", "Crâne : nombre de morts"));
+        inv.setItem(7, hint("Dégâts infligés", "Cœur : dégâts faits aux autres joueurs,", "comptés en cœurs"));
+        inv.setItem(8, hint("Sort favori", "Baguette : le sort le plus lancé"));
 
         PlayerInventory pinv = p.getInventory();
         pinv.clear();
@@ -136,17 +140,19 @@ public final class EndBoard {
             if (line < 5) {
                 inv.setItem((line + 1) * 9, head);
                 inv.setItem((line + 1) * 9 + 8, spell);
+                if (u != null) statHints(inv, (line + 1) * 9, stats.get(u));
             } else {
                 int base = 9 + (line - 5) * 9;
                 pinv.setItem(base, head);
                 pinv.setItem(base + 8, spell);
+                if (u != null) statHints(pinv, base, stats.get(u));
             }
         }
         hotbar(p);
         p.openInventory(inv);
     }
 
-    /** Barre d'action : flèches de page, médailles, horloge de la fin du tableau. */
+    /** Barre d'action : flèches de page, médailles, parchemin qui rouvre le tableau. */
     public void hotbar(Player p) {
         PlayerInventory pinv = p.getInventory();
         int page = pageOf.getOrDefault(p.getUniqueId(), defaultPage(p.getUniqueId()));
@@ -155,8 +161,9 @@ public final class EndBoard {
         Honor[] all = Honor.values();
         for (int i = 0; i < all.length && i < HONOR_SLOTS.length; i++)
             pinv.setItem(HONOR_SLOTS[i], medal(all[i]));
-        pinv.setItem(SLOT_CLOCK, clock());
-        pinv.setHeldItemSlot(SLOT_CLOCK);
+        pinv.setItem(SLOT_BOARD, item("end/board", plain("Tableau des scores", GOLD),
+                List.of(plain("Clic droit : rouvrir le tableau", LABEL))));
+        pinv.setHeldItemSlot(SLOT_BOARD);
     }
 
     public void changePage(Player p, int delta) {
@@ -164,15 +171,6 @@ public final class EndBoard {
         page = Math.floorMod(page + delta, pages.size());
         pageOf.put(p.getUniqueId(), page);
         open(p);
-    }
-
-    /** Une seconde de moins avant la fin du tableau : met à jour l'horloge de chacun. */
-    public void tick(int seconds) {
-        secondsLeft = seconds;
-        ItemStack clock = clock();
-        for (Player p : Bukkit.getOnlinePlayers())
-            if (p.getInventory().getItem(SLOT_CLOCK) != null)
-                p.getInventory().setItem(SLOT_CLOCK, clock);
     }
 
     private int defaultPage(UUID u) {
@@ -257,6 +255,19 @@ public final class EndBoard {
         return it;
     }
 
+    private static ItemStack hint(String title, String... lines) {
+        List<Component> lore = new ArrayList<>();
+        for (String l : lines) lore.add(Component.text(l, LABEL));
+        return LobbyGui.hidden(Component.text(title, GOLD), lore);
+    }
+
+    /** Infobulles des trois valeurs d'une ligne (cases 5 à 7 à partir de {@code base}). */
+    private static void statHints(Inventory inv, int base, Stats s) {
+        inv.setItem(base + 5, hint("Éliminations : " + s.kills));
+        inv.setItem(base + 6, hint("Morts : " + s.deaths));
+        inv.setItem(base + 7, hint("Dégâts infligés : " + hearts(s.damageDeals) + " ❤", "Dégâts reçus : " + hearts(s.damageTook) + " ❤"));
+    }
+
     private ItemStack head(UUID u, TeamIds team) {
         Stats s = stats.get(u);
         ItemStack it = new ItemStack(Material.PLAYER_HEAD);
@@ -314,13 +325,6 @@ public final class EndBoard {
             case WIZARD -> s.spellsCast() + " sorts";
             case TRAITOR -> s.betrayals + " attaquant" + (s.betrayals > 1 ? "s" : "");
         };
-    }
-
-    private ItemStack clock() {
-        ItemStack it = item("end/clock", plain("Fin du tableau dans " + secondsLeft + " s", GOLD),
-                List.of(plain("Clic droit : rouvrir le tableau", LABEL)));
-        it.setAmount(Math.max(1, Math.min(99, secondsLeft)));
-        return it;
     }
 
     // ── Accès ────────────────────────────────────────────────────────────────

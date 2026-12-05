@@ -160,7 +160,7 @@ public class SettingsMenu extends LobbyMenu {
                             "Secondes d'attente (écran noir) avant qu'un défenseur réapparaisse.",
                             "def.respawn-delay", 0, 120, 5, 15, v -> (int) Math.round(v) + " S", false));
                     l.add(Setting.number(Material.SHIELD, "Protection à la réapparition",
-                            "Secondes de Force 5 et de Résistance 5 d'un défenseur qui revient.",
+                            "Secondes de Force 1 et de Résistance 2 d'un défenseur qui revient.",
                             "def.respawn-power", 0, 15, 1, 5,
                             v -> v < 0.5 ? "AUCUNE" : (int) Math.round(v) + " S", false));
                 }
@@ -277,7 +277,7 @@ public class SettingsMenu extends LobbyMenu {
                 case ORES -> {
                     // 1re carte : le multiplicateur est dessiné en jauge (voir title) ; ×1 = Minecraft normal
                     l.add(Setting.number(Material.IRON_ORE, "Quantité de minerais",
-                            "Multiplicateur : ×1 = autant que dans Minecraft normal, jusqu'à ×10. Nouveau tirage à chaque génération.",
+                            "Multiplicateur : ×1 = autant que dans Minecraft normal, jusqu'à ×10. Les minerais spéciaux (Cheminette, Patronus, pierre philosophale) restent à ×1. Nouveau tirage à chaque génération.",
                             "ores.multiplier", 1, 10, 1, 1, v -> "×" + (int) Math.round(v), false));
                     l.add(Setting.number(Material.EXPERIENCE_BOTTLE, "Expérience des minerais",
                             "Expérience donnée en cassant les minerais (fonte automatique comprise), en % de la normale.",
@@ -285,9 +285,9 @@ public class SettingsMenu extends LobbyMenu {
                     l.add(Setting.number(Material.DIAMOND, "Minerais bonus",
                             "Multiplicateur des diamants, or, redstone et lapis.",
                             "harvest.loot-multiplier", 1, 5, 1, 1, v -> "×" + (int) Math.round(v), false));
-                    l.add(Setting.number(Material.QUARTZ, "Pierre de lune",
-                            "Niveaux d'expérience donnés par une Pierre de lune.",
-                            "ores.moonstone-levels", 0, 30, 1, 5, v -> (int) Math.round(v) + " NIV.", false));
+                    l.add(Setting.number(Material.LIME_DYE, "Fragment de Cheminette",
+                            "Points d'expérience donnés par un fragment absorbé (27 = du niveau 0 au niveau 3).",
+                            "ores.floo-xp", 0, 200, 1, 9, v -> (int) Math.round(v) + " XP", false));
                     l.add(Setting.number(Material.GHAST_TEAR, "Patronus : durée",
                             "Secondes de protection d'un Patronus (Souvenir heureux = 8 Cristaux de Patronus).",
                             "ores.patronus.seconds", 5, 120, 5, 15, v -> (int) Math.round(v) + " S", false));

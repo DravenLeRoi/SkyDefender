@@ -824,6 +824,16 @@ public final class Furniture {
         }
     }
 
+    /** Meubles du registre dont le type est l'un de ceux-là (positions du modèle de carte, les mêmes en partie) : groupe → pose. */
+    public static Map<String, Order> registered(java.util.Collection<String> types) {
+        Map<String, Order> out = new LinkedHashMap<>();
+        registry.forEach((group, line) -> {
+            Order o = order(line);
+            if (o != null && types.contains(o.type())) out.put(group, o);
+        });
+        return out;
+    }
+
     public static int placedCount() {
         return registry.size();
     }

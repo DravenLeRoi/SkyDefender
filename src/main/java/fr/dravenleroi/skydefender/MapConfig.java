@@ -13,7 +13,9 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Positions de la carte. Elles viennent du fichier écrit par le générateur de la map (skydefender_map.yml :
@@ -236,6 +238,19 @@ public final class MapConfig {
                         String.valueOf(p.get(3)), String.valueOf(p.get(4))));
         }
         return chests;
+    }
+
+    /** Structures fixes de la carte (section « structures » du fichier de la map) : identifiant → centre. Vide sans fichier. */
+    public Map<String, Location> structures() {
+        Map<String, Location> out = new LinkedHashMap<>();
+        ConfigurationSection s = mapFile == null ? null : mapFile.getConfigurationSection("structures");
+        if (s == null) return out;
+        for (String key : s.getKeys(false)) {
+            ConfigurationSection one = s.getConfigurationSection(key);
+            if (one != null && one.contains("x") && one.contains("z"))
+                out.put(key, new Location(world(), one.getInt("x") + 0.5, one.getInt("y"), one.getInt("z") + 0.5));
+        }
+        return out;
     }
 
     /** Générateurs de monstres de la carte (liste « generateurs » : [x, y, z, monstre, structure]). */

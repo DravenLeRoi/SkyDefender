@@ -29,11 +29,35 @@ public class GameLoop extends BukkitRunnable {
     private int ticks = 0;
     private boolean pvpWarned = false;
 
+    /** Boucle de la partie en cours (null hors partie), et ce que la commande /sd a demandé d'avancer. */
+    private static GameLoop current;
+    private boolean pvpForced, borderForced;
+
     public GameLoop(SkyDefender plugin, GameManager game) {
         this.game = game;
         this.borderEnabled = plugin.getConfig().getBoolean("border.activated");
         this.borderMinute = plugin.getConfig().getInt("border.time");
         Borders.setCloses(borderEnabled);
+        current = this;
+    }
+
+    /** Vrai si la bordure de la partie en cours se resserre un jour (border.activated au lancement). */
+    public static boolean borderEnabled() {
+        return current != null && current.borderEnabled;
+    }
+
+    /** Commande /sd pvp : le PvP s'active à la prochaine seconde, comme à l'heure prévue. Faux hors partie. */
+    public static boolean forcePvp() {
+        if (current == null || current.isCancelled()) return false;
+        current.pvpForced = true;
+        return true;
+    }
+
+    /** Commande /sd bordure : la bordure commence à se réduire à la prochaine seconde. Faux hors partie ou sans bordure. */
+    public static boolean forceBorder() {
+        if (current == null || current.isCancelled() || !current.borderEnabled) return false;
+        current.borderForced = true;
+        return true;
     }
 
     @Override
@@ -41,6 +65,7 @@ public class GameLoop extends BukkitRunnable {
 
         if (!game.isPlaying()) {
             cancel();
+            if (current == this) current = null;
             return;
         }
 
@@ -79,7 +104,7 @@ public class GameLoop extends BukkitRunnable {
         if (game.isInvulnerable() && totalSeconds >= INVULNERABILITY_SECONDS)
             game.setInvulnerable(false);
 
-        if (borderEnabled && !game.isBorderShrinking() && min >= borderMinute) {
+        if (borderEnabled && !game.isBorderShrinking() && (min >= borderMinute || borderForced)) {
             game.setBorderShrinking(true);
             Safe.run("bordure", () -> {
                 Borders.reduce();
@@ -99,7 +124,8 @@ public class GameLoop extends BukkitRunnable {
             });
         }
 
-        if (!game.isPvp() && min >= game.pvpMinute()) {
+        if (!game.isPvp() && (min >= game.pvpMinute() || pvpForced)) {
+            pvpWarned = true;
             boolean shielded = totalSeconds > 0 && Shield.active();
             game.setPvp(true);
             Safe.run("annonce du PvP", () -> {

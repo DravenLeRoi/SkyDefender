@@ -183,12 +183,10 @@ public class GlobalListener implements Listener {
             .build();
 
     private static final Component LINE_2 = Component.text()
-            .append(Component.text("par ").color(NamedTextColor.GRAY))
+            .append(Component.text("Organisé par ").color(NamedTextColor.GRAY))
             .append(Component.text("_Pqin ").color(NamedTextColor.DARK_AQUA))
-            .append(Component.text(", ").color(NamedTextColor.GRAY))
-            .append(Component.text("FFManchot ").color(NamedTextColor.GREEN))
             .append(Component.text("& ").color(NamedTextColor.GRAY))
-            .append(Component.text("Kearraa").color(NamedTextColor.LIGHT_PURPLE))
+            .append(Component.text("FFManchot").color(NamedTextColor.GREEN))
             .build();
 
     @EventHandler

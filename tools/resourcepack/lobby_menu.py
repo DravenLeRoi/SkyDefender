@@ -584,6 +584,95 @@ def spell_page() -> Image.Image:
     return b.img
 
 
+# ============================================================================================
+#  Menus du joueur : /sd info (panneau), /sd craft (liste et recette)   (command/InfoMenu, CraftsMenu)
+# ============================================================================================
+
+#: Panneau du joueur : petit coffre de 3 rangs, 5 alvéoles au rang du milieu (colonne, thème) : crafts, carte, tableau
+#: de droite, meubles 3D, wiki. Sous la carte, le tableau et les meubles, le plugin écrit la valeur (rang 2).
+INFO_COLS = [(0, "gold"), (2, "blue"), (4, "harvest"), (6, "border"), (8, "gold")]
+INFO_ROW = 1
+
+
+def info_page() -> Image.Image:
+    """Volontairement dépouillé (demande du 2026-12-05) : ciel, cadre, bandeau, cinq alvéoles. Pas de cartes."""
+    W, H = 176, 17 + 18 * 3 + 3
+    b = Board(0, 0, W, H)
+    b.rect(0, 0, W - 1, H - 1, I.NIGHT0)
+    gradient(b, 1, 1, W - 2, H - 2, "#2a356f", "#120f2e")
+    starfield(b, 2, 2, W - 3, H - 3, 40, 11)
+    b.rect(1, 1, W - 2, 1, I.GOLD2)
+    b.rect(1, 1, 1, H - 2, I.GOLD2)
+    b.rect(W - 2, 1, W - 2, H - 2, I.GOLD1)
+    b.rect(1, H - 2, W - 2, H - 2, I.GOLD1)
+    # bandeau du titre (comme les autres menus, sans les fanions)
+    bx0, bx1 = 48, W - 49
+    b.rect(bx0, 1, bx1, 16, I.NIGHT0)
+    b.rect(bx0 + 1, 2, bx1 - 1, 15, I.GOLD1)
+    b.rect(bx0 + 1, 2, bx1 - 1, 2, I.GOLD3)
+    b.rect(bx0 + 2, 3, bx1 - 2, 14, I.NIGHT0)
+    gradient(b, bx0 + 3, 4, bx1 - 3, 13, "#2d3c86", "#141a4a")
+    b.text("INFOS", W / 2, 4, I.GOLD2, edge=I.NIGHT0, light=I.GOLD3, dark=I.GOLD1, scale=1.5, center=True)
+    for col, theme in INFO_COLS:
+        socket(b, col, INFO_ROW, theme)
+    return b.img
+
+
+def crafts_page() -> Image.Image:
+    """Liste des crafts : 25 alvéoles (rangs 0-4, colonnes 2-6), Retour en case 49."""
+    b = Board(0, 0, 176, 128)
+    settings_frame(b, "CRAFTS")
+    card(b, 1, 0, 7, 4, "gold")
+    for r in SPELL_ROWS:
+        for c in SPELL_COLS:
+            socket(b, c, r, "gold")
+    for c in (1, 7):
+        for r in SPELL_ROWS:
+            x, y = slot_xy(c, r)
+            stud(b, x + 9, y + 9, gem=I.GOLD3)
+    gem_button(b, BACK_SLOT % 9, BACK_SLOT // 9, "back")
+    return b.img
+
+
+RECIPE_GRID = (1, 1)          # coin de la grille 3 × 3 (colonne, rang)
+RECIPE_RESULT = (7, 2)        # case du résultat
+
+
+def recipe_page() -> Image.Image:
+    """Une recette : nom du résultat (écrit par le plugin, rang 0), grille 3 × 3, flèche, résultat, Retour."""
+    b = Board(0, 0, 176, 128)
+    settings_frame(b, "RECETTE")
+    # nom de l'objet
+    x0 = slot_xy(0, 0)[0] + 2
+    x1 = slot_xy(8, 0)[0] + 15
+    y0 = slot_xy(0, 0)[1]
+    well(b, x0, y0 + 2, x1, y0 + 15, "gold")
+    # grille de l'établi
+    c0, r0 = RECIPE_GRID
+    card(b, c0, r0, c0 + 2, r0 + 2, "gold", studs=False)
+    for r in range(3):
+        for c in range(3):
+            socket(b, c0 + c, r0 + r, "gold", round_=False)
+            x, y = slot_xy(c0 + c, r0 + r)
+            b.rect(x, y, x + 17, y, I.GOLD1)
+            b.rect(x, y, x, y + 17, I.GOLD1)
+    # flèche
+    ax, ay = slot_xy(4, 2)
+    cy = ay + 9
+    pts = [(ax + 6, cy - 3), (ax + 20, cy - 3), (ax + 20, cy - 8), (ax + 31, cy), (ax + 20, cy + 8), (ax + 20, cy + 3),
+           (ax + 6, cy + 3)]
+    b.poly([(x + (1 if i in (3,) else 0), y) for i, (x, y) in enumerate(pts)], I.NIGHT0)
+    b.poly([(ax + 7, cy - 2), (ax + 21, cy - 2), (ax + 21, cy - 6), (ax + 29.5, cy), (ax + 21, cy + 6), (ax + 21, cy + 2),
+            (ax + 7, cy + 2)], I.GOLD2)
+    b.fine(ax + 7, cy - 2, ax + 21, cy - 1, I.GOLD3)
+    # résultat
+    rc, rr = RECIPE_RESULT
+    card(b, rc - 1, rr - 1, rc + 1, rr + 1, "gold")
+    socket(b, rc, rr, "gold")
+    gem_button(b, BACK_SLOT % 9, BACK_SLOT // 9, "back")
+    return b.img
+
+
 def launch_overlay(cancel=False) -> Image.Image:
     """Gros bouton des rangs 4-5, colonnes 2-6 : LANCER LA PARTIE (vert) ou ANNULER (rouge)."""
     b = Board(0, 0, 176, 128)
@@ -819,6 +908,9 @@ def all_backgrounds() -> dict:
         bg[f"settings_{p}"] = (settings_page(p), 0, 0)
     bg["spells"] = (spells_page(), 0, 0)
     bg["spell"] = (spell_page(), 0, 0)
+    bg["info"] = (info_page(), 0, 0)
+    bg["crafts"] = (crafts_page(), 0, 0)
+    bg["recipe"] = (recipe_page(), 0, 0)
     return bg
 
 
@@ -1039,6 +1131,31 @@ def write_previews(bgs, ovs, adv, out: Path):
     img.save(out / "parametres_sort.png")
     img = compose(bgs["spells"], [], dict(hot), [], adv)
     img.save(out / "parametres_sorts.png")
+
+    # Menus du joueur : panneau, liste des crafts, une recette
+    def small(bg, items, texts):
+        """Coffre de 3 rangs : la partie haute du grand, coupée sous le 3e rang."""
+        full = compose(bg, [], items, texts, adv)
+        z = K * 2
+        cut = (44 + 17 + 18 * 3) * z
+        top = full.crop((0, 0, full.width, cut))
+        rest = full.crop((0, (44 + 125) * z, full.width, full.height))
+        out_img = Image.new("RGBA", (full.width, top.height + rest.height), (24, 24, 30, 255))
+        out_img.alpha_composite(top, (0, 0))
+        out_img.alpha_composite(rest, (0, top.height))
+        return out_img
+
+    info_items = {100 + 8: pack_items.get("gear")}
+    for (col, _), it in zip(INFO_COLS, ["crafting_table_front", "filled_map", "oak_sign", "armor_stand", "writable_book"]):
+        info_items[col + 9 * INFO_ROW] = item(it)
+    texts = [("×1,25", 2 * 18 + 16, 2, WHITE), ("OUI", 4 * 18 + 16, 2, "#7cf58a"), ("RÉDUIT", 6 * 18 + 16, 2, WHITE)]
+    small(bgs["info"], info_items, texts).save(out / "joueur_panneau.png")
+    craft_items = {**hot, 2: item("paper"), 3: item("glowstone_dust"), 4: item("ghast_tear"), 5: item("redstone")}
+    compose(bgs["crafts"], [], craft_items, [], adv).save(out / "joueur_crafts.png")
+    gc, gr = RECIPE_GRID
+    rec_items = {**hot, (gc + 2) + 9 * gr: item("diamond"), (gc + 1) + 9 * (gr + 1): item("stick"),
+                 gc + 9 * (gr + 2): item("stick"), RECIPE_RESULT[0] + 9 * RECIPE_RESULT[1]: item("paper")}
+    compose(bgs["recipe"], [], rec_items, [("BAGUETTE MAGIQUE", 88, 0, GOLD)], adv).save(out / "joueur_recette.png")
 
 
 if __name__ == "__main__":

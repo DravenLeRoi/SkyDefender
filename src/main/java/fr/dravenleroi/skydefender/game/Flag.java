@@ -406,6 +406,8 @@ public class Flag {
             return;
         }
 
+        if (captureTicks % 10 == 0) drawCaptureLimit(center);   // dès le début, puis toutes les 0,5 s
+
         captureTicks += 2;
         int total = captureTotal * 20;
         float progress = Math.min(1f, captureTicks / (float) total);
@@ -427,6 +429,38 @@ public class Flag {
             clearCapture();
             EndGame.winner(p);
         }
+    }
+
+    /** Flammes dessinées sur le cercle de la zone de prise. */
+    private static final int LIMIT_POINTS = 48;
+
+    /**
+     * Cercle de feu au sol pendant la prise : la limite que le preneur ne doit pas franchir. La distance se compte en
+     * 3D depuis le centre du drapeau : le cercle suit le relief et se resserre là où le sol monte ou descend.
+     */
+    private static void drawCaptureLimit(Location center) {
+        World w = center.getWorld();
+        List<Player> seers = seers(w);
+        for (int i = 0; i < LIMIT_POINTS; i++) {
+            double a = 2 * Math.PI * i / LIMIT_POINTS;
+            double cos = Math.cos(a), sin = Math.sin(a);
+            double y = groundY(center.clone().add(cos * CAPTURE_RADIUS, 0, sin * CAPTURE_RADIUS));
+            double dy = y - center.getY();
+            double r = Math.sqrt(Math.max(0, CAPTURE_RADIUS * CAPTURE_RADIUS - dy * dy));
+            w.spawnParticle(Particle.FLAME, seers, null,
+                    center.getX() + cos * r, y + 0.15, center.getZ() + sin * r,
+                    1, 0, 0, 0, 0, null, true);
+        }
+    }
+
+    /** Hauteur du sol sous ce point, près du niveau du drapeau ; ce niveau s'il n'y en a pas (vide, mur). */
+    private static double groundY(Location at) {
+        int base = location.getBlockY();
+        for (int y = base + 1; y >= base - 3; y--) {
+            Block b = at.getWorld().getBlockAt(at.getBlockX(), y, at.getBlockZ());
+            if (!b.isPassable() && b.getRelative(BlockFace.UP).isPassable()) return b.getBoundingBox().getMaxY();
+        }
+        return base;
     }
 
     // ── Protections ──────────────────────────────────────────────────────────

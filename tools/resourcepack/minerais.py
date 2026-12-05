@@ -3,9 +3,9 @@
 Minerais spéciaux et Patronus (session minerais) :
 
   Blocs du Nether retexturés (le jeu n'a pas de Nether), 16×16, dans assets/minecraft/textures/block/ :
-    nether_quartz_ore            Pierre de lune : cabochons nacrés blanc-bleu sertis dans la pierre
+    nether_quartz_ore            Poudre de Cheminette : paillettes vertes qui luisent dans la pierre
     nether_gold_ore              Cristal de Patronus : éclats argent-bleu lumineux dans la pierre
-    chiseled_nether_bricks       Pierre de lune dans la deepslate
+    chiseled_nether_bricks       Poudre de Cheminette dans la deepslate
     cracked_nether_bricks        Cristal de Patronus dans la deepslate
     red_nether_bricks            Éclat de pierre philosophale dans la pierre
     ancient_debris_side / _top   Éclat de pierre philosophale : éclats rouge sang dans la deepslate
@@ -14,7 +14,7 @@ Minerais spéciaux et Patronus (session minerais) :
   Les modèles de bloc vanilla (cube_all, cube_column pour ancient_debris) et les objets-blocs
   correspondants n'ont pas besoin d'être redéfinis : ils pointent déjà vers ces textures.
 
-  Objets plats 32×32 (item/generated) : ore/moonstone, ore/patronus_crystal, ore/philosopher_shard,
+  Objets plats 32×32 (item/generated) : ore/floo_fragment, ore/floo_powder, ore/patronus_crystal, ore/philosopher_shard,
     ore/philosopher_stone, ore/happy_memory.
 
   Patronus 3D (ItemDisplay, transform NONE ou FIXED, échelle 1 ≈ 1 bloc) : patronus/stag, otter, cat, hare,
@@ -25,7 +25,7 @@ Minerais spéciaux et Patronus (session minerais) :
   Police skydefender:loading : barre de chargement dans le titre d'une barre de boss blanche (invisible).
     U+E900 cadre (W = 182, hauteur 12, ascent 10), U+E901..U+E928 remplissage k/40, U+E930 espace −(W+1).
 
-  Sons ores.moonstone, ores.patronus_summon, ores.patronus_fade, ores.philosopher_revive, ores.generated
+  Sons ores.moonstone (fragment de Cheminette absorbé, nom gardé), ores.patronus_summon, ores.patronus_fade, ores.philosopher_revive, ores.generated
     (fusionnés dans sounds.json et les sous-titres, le reste est gardé).
 
 Utilisation seule : python minerais.py [--reset]   (--reset : réécrit les .bbmodel des Patronus depuis ce fichier)
@@ -115,6 +115,24 @@ def deepslate_base() -> Image.Image:
 
 # Cartes 16×16 des gemmes. Lettres : . fond, d contour sombre, b/m/l/h teintes (sombre → reflet),
 # p reflet secondaire (nacre lilas, braise), g halo de lueur (fond éclairci, teinté).
+FLOO_MAP = [
+    "................",
+    "..d.......g.....",
+    ".dld.....gdd....",
+    "..dmd...gdhld...",
+    "...d.....dmbd...",
+    "..........dd..p.",
+    ".....gd.........",
+    "....gdhld.......",
+    "....dlmmbd...d..",
+    ".....dbbd...dld.",
+    "......dd.....d..",
+    ".p.........gd...",
+    "..dd......gdhd..",
+    ".dhld......dmbd.",
+    "..dbd.......dd..",
+    "...d............",
+]
 MOONSTONE_MAP = [
     "................",
     "..ddd......gg...",
@@ -171,6 +189,9 @@ PHILOSOPHER_MAP = [
 ]
 
 ORE_COLORS = {
+    # Poudre de Cheminette : paillettes vert émeraude, cœur presque blanc, grains de suie, halo vert
+    "floo": {"d": (18, 66, 36), "b": (34, 140, 66), "m": (64, 206, 98), "l": (150, 246, 168),
+             "h": (232, 255, 236), "p": (54, 52, 48), "g": ((80, 230, 120), 0.30)},
     # Pierre de lune : nacre blanche, bleu pâle, reflet lilas
     "moonstone": {"d": (70, 78, 98), "b": (146, 176, 214), "m": (196, 214, 236), "l": (228, 238, 250),
                   "h": (255, 255, 255), "p": (214, 202, 240), "g": ((200, 220, 255), 0.22)},
@@ -203,11 +224,11 @@ def build_blocks(pack: Path, previews: Path | None) -> list[str]:
     out.mkdir(parents=True, exist_ok=True)
     stone, deep = stone_base(), deepslate_base()
     tex = {
-        "nether_quartz_ore": ore_texture(stone, MOONSTONE_MAP, ORE_COLORS["moonstone"]),
+        "nether_quartz_ore": ore_texture(stone, FLOO_MAP, ORE_COLORS["floo"]),
         "nether_gold_ore": ore_texture(stone, PATRONUS_MAP, ORE_COLORS["patronus"]),
         "ancient_debris_side": ore_texture(deep, PHILOSOPHER_MAP, ORE_COLORS["philosopher"]),
         "ancient_debris_top": ore_texture(deep, PHILOSOPHER_MAP, ORE_COLORS["philosopher"]),
-        "chiseled_nether_bricks": ore_texture(deep, MOONSTONE_MAP, ORE_COLORS["moonstone"]),
+        "chiseled_nether_bricks": ore_texture(deep, FLOO_MAP, ORE_COLORS["floo"]),
         "cracked_nether_bricks": ore_texture(deep, PATRONUS_MAP, ORE_COLORS["patronus"]),
         "red_nether_bricks": ore_texture(stone, PHILOSOPHER_MAP, ORE_COLORS["philosopher"]),
     }
@@ -242,6 +263,39 @@ def build_blocks(pack: Path, previews: Path | None) -> list[str]:
 
 def _sparkle(c: I.Canvas, x, y, r, col="#f4f8ff"):
     c.star(x, y, r, r * 0.3, col, points=4)
+
+
+def icon_floo_fragment() -> Image.Image:
+    """Petit tas de poudre verte scintillante, trois paillettes qui brillent."""
+    c = I.Canvas()
+    c.ellipse(16, 23.5, 11.5, 4.6, "#1f7a3c")           # base du tas
+    c.poly([(5, 23), (11, 15), (16, 11.5), (21, 15), (27, 23)], "#2fae56")
+    c.poly([(9, 22), (13, 16), (16, 13.5), (19, 16), (23, 22)], "#4fd877")
+    c.ellipse(14.5, 16.5, 2.6, 1.6, "#a6f5ba")           # reflet
+    for (x, y) in ((10, 20.5), (19.5, 19), (15.5, 21.5), (22.5, 21.5), (12.5, 18)):
+        c.circle(x, y, 0.75, "#e8ffec")
+    _sparkle(c, 8, 9, 2.8, "#c8ffd4")
+    _sparkle(c, 25.5, 8, 2.2, "#7cf0a0")
+    _sparkle(c, 27, 16.5, 1.8)
+    return c.reduce(outline="#0d3a1c")
+
+
+def icon_floo_powder() -> Image.Image:
+    """Pot de terre à couvercle, rempli de poudre verte qui déborde et fume en vert."""
+    c = I.Canvas()
+    c.ellipse(16, 26.5, 9, 2.6, "#6b4a2e")               # pied du pot
+    c.poly([(8, 13), (24, 13), (25.5, 20), (23, 26.5), (9, 26.5), (6.5, 20)], "#9a6a3f")
+    c.poly([(9.5, 14), (13, 14), (11.5, 25.5), (9.6, 25.5), (8, 20)], "#b98652")   # lumière sur la panse
+    c.rect(9.5, 19, 22.5, 20.4, "#5a3b22")                 # cordelette
+    c.ellipse(16, 13, 8.6, 2.6, "#3a2716")                 # col
+    c.ellipse(16, 12.2, 7.4, 2.2, "#3dcc66")               # poudre
+    c.ellipse(14.6, 11.6, 3.2, 1.0, "#a6f5ba")
+    c.circle(11, 9, 2.2, "#5fe08a")                        # volutes vertes
+    c.circle(15, 6.5, 2.8, "#4fd877")
+    c.circle(20, 4.5, 2.0, "#7cf0a0")
+    _sparkle(c, 25.5, 8.5, 2.4, "#c8ffd4")
+    _sparkle(c, 6, 15, 1.8, "#7cf0a0")
+    return c.reduce(outline="#2a1a0c")
 
 
 def icon_moonstone() -> Image.Image:
@@ -340,7 +394,8 @@ def icon_happy_memory() -> Image.Image:
 
 
 ITEMS = {
-    "ore/moonstone": icon_moonstone,
+    "ore/floo_fragment": icon_floo_fragment,
+    "ore/floo_powder": icon_floo_powder,
     "ore/patronus_crystal": icon_patronus_crystal,
     "ore/philosopher_shard": icon_philosopher_shard,
     "ore/philosopher_stone": icon_philosopher_stone,
@@ -873,7 +928,7 @@ def s_generated(rng):
 
 
 SOUNDS = {
-    "ores.moonstone": (s_moonstone, "Pierre de lune absorbée", "Moonstone absorbed"),
+    "ores.moonstone": (s_moonstone, "Fragment de Cheminette absorbé", "Floo powder fragment absorbed"),
     "ores.patronus_summon": (s_patronus_summon, "Spero Patronum", "Spero Patronum"),
     "ores.patronus_fade": (s_patronus_fade, "Le Patronus se dissipe", "Patronus fades"),
     "ores.philosopher_revive": (s_philosopher_revive, "Ramené à la vie par la pierre philosophale",

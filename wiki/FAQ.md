@@ -29,7 +29,13 @@ Attaquant : écrivez normalement, tout le monde vous lit. Défenseur : mettez `!
 Pas pendant la partie : `/msg`, `/tell`, `/w` et `/me` sont coupés pour tout le monde.
 
 **Où trouver les règles en jeu ?**
-Faites un clic droit avec le livre des règles, au lobby ou en partie : il ouvre ce wiki.
+Faites un clic droit avec le livre des règles, au lobby ou en partie : il ouvre votre panneau, où un bouton mène à ce wiki.
+
+**Quelles commandes puis-je utiliser ?**
+`/sd info` ouvre votre panneau, comme le livre des règles : crafts du jeu, Carte du Maraudeur (affichée ou non, taille), tableau de droite, détail des meubles 3D et wiki. Trois raccourcis font la même chose sans passer par le panneau : `/sd craft` montre les crafts, `/sd sidebar` masque ou remet le tableau de droite, `/sd map` masque ou remet la carte. Vos réglages sont gardés d'une partie à l'autre.
+
+**Le jeu rame près des meubles, que faire ?**
+Dans votre panneau, passez les meubles 3D en Réduit ou en Minimal.
 
 **Quelle est l'adresse du serveur ?**
 Elle est donnée uniquement au moment de l'event.

@@ -1,0 +1,9 @@
+# Cheminees du reseau sorties des donjons (3 decembre) : a 17 blocs ou plus de tout coffre garde, meme lieu au menu
+clear:
+  - {from: [-241, 93, 219], to: [-241, 94, 219]}     # Maison des Gaunt : a 2 blocs d'un coffre garde
+  - {from: [-251, 97, -95], to: [-251, 98, -95]}     # Cabane hurlante : a 2 blocs d'un coffre garde
+  - {from: [-140, 90, 130], to: [-140, 91, 130]}     # cimetiere : au-dessus de la crypte gardee
+place:
+  - {type: cheminette, pos: [-247.5, 93, 205.5], yaw: 0}     # Gaunt : contre le mur, face au sud
+  - {type: cheminette, pos: [-266.5, 97, -89.5], yaw: -90}   # Cabane hurlante : dos aux rochers, face a l'est
+  - {type: cheminette, pos: [-157.5, 90, 153.5], yaw: 0}     # cimetiere : dehors, contre le mur sud

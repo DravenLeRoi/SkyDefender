@@ -19,3 +19,5 @@ Le château, sa Grande Salle et le terrain de Quidditch, au-dessus de la couche 
 ## La Carte du Maraudeur
 
 Elle s'affiche en haut à gauche de l'écran et montre les lieux, le château et votre position. Les défenseurs y voient leurs coéquipiers. Les attaquants n'y voient personne. Le drapeau et les reliques n'y figurent pas. Seule exception : le [Maître de la Mort](Les-reliques), visible de tous.
+
+Sa taille se règle dans votre panneau (`/sd info`, ou clic droit avec le livre des règles) : de ×0,5 à ×1,5. Vous pouvez aussi la masquer, là ou avec `/sd map`.

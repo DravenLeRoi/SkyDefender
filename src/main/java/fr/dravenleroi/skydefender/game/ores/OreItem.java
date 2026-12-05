@@ -23,8 +23,12 @@ import java.util.List;
  */
 public enum OreItem {
 
-    MOONSTONE("moonstone", "Pierre de lune", TextColor.color(0xCFE4FF), ItemRarity.UNCOMMON, 64,
-            List.of("Une pierre nacrée qui garde la lumière de la lune.", "Clic droit : l'absorber pour gagner des niveaux.")),
+    FLOO_FRAGMENT("floo_fragment", "Fragment de poudre de Cheminette", TextColor.color(0x6BE88A), ItemRarity.UNCOMMON, 64,
+            List.of("Une poussière verte qui crépite entre les doigts.", "Clic droit : l'absorber pour de l'expérience.",
+                    "2 fragments à l'établi : une poudre de Cheminette.")),
+    FLOO_POWDER("floo_powder", "Poudre de Cheminette", TextColor.color(0x3DDC6A), ItemRarity.RARE, 64,
+            List.of("Jetez-la dans une cheminée (clic droit) :", "les flammes deviennent vertes, choisissez où aller.",
+                    "L'île en coûte 2.")),
     PATRONUS_CRYSTAL("patronus_crystal", "Cristal de Patronus", TextColor.color(0xD8E8FF), ItemRarity.UNCOMMON, 64,
             List.of("Un éclat d'argent qui frémit de joie.", "8 cristaux à l'établi : un Souvenir heureux.")),
     HAPPY_MEMORY("happy_memory", "Souvenir heureux", TextColor.color(0xEAF4FF), ItemRarity.RARE, 16,
@@ -54,6 +58,11 @@ public enum OreItem {
         this.lore = lore;
     }
 
+    /** Identifiant (floo_powder…), aussi le nom de son modèle dans le pack. */
+    public String id() {
+        return id;
+    }
+
     public ItemStack create(int amount) {
         ItemStack item = new ItemStack(Material.PAPER, amount);
         ItemMeta meta = item.getItemMeta();
@@ -78,8 +87,9 @@ public enum OreItem {
         return null;
     }
 
-    /** Crafts : 8 cristaux → Souvenir heureux, 3 éclats → Pierre philosophale. */
+    /** Crafts : 2 fragments → poudre de Cheminette, 8 cristaux → Souvenir heureux, 3 éclats → Pierre philosophale. */
     public static void registerRecipes(Plugin plugin) {
+        shapeless(plugin, "floo_powder", FLOO_POWDER, FLOO_FRAGMENT, 2);
         shapeless(plugin, "happy_memory", HAPPY_MEMORY, PATRONUS_CRYSTAL, 8);
         shapeless(plugin, "philosopher_stone", PHILOSOPHER_STONE, PHILOSOPHER_SHARD, 3);
     }

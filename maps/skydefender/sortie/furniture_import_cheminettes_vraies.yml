@@ -1,0 +1,23 @@
+# Vraies cheminees du reseau (3 decembre) : nouveau modele « cheminette » (cheminee de pierre a cases pleines), seulement
+# contre un mur, dans un batiment hors donjon. Les 11 anciennes sont retirees ; 6 reposees (pour leurs cases pleines),
+# celle de la gare decalee d'un bloc vers l'est (devant degage) ; Pre-au-Lard derriere le comptoir, Gaunt, Cabane
+# hurlante, cimetiere et pavillon de la Chambre des Secrets (en plein champ) supprimees.
+clear:
+  - {from: [-124, 85, -157], to: [-124, 86, -157]}   # Pre-au-Lard, derriere le comptoir : supprimee
+  - {from: [-158, 85, -150], to: [-158, 86, -150]}
+  - {from: [-94, 85, -149], to: [-94, 86, -149]}
+  - {from: [-163, 85, -126], to: [-163, 86, -126]}
+  - {from: [-90, 85, -125], to: [-90, 86, -125]}
+  - {from: [-62, 74, 54], to: [-62, 75, 54]}
+  - {from: [-89, 108, -295], to: [-89, 109, -295]}
+  - {from: [-248, 93, 205], to: [-248, 94, 205]}     # Maison des Gaunt : supprimee
+  - {from: [-267, 97, -90], to: [-267, 98, -90]}     # Cabane hurlante : supprimee
+  - {from: [-158, 90, 153], to: [-158, 91, 153]}     # cimetiere : supprimee
+  - {from: [19, 74, 86], to: [19, 75, 86]}          # pavillon de la Chambre des Secrets : supprimee
+place:
+  - {type: cheminette, pos: [-157.5, 85, -149.5], yaw: -90}   # Pre-au-Lard, mur ouest d'une maison
+  - {type: cheminette, pos: [-93.5, 85, -148.5], yaw: 90}     # Pre-au-Lard, mur est d'une maison
+  - {type: cheminette, pos: [-162.5, 85, -125.5], yaw: -90}   # Pre-au-Lard, mur ouest d'une maison
+  - {type: cheminette, pos: [-89.5, 85, -124.5], yaw: 90}     # Pre-au-Lard, mur est d'une maison
+  - {type: cheminette, pos: [-61.5, 74, 54.5], yaw: 0}        # cabane de Hagrid, mur nord
+  - {type: cheminette, pos: [-87.5, 108, -294.5], yaw: 180}   # hall de la gare, mur sud, a droite de la porte

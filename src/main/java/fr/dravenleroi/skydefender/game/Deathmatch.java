@@ -44,6 +44,8 @@ public final class Deathmatch {
     private static final TextColor RED = TextColor.color(0xFF4A3A);
 
     private static boolean active = false;
+    /** Commande /sd deathmatch : il commence à la prochaine seconde, sans attendre son heure. */
+    private static boolean forced = false;
     /** Secondes passées hors de la zone sûre, et secondes depuis le dernier coup, par joueur. */
     private static final Map<UUID, Integer> below = new HashMap<>();
     private static final Map<UUID, Integer> sinceHit = new HashMap<>();
@@ -58,6 +60,13 @@ public final class Deathmatch {
 
     public static boolean isActive() {
         return active;
+    }
+
+    /** Commande /sd deathmatch. Faux s'il est désactivé pour la partie ou déjà commencé. */
+    public static boolean force() {
+        if (!enabled() || active) return false;
+        forced = true;
+        return true;
     }
 
     /** Minute de début du deathmatch. */
@@ -89,6 +98,7 @@ public final class Deathmatch {
     /** Nouvelle partie / fin de partie : tout est remis à zéro et le drapeau n'est plus révélé. */
     public static void reset() {
         active = false;
+        forced = false;
         below.clear();
         sinceHit.clear();
         Flag.setRevealed(false);
@@ -102,7 +112,7 @@ public final class Deathmatch {
             int left = minute() * 60 - totalSeconds;
             for (int m : WARN_MINUTES)
                 if (left == m * 60 && minute() > m) warn(m);
-            if (left <= 0) start();
+            if (left <= 0 || forced) start();
             return;
         }
 

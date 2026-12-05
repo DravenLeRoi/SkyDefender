@@ -1,0 +1,14 @@
+# Amenagement en objets 3D de la carte du bas, ecrit par maps/skydefender/meubles_carte.py.
+# A deposer dans plugins/SkyDefender/ : applique au demarrage du plugin (ou depuis le panel Objets 3D),
+# puis renomme en furniture_import.fait.yml. Rejoue, il ne pose que les meubles qui manquent.
+place:
+  # Cheminette : cabane de Hagrid
+  - {type: cheminee, block: [-61, 74, 54], yaw: 0}
+  # Cheminette : Cabane hurlante
+  - {type: cheminee, block: [-251, 97, -95], yaw: 0}
+  # Cheminette : gare
+  - {type: cheminee, block: [-85, 108, -296], yaw: 90}
+  # Cheminette : chapelle
+  - {type: cheminee, block: [-141, 90, 130], yaw: 180}
+  # Cheminette : pavillon de la Chambre
+  - {type: cheminee, block: [19, 74, 86], yaw: 90}

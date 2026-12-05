@@ -304,10 +304,12 @@ public final class LaunchGame {
                     if (sec < 0) {
                         cancel();
 
-                        // Tous les attaquants sont partis pendant le lancement : la partie finirait aussitôt
-                        if (!GameManager.playtest() && TeamIds.ATTAQUANT.getOnlinePlayers().isEmpty()) {
+                        // Une équipe entière est partie pendant le lancement : la partie finirait aussitôt, ou n'aurait pas de sens
+                        boolean noAttacker = TeamIds.ATTAQUANT.getOnlinePlayers().isEmpty();
+                        if (!GameManager.playtest() && (noAttacker || TeamIds.DEFENSEUR.getOnlinePlayers().isEmpty())) {
                             fr.dravenleroi.skydefender.Msg.broadcast(fr.dravenleroi.skydefender.Msg.Tag.GAME,
-                                    Component.text("Plus aucun attaquant en ligne.", fr.dravenleroi.skydefender.Msg.BAD));
+                                    Component.text(noAttacker ? "Plus aucun attaquant en ligne." : "Plus aucun défenseur en ligne.",
+                                            fr.dravenleroi.skydefender.Msg.BAD));
                             game.cancelCountdown();
                             return;
                         }

@@ -367,7 +367,7 @@ public final class GuardSkins implements Listener {
         float swing = (float) Math.sin(s.phase) * 0.75f * walk;
         float idle = (float) Math.sin(t * 0.09 + s.offset);
         float strike = attack < 0 ? 0 : (float) Math.sin(Math.PI * attack);
-        boolean spider = c.parts().containsKey("legs_a");
+        boolean spider = c.parts().containsKey("sleg_r1");
 
         Matrix4f root = new Matrix4f().translate(0, -s.dy, 0).rotateY(PI).scale(c.scale());
         if (death >= 0) {
@@ -387,8 +387,6 @@ public final class GuardSkins implements Listener {
             switch (p.name()) {
                 case "leg_r", "leg_fr", "leg_bl" -> a.x += swing;
                 case "leg_l", "leg_fl", "leg_br" -> a.x -= swing;
-                case "legs_a" -> a.y += swing * 0.5f + idle * 0.02f;
-                case "legs_b" -> a.y -= swing * 0.5f + idle * 0.02f;
                 case "arm_r", "arm_l" -> {
                     boolean right = p.name().equals("arm_r");
                     boolean held = p.rest().x > 1f;
@@ -409,7 +407,10 @@ public final class GuardSkins implements Listener {
                     a.x += 0.06f * (float) Math.sin(t * 0.13) + (cast ? 0.25f : 0) - 0.7f * strike;
                 }
                 case "tail" -> a.y += 0.35f * (float) Math.sin(t * 0.3 + s.offset);
-                default -> { }
+                default -> {
+                    if (p.name().startsWith("sleg_") || p.name().startsWith("stip_"))
+                        spiderLeg(p.name(), a, (float) s.phase, walk, idle, strike);
+                }
             }
             if (death >= 0) a.mul(1 - death);
             Matrix4f parent = p.parent() == null ? null : world.get(p.parent());
@@ -421,6 +422,28 @@ public final class GuardSkins implements Listener {
             d.setInterpolationDelay(0);
             d.setInterpolationDuration(STEP);
             d.setTransformationMatrix(new Matrix4f(root).mul(w).translate(p.pivot()).rotateY(PI));
+        }
+    }
+
+    /**
+     * Marche d'une araignée, patte par patte (« sleg_r1 » : cuisse de la première patte droite ; « stip_r1 » : son bout,
+     * articulé au genou). Deux groupes de quatre pattes alternent : la patte se lève, se déplie vers l'avant, se pose,
+     * puis pousse vers l'arrière au sol. À l'attaque, les deux pattes avant se dressent.
+     */
+    private static void spiderLeg(String name, Vector3f a, float phase, float walk, float idle, float strike) {
+        boolean tip = name.startsWith("stip_");
+        float side = name.charAt(5) == 'r' ? 1 : -1;                  // une patte droite pointe vers +X
+        int row = name.charAt(6) - '1';                               // 0 = avant, 3 = arrière
+        float ph = phase + ((row + (side > 0 ? 0 : 1)) % 2 == 0 ? 0 : PI);
+        float reach = (float) Math.sin(ph);                           // +1 : patte portée vers l'avant
+        float lift = Math.max(0, (float) Math.cos(ph)) * walk;        // en l'air pendant qu'elle avance
+        float front = row == 0 ? strike : 0;
+        if (tip) {
+            // Le bout se déplie vers l'extérieur quand la patte est levée, et se replie un peu quand elle pousse
+            a.z += side * (0.55f * lift - 0.12f * Math.max(0, -reach) * walk + 0.5f * front);
+        } else {
+            a.y += side * 0.4f * reach * walk;
+            a.z += side * (0.38f * lift + 0.025f * idle * (row % 2 == 0 ? 1 : -1) + 0.7f * front);
         }
     }
 

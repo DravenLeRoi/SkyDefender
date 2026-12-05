@@ -1,6 +1,10 @@
 package fr.dravenleroi.skydefender.end;
 
 import fr.dravenleroi.skydefender.game.Flag;
+import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import fr.dravenleroi.skydefender.game.GameManager;
 import fr.dravenleroi.skydefender.game.Stats;
 import fr.dravenleroi.skydefender.GameState;
@@ -117,11 +121,36 @@ public class EndListener implements Listener {
         if (ending()) e.setCancelled(true);
     }
 
+    /** La partie est finie : on ne frappe ni ne manipule plus rien (cadres, meubles…). */
+    @EventHandler(priority = EventPriority.LOW)
+    public void onAttack(PrePlayerAttackEntityEvent e) {
+        if (ending()) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onInteractEntity(PlayerInteractEntityEvent e) {
+        if (ending()) e.setCancelled(true);
+    }
+
+    /** Chute dans le vide (elle passe l'invulnérabilité) : rien ne tombe au sol. */
+    @EventHandler
+    public void onDeath(PlayerDeathEvent e) {
+        if (ending()) e.getDrops().clear();
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onRespawn(PlayerRespawnEvent e) {
+        showAgain(e.getPlayer());
+    }
+
     /** Arrivée pendant le tableau des scores : on le lui montre aussi. */
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJoin(PlayerJoinEvent e) {
+        showAgain(e.getPlayer());
+    }
+
+    private static void showAgain(Player p) {
         if (!ending()) return;
-        Player p = e.getPlayer();
         Bukkit.getScheduler().runTaskLater(SkyDefender.inst, () -> {
             EndBoard board = EndBoard.current();
             if (board != null && p.isOnline() && ending() && !EndGame.inAnnounce())

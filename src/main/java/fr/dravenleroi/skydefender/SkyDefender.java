@@ -78,6 +78,7 @@ public final class SkyDefender extends JavaPlugin {
         map = new MapConfig(this);
         MapTemplate.init();      // la partie se joue dans une copie de la carte (refaite au démarrage, sauf template.reset-on-load: false)
         fr.dravenleroi.skydefender.game.ores.OreGenerator.restoreSession();
+        fr.dravenleroi.skydefender.game.ores.OreGenerator.startSparkles();
         game = new GameManager(this);
         invSystem = new InventorySystem(getDataFolder().toPath().resolve("datas"));
 
@@ -91,6 +92,7 @@ public final class SkyDefender extends JavaPlugin {
                 new EndListener(),
                 new SurvivalTweaksListener(),
                 new fr.dravenleroi.skydefender.game.Graveyard(),
+                new fr.dravenleroi.skydefender.game.FlooNetwork(),
                 new fr.dravenleroi.skydefender.game.Dungeons(),
                 new fr.dravenleroi.skydefender.lobby.RulesBook(),
                 new fr.dravenleroi.skydefender.game.PveSafety(),
@@ -130,6 +132,7 @@ public final class SkyDefender extends JavaPlugin {
         fr.dravenleroi.skydefender.game.Floo.start(this);   // cheminée de descente des défenseurs
         fr.dravenleroi.skydefender.game.Dungeons.init(this);   // gardiens des coffres, générateurs
         fr.dravenleroi.skydefender.game.Graveyard.init(this);   // autel du cimetière
+        fr.dravenleroi.skydefender.game.FlooNetwork.init(this);   // réseau de cheminées (poudre de Cheminette)
         fr.dravenleroi.skydefender.game.relics.Relics.init(this);   // Reliques de la Mort
 
         registerRecipes();
@@ -149,6 +152,10 @@ public final class SkyDefender extends JavaPlugin {
         BroadcastFrame.start(this);
         fr.dravenleroi.skydefender.game.MarauderMap.start(this); // Carte du Maraudeur en haut à gauche
 
+        // /skydefender (/sd) : posée dans la table des commandes, sans plugin.yml (voir SkyDefenderCommand)
+        registerListeners(new fr.dravenleroi.skydefender.command.CraftsMenu(), new fr.dravenleroi.skydefender.command.InfoMenu());
+        Safe.run("commande /sd", () -> fr.dravenleroi.skydefender.command.SkyDefenderCommand.register(this));
+
         // Succès déjà obtenus par les joueurs en ligne (rechargement à chaud) ; les autres à leur connexion
         for (Player p : Bukkit.getOnlinePlayers())
             Achievements.revokeAll(p);
@@ -163,7 +170,7 @@ public final class SkyDefender extends JavaPlugin {
     /** Au démarrage, et après un « /reload » de Minecraft, qui efface les recettes des plugins. */
     void registerRecipes() {
         new Wand().registerRecipe(this);
-        fr.dravenleroi.skydefender.game.ores.OreItem.registerRecipes(this);   // Souvenir heureux, Pierre philosophale
+        fr.dravenleroi.skydefender.game.ores.OreItem.registerRecipes(this);   // poudre de Cheminette, Souvenir heureux, Pierre philosophale
     }
 
     // ── config.yml ───────────────────────────────────────────────────────────
@@ -215,6 +222,9 @@ public final class SkyDefender extends JavaPlugin {
     @Override
     public void onDisable() {
         Safe.each("arrêt du plugin",
+                () -> fr.dravenleroi.skydefender.command.SkyDefenderCommand.unregister(),
+                () -> fr.dravenleroi.skydefender.command.CraftsMenu.closeAll(),
+                () -> fr.dravenleroi.skydefender.command.InfoMenu.closeAll(),
                 () -> RadialSpellMenu.closeAll(),
                 () -> fr.dravenleroi.skydefender.game.spells.system.SpellAim.clearAll(),
                 () -> fr.dravenleroi.skydefender.game.spells.system.SpellFx.removeAll(),
@@ -232,6 +242,7 @@ public final class SkyDefender extends JavaPlugin {
                 () -> { if (resourcePack != null) resourcePack.disable(); },
                 () -> { if (game != null) game.shutdown(); },
                 () -> fr.dravenleroi.skydefender.game.Floo.shutdown(),
+                () -> fr.dravenleroi.skydefender.game.FlooNetwork.shutdown(),
                 () -> fr.dravenleroi.skydefender.game.relics.Relics.shutdown(),
                 () -> fr.dravenleroi.skydefender.game.ores.Patronus.clearAll(),
                 () -> fr.dravenleroi.skydefender.game.ores.PhilosopherStone.shutdown(),

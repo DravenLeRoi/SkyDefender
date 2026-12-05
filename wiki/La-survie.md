@@ -8,6 +8,7 @@ La vie ne remonte jamais toute seule, même le ventre plein. Pour se soigner : p
 - Les monstres et les chutes font deux fois moins de dégâts. Les gardiens des coffres scellés frappent plus fort que les autres monstres.
 - La faim descend deux fois moins vite.
 - Pas de creepers, de phantoms, de ghasts, de vex, de blazes ni de breezes.
+- Sous l'île, le parc est éclairé et sûr : aucun monstre n'y apparaît à la surface. Les grottes gardent les leurs.
 
 ## Vous récoltez plus vite
 

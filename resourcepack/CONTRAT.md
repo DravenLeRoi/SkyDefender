@@ -309,15 +309,15 @@ Tableau des scores dessiné dans le titre d'un coffre de 6 rangées. Le fond cou
 | police `skydefender:end` | U+E400 et plus (alloués à la suite) : 4 fonds de page (`att`/`def` × `win`/`lose`), 4 bandeaux plein écran VICTOIRE / DÉFAITE à mettre en titre, badges des titres honorifiques (un glyphe par ligne × titre). Espaces : U+F100+k = −2^k px, U+F120+k = +2^k px |
 | polices `skydefender:end_line0..7` | texte 5×7 (pseudos, valeurs) centré dans la ligne de joueur n |
 | `skydefender:end/medal_mvp`, `medal_duelist`, `medal_guardian`, `medal_wizard`, `medal_traitor` | médailles des titres (hotbar 1, 2, 6, 7, 3) |
-| `skydefender:end/clock` | horloge de la fin du tableau des scores (hotbar 4, quantité = secondes restantes) |
+| `skydefender:end/clock` | horloge (non utilisée : le tableau des scores n'a plus de compte à rebours) |
 | `skydefender:end/arrow_left`, `end/arrow_right` | page précédente / suivante (hotbar 0 / 8) |
-| `skydefender:end/board` | parchemin « tableau des scores » (non utilisé pour l'instant) |
+| `skydefender:end/board` | parchemin « tableau des scores » (hotbar 4, clic droit : rouvrir) |
 
 Disposition d'une ligne : case 0 = tête du joueur, pseudo à x = 28, valeurs centrées sur les cases 5, 6 et 7 (éliminations, morts, dégâts en cœurs), case 8 = icône du sort favori (`skydefender:spell/<id>`, quantité = lancers).
 
 ⚠ Le pack vide le libellé « Inventaire » des coffres (`container.inventory` = "" dans `assets/minecraft/lang/fr_fr.json` et `en_us.json`) : sans ça, il s'écrit au milieu des fonds dessinés. Ça touche tous les coffres du jeu.
 
-Sons utilisés : `music.victory` aux gagnants, `music.defeat` aux perdants, `game.countdown_final` sur les 3 dernières secondes.
+Sons utilisés : `music.victory` aux gagnants, `music.defeat` aux perdants.
 
 ## 11. Menus du lobby (session menus du lobby, `tools/resourcepack/lobby_menu.py`, `lobby_models.py`)
 
@@ -357,7 +357,6 @@ Illustration du menu des équipes : `tools/resourcepack/sources/teams_kearraa.pn
 | `skydefender:fx/celeritas` | remplacé par l'équipement `skydefender:celeritas` (ailes portées) | à retirer |
 | `skydefender:fx/umbra_porta_fantome`, `fx/umbra_porta_bloque` | Umbra Porta n'a pas d'aperçu de visée (10 portails placés au hasard) | à retirer, ou à utiliser pour montrer le premier portail |
 | `skydefender:fx/zone/rouge` | aucune zone « interdite » n'est affichée | à garder (utile pour un futur aperçu de zone hostile) |
-| `skydefender:end/board` | parchemin « tableau des scores », jamais donné | à retirer ou à donner en main sur l'écran de fin |
 | `minecraft:anton`, `TITRE` / `TEAMS_GUI` / `OFFSET` / pastilles d'état, `INFO` / `DEATHS` (U+E012, U+E013) de `minecraft:custom` | le menu des équipes passe par `skydefender:lobby`, la sidebar par `skydefender:sidebar`, le chat par `Msg` | à retirer quand on nettoiera l'enum `Ressources` |
 | sidebar : `icon.couronne`, `oeil`, `eclair`, `chateau`, `etoile`, `check`, `croix`, `seal.host` | jamais affichés | à garder en réserve |
 
@@ -421,7 +420,7 @@ Menu : fond `settings_relics` (thème argent sur nuit) de `lobby_menu.py`, ouver
 
 `python meubles.py` les (re)construit sans toucher au reste du pack (`--reset` RÉÉCRIT tous les `.bbmodel` depuis le code : les retouches Blockbench sont perdues) ; `build_pack.py` l'appelle aussi (étape 3c).
 
-202 modèles `skydefender:furniture/<id>` (`item_model` d'un papier affiché par une ItemDisplay, transform `NONE`) : 152 meubles, leurs variantes de couleur et leurs états secondaires, et `cheminette` (cachée, hors panel : cheminée de Cheminette du château, posée par `game/Floo` ; ne pas la retirer). Planche d'ensemble : `resourcepack/apercus/furniture/catalogue.png`.
+203 modèles `skydefender:furniture/<id>` (`item_model` d'un papier affiché par une ItemDisplay, transform `NONE`) : 153 meubles (dont `cheminette`, la cheminée de pierre du réseau de poudre de Cheminette, à poser contre un mur), leurs variantes de couleur et leurs états secondaires, et `cheminette_ile` (cachée, hors panel : garniture de la niche de la cheminée du château, posée par `game/Floo` ; ne pas la retirer). Planche d'ensemble : `resourcepack/apercus/furniture/catalogue.png`.
 
 | Catégorie | Identifiants |
 |---|---|
@@ -459,6 +458,8 @@ Niveau d'affichage par joueur (2026-12-03, `FurnitureDetail`, bouton « Meubles 
 
 `banquet_complet` (quatre couleurs) : table de banquet et ses deux bancs en un seul modèle, une seule zone de clic de 3 × 3, six places. Une place peut porter une 4e valeur dans `seats` : angle ajouté au sens du meuble (180 pour le banc d'en face). Avec une seule zone pour plusieurs places, on s'assoit à la place libre la plus proche de soi.
 
+Végétation et rouages (3 décembre 2026, 216 objets au catalogue) : `buisson`, `buisson_fleuri`, `arbuste` (deux blocs de haut), `fougere`, `massif_fleurs`, `champignons`, `souche` et `rocher` (une case solide chacun) en catégorie Extérieur ; `engrenage` (mural) et `mecanisme_horloge` (au sol, deux cases solides en hauteur) en Décor. Posés par `maps/skydefender/meubles_chateau/verdure.py` et `tour_horloge.py`.
+
 ### Poser des objets sans être en jeu : `plugins/SkyDefender/furniture_import.yml`
 
 Le fichier est appliqué au démarrage du plugin (ou depuis le panel « Objets 3D », bouton « Importer un fichier »), la carte est enregistrée dans le modèle, puis il est renommé `furniture_import.fait.yml`. Résultat dans la console (« Objets 3D : n posé(s), m retiré(s) »).
@@ -492,9 +493,9 @@ Panel : neuf catégories sur la rangée du haut, l'onglet « Ensembles » est pa
 
 | Bloc vanilla posé par le plugin | Devient | Textures remplacées (`assets/minecraft/textures/block/`) |
 |---|---|---|
-| `NETHER_QUARTZ_ORE` | Pierre de lune : cabochons nacrés blanc-bleu (reflets lilas) dans la pierre | `nether_quartz_ore.png` |
+| `NETHER_QUARTZ_ORE` | Poudre de Cheminette : paillettes vert émeraude qui luisent, grains de suie, dans la pierre | `nether_quartz_ore.png` |
 | `NETHER_GOLD_ORE` | Cristal de Patronus : éclats argent-bleu, halo lumineux, dans la pierre | `nether_gold_ore.png` |
-| `CHISELED_NETHER_BRICKS` | Pierre de lune, même motif dans la deepslate | `chiseled_nether_bricks.png` |
+| `CHISELED_NETHER_BRICKS` | Poudre de Cheminette, même motif dans la deepslate | `chiseled_nether_bricks.png` |
 | `CRACKED_NETHER_BRICKS` | Cristal de Patronus, même motif dans la deepslate | `cracked_nether_bricks.png` |
 | `RED_NETHER_BRICKS` | Éclat de pierre philosophale, même motif dans la pierre | `red_nether_bricks.png` |
 | `ANCIENT_DEBRIS` | Éclat de pierre philosophale : éclats rouge sang / grenat dans la deepslate (même motif dessus et sur les côtés) | `ancient_debris_side.png`, `ancient_debris_top.png` |
@@ -505,7 +506,8 @@ Panel : neuf catégories sur la rangée du haut, l'onglet « Ensembles » est pa
 
 | Identifiant | Objet |
 |---|---|
-| `skydefender:ore/moonstone` | Pierre de lune : galet nacré bleu-blanc, reflet lilas, étincelles |
+| `skydefender:ore/floo_fragment` | Fragment de poudre de Cheminette : petit tas de poudre verte scintillante |
+| `skydefender:ore/floo_powder` | Poudre de Cheminette : pot de terre plein de poudre verte qui fume |
 | `skydefender:ore/patronus_crystal` | Cristal de Patronus : éclat de cristal argent-bleu en biais, petit cristal au pied |
 | `skydefender:ore/philosopher_shard` | Éclat de pierre philosophale : éclat rouge sang taillé en biais |
 | `skydefender:ore/philosopher_stone` | Pierre philosophale : brillant octogonal rouge, reflets, étincelles dorées |
@@ -538,14 +540,14 @@ Titre d'une **barre de boss blanche** (barre invisible, textures de `extras.py`)
 ### Menu des paramètres (`lobby_menu.py`)
 
 - Page **Récolte** (`settings_harvest`) : la 3e carte devient une action « MINERAIS / GÉNÉRATION » (bouton **OUVRIR**) qui ouvre la page Minerais (elle remplace la carte « MINERAIS BONUS », déplacée dans la page Minerais).
-- Nouvelle page **Minerais**, fond `settings_ores` (thème `ores` : roche bleu nuit, liseré cristal), cartes dans l'ordre : 1 « QUANTITÉ MINERAIS » (num, valeur montrée par la jauge `ores_amount_0..10`), 2 « XP DES MINERAIS » (num), 3 « MINERAIS BONUS » (num), 4 « PIERRE DE LUNE » (num), 5 « PATRONUS DURÉE » (num), 6 « GÉNÉRER MINERAIS » (action, bouton **LANCER**). Même grille que les autres pages (cartes en 0/5, 18/23, 36/41, Retour en 49).
+- Nouvelle page **Minerais**, fond `settings_ores` (thème `ores` : roche bleu nuit, liseré cristal), cartes dans l'ordre : 1 « QUANTITÉ MINERAIS » (num, valeur montrée par la jauge `ores_amount_0..10`), 2 « XP DES MINERAIS » (num), 3 « MINERAIS BONUS » (num), 4 « FRAGMENT DE CHEMINETTE » (num, points d'XP), 5 « PATRONUS DURÉE » (num), 6 « GÉNÉRER MINERAIS » (action, bouton **LANCER**). Même grille que les autres pages (cartes en 0/5, 18/23, 36/41, Retour en 49).
 - Une carte action peut porter un 4e élément = libellé du bouton (`("action", l1, l2, "OUVRIR")`), « MODIFIER » par défaut.
 
 ### Sons (sous-titres FR/EN, fusionnés dans `sounds.json`)
 
 | Événement | Quand |
 |---|---|
-| `skydefender:ores.moonstone` | Pierre de lune absorbée : souffle qui rentre, tintement cristallin |
+| `skydefender:ores.moonstone` | Fragment de Cheminette absorbé (nom d'origine gardé) : souffle qui rentre, tintement cristallin |
 | `skydefender:ores.patronus_summon` | Spero Patronum : souffle lumineux qui jaillit, accord argenté, étincelles |
 | `skydefender:ores.patronus_fade` | le Patronus se dissipe : accord qui descend et s'efface |
 | `skydefender:ores.philosopher_revive` | retour à la vie par la pierre philosophale, et au retour d'un éliminé : battement de cœur, accord chaud, cloche dorée |
@@ -574,7 +576,9 @@ Repère des modèles : pixels (16 = un bloc), pieds en y = 0, **face vers −Z**
 
 Zombies et squelettes (18 modèles, depuis le 2026-12-02) : **style décharné**, toujours 6 pièces — `zombie()` et `skeleton()` de `gardiens_formes.py` (torse aux côtes en relief ou cage thoracique ouverte, crâne `gaunt_skull`, dos voûté par l'angle de repos de `body`). Les accessoires dessinés pour l'humanoïde carré y sont recalés par `GAUNT_FIT`. Matières peintes par `paint.paint_organic` : `flesh`, `gore`, `oldbone`, `rags`, avec un réglage après deux-points (`flesh:0.3` = plus de sang, `rags:torn` = bas déchiré, découpé par la transparence de la texture). Les illageois, les chefs et la ronce du Saule (`block_zombie`) gardent l'humanoïde carré. Anciens `.bbmodel` : `build/gardiens_avant_decharnes_20261202/`.
 
-Noms de pièces compris par le plugin (`GuardSkins.pose`) : `body`, `head`, `arm_r`, `arm_l`, `leg_r` / `leg_l` / `leg_fr` / `leg_fl` / `leg_br` / `leg_bl` (jambes alternées), `legs_a` / `legs_b` (pattes d'araignée), `neck` (cou du serpent), `tail`, et `fx` (pièce unique d'un effet de compétence). Toute autre pièce est affichée sans animation propre.
+Noms de pièces compris par le plugin (`GuardSkins.pose`) : `body`, `head`, `arm_r`, `arm_l`, `leg_r` / `leg_l` / `leg_fr` / `leg_fl` / `leg_br` / `leg_bl` (jambes alternées), `sleg_r1`…`sleg_r4`, `sleg_l1`…`sleg_l4` et `stip_*` (cuisse et bout de chaque patte d'araignée, le bout a la cuisse pour parent), `neck` (cou du serpent), `tail`, et `fx` (pièce unique d'un effet de compétence). Toute autre pièce est affichée sans animation propre.
+
+Yeux des araignées : `assets/minecraft/textures/entity/spider/spider_eyes.png` est remplacée par une texture vide (écrite par `gardiens.py`), parce que Minecraft dessine cette couche lumineuse même sur une araignée invisible et qu'elle dépasserait du modèle 3D. Toutes les araignées du jeu perdent donc la lueur de leurs yeux.
 
 Affichage : le monstre de Minecraft reste le cerveau (hitbox, vie, déplacements, attaques) et devient invisible ; son armure est remplacée par les mêmes points d'armure, son arme reçoit le modèle vide `skydefender:menu/invisible`. Une ItemDisplay par pièce (contexte `fixed`, non enregistrée, marque `skydefender_gardien_modele`), **passagère du monstre**. Le nom du chef est une TextDisplay passagère elle aussi, posée au-dessus du modèle (`height` × `scale` de `gardiens.json`) ; la plaque de nom du monstre est masquée. Animations par transformation interpolée : marche, attaque, coup reçu (recul et éclair de lumière), incantation (bras levés), mort (chute puis disparition). Sans le pack, ou avec `dungeons.models: false`, les gardiens gardent leur apparence de Minecraft et les chefs n'ont pas de compétence.
 

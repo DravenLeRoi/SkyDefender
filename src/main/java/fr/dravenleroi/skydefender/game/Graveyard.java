@@ -5,8 +5,6 @@ import fr.dravenleroi.skydefender.Msg;
 import fr.dravenleroi.skydefender.SkyDefender;
 import fr.dravenleroi.skydefender.TeamIds;
 import fr.dravenleroi.skydefender.game.effects.Effect;
-import fr.dravenleroi.skydefender.game.items.CustomItems;
-import fr.dravenleroi.skydefender.game.items.Wand;
 import fr.dravenleroi.skydefender.game.relics.Relic;
 import fr.dravenleroi.skydefender.game.relics.Relics;
 import fr.dravenleroi.skydefender.game.spells.system.SpellHud;
@@ -457,6 +455,15 @@ public final class Graveyard implements Listener {
         at.getWorld().strikeLightningEffect(at);
     }
 
+    /**
+     * Commande /sd revive : l'attaquant revient autrement qu'au cimetière. Un rituel qui le visait s'arrête, et la copie de
+     * son équipement est oubliée (ses affaires sont restées là où il est mort).
+     */
+    public static void forget(Player dead) {
+        if (dead.getUniqueId().equals(target)) stop(targetName + " est déjà revenu");
+        belongings.remove(dead.getUniqueId());
+    }
+
     private static void bringBack(Player dead, Location at, Player by) {
         Stats ds = SkyDefender.game().stats().get(dead.getUniqueId());
         ds.lives = 1;
@@ -482,11 +489,6 @@ public final class Graveyard implements Listener {
             dead.setLevel(b.level());
             dead.setExp(b.exp());
         }
-        boolean hasWand = false;
-        for (ItemStack it : dead.getInventory().getContents())
-            if (CustomItems.is(it, Wand.class)) hasWand = true;
-        if (!hasWand) dead.getInventory().addItem(new Wand().get());
-
         applyPrice(dead, ds);   // ce qu'il avait lui-même payé reste perdu
         AttributeInstance max = dead.getAttribute(Attribute.MAX_HEALTH);
         dead.setHealth(max.getValue());

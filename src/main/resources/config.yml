@@ -2,9 +2,10 @@
 # jamais relu en route. Un fichier déjà installé garde ses valeurs et ses commentaires (les clés nouvelles y sont ajoutées).
 # Illisible (faute de frappe) : le serveur démarre avec les réglages d'origine, sans y toucher, et prévient les opérateurs.
 
-# Playtest : aucune limite d'attaquants ni de défenseurs (zéro accepté), et les défenseurs ne peuvent pas gagner.
-# Remettre à false pour une vraie partie.
-playtest: true
+# Playtest (essais seulement) : aucune limite d'attaquants ni de défenseurs (zéro accepté), et les défenseurs ne peuvent
+# pas gagner. À false, il faut au moins un attaquant et un défenseur pour lancer, pas plus de défenseurs que « def.max »,
+# et les défenseurs gagnent dès qu'il ne reste plus aucun attaquant.
+playtest: false
 
 # ── Équipes ──────────────────────────────────────────────────────────────────
 def:
@@ -18,7 +19,7 @@ def:
   health: 30
   # Secondes d'attente avant la réapparition d'un défenseur
   respawn-delay: 15
-  # Secondes de Force 5 et de Résistance 5 d'un défenseur qui revient (réapparition ou Pierre philosophale), même s'il
+  # Secondes de Force 1 et de Résistance 2 d'un défenseur qui revient (réapparition ou Pierre philosophale), même s'il
   # attaque ; 0 = aucune
   respawn-power: 5
 
@@ -74,7 +75,9 @@ pve:
     # Secondes de régénération et de résistance au feu offertes
     effect-seconds: 8
   # Multiplicateur des dégâts des monstres (0.5 = moitié)
-  mob-damage: 0.5
+  mob-damage: 0.3
+  # Nombre de monstres qui apparaissent d'eux-mêmes sur la carte (1 = Minecraft, 0.3 = 30 %, 0 = aucun)
+  mob-amount: 0.3
   # Multiplicateur des dégâts de chute
   fall-damage: 0.5
   # Minutes pendant lesquelles feu et lave ne blessent pas (0 = jamais)
@@ -83,6 +86,12 @@ pve:
   hunger-rate: 0.5
   # Créatures qui n'apparaissent pas en partie
   blocked-mobs: [CREEPER, PHANTOM, GHAST, VEX, BLAZE, BREEZE]
+  # Zone sûre sous l'île : aucun monstre n'apparaît à la surface dans son ombre (île, îlots et ponts), ni à moins de
+  # « margin » blocs de cette ombre. min-y : hauteur sous laquelle les grottes gardent leurs monstres.
+  safe-under-island:
+    enabled: true
+    margin: 10
+    min-y: 60
 
 # ── Donjons ──────────────────────────────────────────────────────────────────
 # Les coffres des structures dangereuses sont scellés : des gardiens surgissent quand on approche, et le coffre ne
@@ -91,11 +100,11 @@ dungeons:
   # false : coffres libres, loots d'origine ET générateurs de monstres de la carte (retirés seulement si les donjons sont actifs)
   enabled: true
   # Nombre de gardiens (1 = normal, 2 = deux fois plus)
-  guards: 1.0
+  guards: 0.6
   # Vie des gardiens (encore multipliée par la rareté de la salle : ×1,25 moyen, ×1,5 rare, ×1,75 très rare ; chef ×1,9)
-  health: 1.0
+  health: 0.8
   # Dégâts des gardiens (1 = Minecraft ; les autres monstres suivent pve.mob-damage)
-  damage: 0.7
+  damage: 0.5
   # Modèles 3D des gardiens et de leur chef (avec le pack de ressources ; sinon l'apparence de Minecraft)
   models: true
   # Compétences du chef de chaque donjon (elles demandent les modèles 3D)
@@ -144,16 +153,17 @@ harvest:
 # lobby : à refaire après chaque redémarrage (la carte est recréée) et après un changement de quantité. Ils sont semés au
 # hasard dans toute la roche (volume tiré de minerais_sites.csv), au pourcentage de Minecraft normal.
 ores:
-  # Quantité : multiplicateur de ×1 (autant que dans Minecraft normal) à ×10
+  # Quantité : multiplicateur de ×1 (autant que dans Minecraft normal) à ×10. Les minerais spéciaux (Cheminette, Patronus,
+  # pierre philosophale) n'en tiennent pas compte : toujours la quantité de ×1
   multiplier: 1
   # Expérience donnée par les minerais, en % de la normale (fonte automatique comprise)
   xp-percent: 100
-  # TODO (fin du développement) : passer à true pour interdire le lancement tant que les minerais ne sont pas générés
-  required-to-launch: false
+  # true : la partie ne se lance pas tant que les minerais n'ont pas été générés (Paramètres → Récolte → Minerais → Générer)
+  required-to-launch: true
   # Minerais spéciaux, tous ensemble, en % des blocs de diamant (20 = cinq fois moins que le diamant)
   special-percent: 20
-  # Niveaux d'expérience donnés par une Pierre de lune
-  moonstone-levels: 3
+  # Points d'expérience donnés par un fragment de poudre de Cheminette absorbé (27 = du niveau 0 au niveau 3)
+  floo-xp: 27
   # Patronus (Souvenir heureux = 8 Cristaux de Patronus)
   patronus:
     seconds: 30          # durée de la protection
@@ -228,11 +238,16 @@ map:
   defender-spawn: {x: 0.5, y: 192.0, z: 13.5, yaw: 0, pitch: 0}
   # Position initiale du drapeau (bloc)
   flag: {x: 0, y: 192, z: 22}
-  # Cheminée de l'île où un défenseur reste 5 secondes pour descendre au sol (modèle 3D affiché par le plugin ;
+  # Cheminée de l'île, du réseau de poudre de Cheminette comme celles du sol (modèle 3D affiché par le plugin ;
   # yaw : côté par lequel on entre, 180 = nord, 0 = sud, 90 = ouest, -90 = est)
   floo: {x: 12.5, y: 192.0, z: -16.5, yaw: 180}
   # Arrivée sur l'île depuis un feu de camp posé au sol
   campfire-arrival: {x: 0.5, y: 192.0, z: -26.5, yaw: 0, pitch: 0}
+
+# Réseau de cheminées (poudre de Cheminette) : toute cheminée 3D posée sous l'île en fait partie
+floo:
+  # Part des voyages qui arrivent dans une autre cheminée que celle choisie, en %
+  wrong-percent: 10
 
 # ── Sorts ────────────────────────────────────────────────────────────────────
 # Temps de recharge de chaque sort, en secondes

@@ -41,6 +41,7 @@ import org.bukkit.inventory.BlockInventoryHolder;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.loot.Lootable;
 import org.bukkit.plugin.Plugin;
@@ -603,12 +604,12 @@ public final class Relics {
             }
         }
 
-        // Ancien porteur de la Baguette de Sureau : il retrouve une baguette normale
+        // Ancien porteur de la Baguette de Sureau : il retrouve la baguette qu'il avait avant
         State elder = states.get(Relic.ELDER_WAND);
         UUID holder = elder.where == Where.PLAYER ? elder.holder : null;
         if (lastElderHolder != null && !lastElderHolder.equals(holder)) {
             Player old = Bukkit.getPlayer(lastElderHolder);
-            if (old != null) giveWandIfMissing(old);
+            if (old != null) giveWandBack(old);
         }
         lastElderHolder = holder;
         if (holder != null && Bukkit.getPlayer(holder) instanceof Player h) equipElder(h);
@@ -683,14 +684,32 @@ public final class Relics {
             else inv.setItem(i, null);
         }
         if (wandSlot >= 0) {
+            rememberSwallowed(p);
             ItemStack elder = inv.getItem(elderSlot);
             inv.setItem(elderSlot, null);
             inv.setItem(wandSlot, elder);
         }
     }
 
-    private static void giveWandIfMissing(Player p) {
-        if (!SkyDefender.game().isPlaying() || SkyDefender.game().isOut(p)) return;
+    /** La Baguette de Sureau a pris la place d'une baguette fabriquée par ce joueur : elle lui sera rendue. */
+    private static void rememberSwallowed(Player p) {
+        if (token != null) p.getPersistentDataContainer().set(swallowedKey(), PersistentDataType.STRING, token);
+    }
+
+    /** Vrai (une seule fois) si ce joueur doit retrouver la baguette remplacée par la Baguette de Sureau. */
+    private static boolean takeSwallowed(Player p) {
+        String saved = p.getPersistentDataContainer().get(swallowedKey(), PersistentDataType.STRING);
+        p.getPersistentDataContainer().remove(swallowedKey());
+        return token != null && token.equals(saved);
+    }
+
+    private static NamespacedKey swallowedKey() {
+        return new NamespacedKey(SkyDefender.inst, "elder_swallowed_wand");
+    }
+
+    /** Rend sa baguette à l'ancien porteur de la Baguette de Sureau, s'il en avait une avant elle. */
+    private static void giveWandBack(Player p) {
+        if (!SkyDefender.game().isPlaying() || SkyDefender.game().isOut(p) || !takeSwallowed(p)) return;
         for (ItemStack it : p.getInventory().getContents())
             if (CustomItems.is(it, Wand.class)) return;
         if (CustomItems.is(p.getItemOnCursor(), Wand.class)) return;
@@ -728,7 +747,7 @@ public final class Relics {
 
     static void onElderDropped(Player p) {
         Bukkit.getScheduler().runTask(SkyDefender.inst, () -> {
-            if (p.isOnline()) giveWandIfMissing(p);
+            if (p.isOnline()) giveWandBack(p);
         });
     }
 
@@ -741,6 +760,7 @@ public final class Relics {
                 inv.setItem(i, item.getItemStack());
                 item.remove();
                 onHeld(Relic.ELDER_WAND, p);
+                rememberSwallowed(p);
                 equipElder(p);
                 p.playSound(p.getLocation(), Sound.ENTITY_ITEM_PICKUP, 0.6f, 1f);
                 return true;
@@ -876,7 +896,7 @@ public final class Relics {
 
     /**
      * Mort d'un porteur : la Baguette de Sureau passe au joueur crédité du kill (kills
-     * indirects compris), sinon tombe au sol ; la cape tombe au sol. Le mort retrouve une baguette normale.
+     * indirects compris), sinon tombe au sol ; la cape tombe au sol. Le mort retrouve la baguette qu'il avait avant.
      */
     static void onDeathDrops(PlayerDeathEvent e) {
         if (!active()) return;
@@ -890,7 +910,7 @@ public final class Relics {
             ItemStack it = inv.getItem(i);
             Relic r = Relic.of(it);
             if (r == null) continue;
-            inv.setItem(i, r == Relic.ELDER_WAND ? new Wand().get() : null);
+            inv.setItem(i, r == Relic.ELDER_WAND && takeSwallowed(p) ? new Wand().get() : null);
             if (valid(it, r)) lost.add(it);
         }
         ItemStack cursor = p.getItemOnCursor();
@@ -925,6 +945,7 @@ public final class Relics {
             ItemStack it = inv.getItem(i);
             if (CustomItems.is(it, Wand.class) && Relic.of(it) == null) {
                 inv.setItem(i, elder);
+                rememberSwallowed(killer);
                 placed = true;
             }
         }
@@ -970,7 +991,7 @@ public final class Relics {
             ItemStack it = inv.getItem(i);
             Relic r = Relic.of(it);
             if (r == null) continue;
-            inv.setItem(i, r == Relic.ELDER_WAND ? new Wand().get() : null);
+            inv.setItem(i, r == Relic.ELDER_WAND && takeSwallowed(p) ? new Wand().get() : null);
             if (valid(it, r)) dropAt(r, it, at);
         }
         ItemStack cursor = p.getItemOnCursor();

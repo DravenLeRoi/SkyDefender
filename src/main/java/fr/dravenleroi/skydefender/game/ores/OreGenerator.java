@@ -10,7 +10,9 @@ import fr.dravenleroi.skydefender.SkyDefender;
 import fr.dravenleroi.skydefender.YamlFile;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -40,6 +42,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Level;
 
 /**
@@ -54,7 +57,8 @@ import java.util.logging.Level;
  * minerai et chaque couche : blocs = part de la roche ({@link OreKind#share}) × volume de roche × multiplicateur. Le
  * volume de roche se déduit du fichier : generer.py y écrit 3 % de la roche en paroi de grotte et 0,08 % de la roche
  * pleine. Les veines sont semées au hasard dans toute la roche, sans favoriser les parois de grotte. Les minerais
- * spéciaux représentent ensemble ores.special-percent % des blocs de diamant (20 % = cinq fois moins).
+ * spéciaux représentent ensemble ores.special-percent % des blocs de diamant d'une génération à ×1 (20 % = cinq fois
+ * moins) : ils ne suivent pas le multiplicateur.
  *
  * Le monde de jeu n'est jamais sauvegardé tout seul : un morceau de carte déchargé puis rechargé peut revenir à son
  * état d'origine. Chaque morceau rechargé reçoit donc à nouveau ses minerais (sauf ceux déjà minés).
@@ -66,12 +70,18 @@ public final class OreGenerator {
     private OreGenerator() {}
 
     public static final String SITES_FILE = "minerais_sites.csv";
+    /**
+     * Minerais de Cheminette posés dans la carte de l'île (import de blocs du 5 décembre) : ils y sont à chaque partie,
+     * scintillent tant qu'ils sont en place, et donnent des fragments comme ceux du générateur.
+     */
+    public static final String ISLAND_FILE = "minerais_ile.csv";
+    private static final Particle.DustOptions SPARKLE = new Particle.DustOptions(org.bukkit.Color.fromRGB(75, 227, 106), 1.1f);
     /** Parts de la roche écrites dans le fichier par generer.py (parois de grotte, roche pleine). */
     private static final double WALL_SITE_RATE = 0.03, BURIED_SITE_RATE = 0.0008;
     /** Hauteurs de chaque couche (haut, milieu, profond), comme dans generer.py. */
     private static final int[][] LAYER_Y = {{45, 109}, {19, 44}, {4, 18}};
     /** Répartition des minerais spéciaux entre eux, en part des blocs. */
-    private static final double MOON_PART = 0.56, PATRONUS_PART = 0.42, PHILOSOPHER_PART = 0.02;
+    private static final double FLOO_PART = 0.56, PATRONUS_PART = 0.42, PHILOSOPHER_PART = 0.02;
     /** Morceaux de carte demandés en même temps pendant la pose. */
     private static final int IN_FLIGHT = 16;
 
@@ -103,6 +113,8 @@ public final class OreGenerator {
     }
 
     private static Sites[] groups;
+    private static List<int[]> islandSites;
+    private static BukkitTask sparkles;
 
     // ── Plan de la partie ────────────────────────────────────────────────────
 
@@ -147,9 +159,14 @@ public final class OreGenerator {
         return !plan.isEmpty();
     }
 
-    /** Le bloc à cette position a été posé par le générateur (et n'a pas encore été miné). */
+    /**
+     * Minerai spécial du jeu : le type du bloc suffit (posé par le générateur, dans la carte ou à la main, il donne ses
+     * fragments, cristaux ou éclats ; demande du 5 décembre).
+     */
     static boolean isPlaced(Block b) {
-        return world != null && b.getWorld().equals(world) && placed.contains(key(b.getX(), b.getY(), b.getZ()));
+        return OreKind.specialOf(b.getType()) != null
+                || (world != null && b.getWorld().equals(world) && placed.contains(key(b.getX(), b.getY(), b.getZ())))
+                || given.contains(givenKey(b));
     }
 
     /** Multiplicateur de quantité (×1 = Minecraft normal, jusqu'à ×10). */
@@ -201,19 +218,20 @@ public final class OreGenerator {
             Sites buried = groups[layer * 2], walls = groups[layer * 2 + 1];
             double rock = walls.n / WALL_SITE_RATE + buried.n / BURIED_SITE_RATE;
             for (OreKind kind : OreKind.values()) {
-                if (kind == OreKind.DIAMOND) diamonds += kind.share(layer) / 100 * rock * mult;
+                // base des minerais spéciaux : le diamant à ×1, ils ne suivent pas le multiplicateur (demande du 3 décembre)
+                if (kind == OreKind.DIAMOND) diamonds += kind.share(layer) / 100 * rock;
                 double veins = kind.share(layer) / 100 * rock * mult / kind.meanSize();
                 scatter(buried.n > 0 ? buried : walls, (int) Math.round(veins), kind, LAYER_Y[layer], random);
             }
         }
-        // Minerais spéciaux, tous ensemble special-percent % des blocs de diamant : Pierre de lune en haut (70 %) et au
+        // Minerais spéciaux, tous ensemble special-percent % des blocs de diamant d'une génération à ×1, quel que soit le multiplicateur : fragments de Cheminette en haut (70 %) et au
         // milieu, Cristal de Patronus au milieu (70 %) et au fond, Éclats au milieu et au fond (moitié, moitié)
         double specials = diamonds * Math.max(0, cfg().getDouble("ores.special-percent", 20)) / 100;
         double patronus = specials * PATRONUS_PART;
-        double moon = specials * MOON_PART, shards = specials * PHILOSOPHER_PART;
+        double floo = specials * FLOO_PART, shards = specials * PHILOSOPHER_PART;
         // une partie dans la couche voisine, où pierre et deepslate se mêlent : les deux formes se trouvent
-        special(0, OreKind.MOONSTONE, moon * 0.7, random);
-        special(1, OreKind.MOONSTONE, moon * 0.3, random);
+        special(0, OreKind.FLOO, floo * 0.7, random);
+        special(1, OreKind.FLOO, floo * 0.3, random);
         special(1, OreKind.PATRONUS, patronus * 0.7, random);
         special(2, OreKind.PATRONUS, patronus * 0.3, random);
         special(1, OreKind.PHILOSOPHER, shards * 0.5, random);
@@ -231,6 +249,48 @@ public final class OreGenerator {
                     .append(Msg.text(", ")).append(Msg.hl(blockCount + " blocs")).append(Msg.text(".")));
             GameSounds.playAll("ores.generated", Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1f);
         });
+    }
+
+    private static boolean loadIslandSites() {
+        if (islandSites != null) return !islandSites.isEmpty();
+        List<int[]> out = new ArrayList<>();
+        Path file = SkyDefender.inst.getDataFolder().toPath().resolve(ISLAND_FILE);
+        try (InputStream in = Files.isRegularFile(file) ? Files.newInputStream(file) : SkyDefender.inst.getResource(ISLAND_FILE)) {
+            if (in != null)
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = r.readLine()) != null) {
+                        if (line.isEmpty() || line.charAt(0) == '#') continue;
+                        String[] f = line.split(",");
+                        if (f.length < 3) continue;
+                        out.add(new int[]{Integer.parseInt(f[0].trim()), Integer.parseInt(f[1].trim()), Integer.parseInt(f[2].trim())});
+                    }
+                }
+        } catch (IOException | RuntimeException e) {
+            SkyDefender.inst.getLogger().log(Level.WARNING, ISLAND_FILE + " illisible", e);
+        }
+        islandSites = out;
+        return !out.isEmpty();
+    }
+
+    /** Démarrage : les minerais de Cheminette de l'île scintillent (toutes les 1,5 s). */
+    public static void startSparkles() {
+        if (sparkles == null && loadIslandSites())
+            sparkles = Bukkit.getScheduler().runTaskTimer(SkyDefender.inst, OreGenerator::sparkle, 40L, 30L);
+    }
+
+    /** Petites étincelles vertes sur les minerais de Cheminette de l'île encore en place, pour qu'on les repère de loin. */
+    private static void sparkle() {
+        World w = SkyDefender.map().world();
+        if (w == null) return;
+        for (int[] s : islandSites) {
+            if (!w.isChunkLoaded(s[0] >> 4, s[2] >> 4)) continue;
+            Block b = w.getBlockAt(s[0], s[1], s[2]);
+            if (OreKind.specialOf(b.getType()) != OreKind.FLOO) continue;
+            Location c = b.getLocation().add(0.5, 0.5, 0.5);
+            w.spawnParticle(Particle.DUST, c, 3, 0.45, 0.45, 0.45, 0, SPARKLE);
+            if (ThreadLocalRandom.current().nextInt(4) == 0) w.spawnParticle(Particle.HAPPY_VILLAGER, c, 1, 0.5, 0.5, 0.5, 0);
+        }
     }
 
     /** Minerai spécial : {@code blocks} blocs semés dans toute la roche de la couche, comme les autres minerais. */
@@ -387,6 +447,8 @@ public final class OreGenerator {
     /** Arrêt du plugin : monde non sauvegardé, rien à retirer ; carte gardée : les minerais posés sont retenus. */
     public static void shutdown() {
         saveSession();
+        if (sparkles != null) sparkles.cancel();
+        sparkles = null;
         if (task != null) task.cancel();
         task = null;
         if (bar != null) bar.hide();
@@ -548,8 +610,20 @@ public final class OreGenerator {
 
     /** Un minerai du plan déjà miné ne compte plus comme « posé » (évite de le recompter s'il est reposé à la main). */
     static void forget(Block b) {
+        given.remove(givenKey(b));
         if (world == null || !b.getWorld().equals(world)) return;
         placed.remove(key(b.getX(), b.getY(), b.getZ()));
+    }
+
+    /** Minerais spéciaux posés depuis un bloc donné par /sd give : ils se minent comme ceux du plan (jusqu'au rechargement). */
+    private static final Set<String> given = new HashSet<>();
+
+    private static String givenKey(Block b) {
+        return b.getWorld().getUID() + ":" + b.getX() + ":" + b.getY() + ":" + b.getZ();
+    }
+
+    static void markGiven(Block b) {
+        given.add(givenKey(b));
     }
 
     // ── Fichier des emplacements ─────────────────────────────────────────────

@@ -18,7 +18,7 @@ Les défenseurs, eux, gagnent ou perdent ensemble.
 
 ## Mourir
 
-- **Défenseur** : écran noir pendant l'attente, sans voir la partie ni parler dans le chat écrit. Il revient toujours au même endroit, avec **X secondes de Force 5 et de Résistance 5**, même s'il attaque. Un feu d'artifice y détruit les blocs et les liquides que des joueurs ont posés autour.
+- **Défenseur** : écran noir pendant l'attente, sans voir la partie ni parler dans le chat écrit. Il revient toujours au même endroit, avec **X secondes de Force 1 et de Résistance 2**, même s'il attaque. Un feu d'artifice y détruit les blocs et les liquides que des joueurs ont posés autour.
 - **Dernière vie** : le joueur devient spectateur. Dans le chat écrit, seuls les spectateurs et les éliminés lisent ses messages.
 - **Mort indirecte** : poussé dans le vide, la mort compte pour le dernier adversaire qui vous a touché dans les 10 secondes.
 - **Déconnexion** : X minutes pour revenir, sinon éliminé (son stuff ne tombe pas). Même délai pour qui part pendant le lancement.

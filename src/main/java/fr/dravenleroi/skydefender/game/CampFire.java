@@ -23,7 +23,6 @@ import org.bukkit.scheduler.BukkitTask;
 
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -37,24 +36,6 @@ public class CampFire {
 
     /** Feux de camp posés par les joueurs pendant la partie : seuls ceux-là disparaissent après usage. */
     private static final Set<Block> placed = new HashSet<>();
-
-    /** Rayon autour du centre de la carte où l'on cherche un sol pour descendre. */
-    private static final int DESCENT_RADIUS = 8;
-
-    /** Zone de descente autour de la cheminée. */
-    private static final double BASE_RADIUS = 2, BASE_HEIGHT = 1.5;
-
-    /** True si le joueur (vivant) se tient sur le point de l'île qui permet de descendre au sol. */
-    public static boolean isOnBase(Player p) {
-        if (p.getGameMode() == GameMode.SPECTATOR || p.isDead()) return false;
-
-        Location base = SkyDefender.map().floo();
-        if (!p.getWorld().equals(base.getWorld())) return false;
-
-        Location loc = p.getLocation();
-        double dx = loc.getX() - base.getX(), dz = loc.getZ() - base.getZ();
-        return dx * dx + dz * dz <= BASE_RADIUS * BASE_RADIUS && Math.abs(loc.getY() - base.getY()) <= BASE_HEIGHT;
-    }
 
     /** Annule sans rien dire la téléportation en cours de ce joueur. */
     public static void cancel(Player p) {
@@ -73,12 +54,6 @@ public class CampFire {
         placed.clear();
     }
 
-
-    public enum Zone
-    {
-        BASE,
-        WORLD
-    }
 
     private static boolean isCampfire(Block b) {
         return b.getType() == Material.CAMPFIRE || b.getType() == Material.SOUL_CAMPFIRE;
@@ -108,18 +83,18 @@ public class CampFire {
     }
 
     /**
-     * À chaque tick : un défenseur sur la cheminée de l'île, ou sur un feu de camp allumé au sol, commence ses 5 secondes.
+     * À chaque tick : un défenseur sur un feu de camp allumé au sol commence ses 5 secondes pour remonter sur l'île
+     * (pour descendre, la cheminée de l'île marche comme les autres : poudre de Cheminette, {@link FlooNetwork}).
      * Le décompte ne dépend pas de la brûlure : la Résistance au feu ou des Semelles givrantes l'empêcheraient de partir.
      */
     public static void check(Player p)
     {
         if (p.getGameMode() == GameMode.SPECTATOR || p.isDead() || campfireTasks.containsKey(p.getUniqueId())) return;
 
-        if (isOnBase(p)) startCountdown(p, Zone.BASE);
-        else if (under(p) != null) startCountdown(p, Zone.WORLD);
+        if (under(p) != null) startCountdown(p);
     }
 
-    private static void startCountdown(Player p, Zone zone)
+    private static void startCountdown(Player p)
     {
         UUID uuid = p.getUniqueId();
 
@@ -137,8 +112,8 @@ public class CampFire {
                     return;
                 }
 
-                Block fire = zone == Zone.WORLD ? under(p) : null;
-                if (zone == Zone.WORLD ? fire == null : !isOnBase(p))
+                Block fire = under(p);
+                if (fire == null)
                 {
                     stepOff(p);
                     return;
@@ -166,8 +141,7 @@ public class CampFire {
 
                 if (tick >= totalTicks) {
                     stop(uuid);
-                    if (zone == Zone.WORLD) up(p, fire);
-                    else down(p);
+                    up(p, fire);
                 }
             }
         }.runTaskTimer(SkyDefender.inst, 0, 1);
@@ -201,40 +175,6 @@ public class CampFire {
         if (placed.remove(fire)) fire.setType(Material.AIR);
     }
 
-    private static void down(Player p) {
-        Location l = descent();
-        if (l == null) {
-            // Aucun sol sous le centre (eau, lave, vide) : on ne téléporte pas n'importe où
-            SpellHud.flash(p, Component.text("Impossible de descendre ici").color(TextColor.color(255, 80, 80)));
-            return;
-        }
-        l.setYaw(p.getYaw());
-        l.setPitch(p.getPitch());
-        travel(p, l);
-    }
-
-    /**
-     * Point d'arrivée au sol, sous le centre de l'île. Parmi les colonnes qui l'entourent, on garde celles dont le sol
-     * est à la hauteur la plus courante : une tour montée ou un trou creusé là ne servent à rien. Puis la plus proche
-     * du centre. Null si aucune ne convient.
-     */
-    private static Location descent() {
-        Location c = SkyDefender.map().center();
-        List<Location> spots = new ArrayList<>();
-        for (int x = -DESCENT_RADIUS; x <= DESCENT_RADIUS; x++)
-            for (int z = -DESCENT_RADIUS; z <= DESCENT_RADIUS; z++) {
-                if (x * x + z * z > DESCENT_RADIUS * DESCENT_RADIUS) continue;
-                Location l = Borders.ground(c.clone().add(x, 0, z));
-                if (l != null) spots.add(l);
-            }
-        if (spots.isEmpty()) return null;
-
-        spots.sort(Comparator.comparingDouble(Location::getY));
-        double usual = spots.get(spots.size() / 2).getY();
-        return spots.stream().filter(l -> Math.abs(l.getY() - usual) <= 1)
-                .min(Comparator.comparingDouble(l -> Math.hypot(l.getX() - c.getX(), l.getZ() - c.getZ()))).orElse(null);
-    }
-
     private static void travel(Player p, Location to) {
         Location from = p.getLocation();
         p.teleport(to);
@@ -245,7 +185,7 @@ public class CampFire {
         playFlooEffect(to);
     }
 
-    private static void playFlooEffect(Location loc) {
+    static void playFlooEffect(Location loc) {
         World w = loc.getWorld();
 
         w.spawnParticle(

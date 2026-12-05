@@ -758,7 +758,28 @@ def greniers(e):
     return out
 
 
-LOTS = {"greniers": greniers}
+def cheminettes(e):
+    """
+    Cheminees 3D du reseau de poudre de Cheminette (plugin : FlooNetwork) dans des structures qui n'en avaient pas.
+    Chaque structure est d'abord meublee comme d'habitude (pour ne rien poser sur un meuble existant), puis seule la
+    cheminee est gardee dans le lot. Il faut un sol libre devant l'atre : on y arrive.
+    """
+    places = [(cabane_de_hagrid, "Cheminette : cabane de Hagrid", (1, 1, -4, "south")),          # niche du mur nord
+              (cabane_hurlante, "Cheminette : Cabane hurlante", (1, 1, -3, "south")),            # salon, mur nord
+              (gare, "Cheminette : gare", (7, 1, -4, "west")),                                    # hall, mur est
+              (cimetiere, "Cheminette : chapelle", (9, 1, -6, "north")),                          # chapelle, mur sud
+              (chambre_des_secrets, "Cheminette : pavillon de la Chambre", (7, 1, 0, "west"))]   # cote est, face a l'escalier (le chemin arrive au nord)
+    out = []
+    for fn, titre, (x, y, z, face) in places:
+        base = fn(e)
+        a = Amenagement(e, base.site, titre)
+        a.plein, a.pris, a.modif = dict(base.plein), dict(base.pris), dict(base.modif)
+        a.pose("cheminee", x, y, z, face)
+        out.append(a)
+    return out
+
+
+LOTS = {"greniers": greniers, "cheminettes": cheminettes}
 
 
 def tout(e):

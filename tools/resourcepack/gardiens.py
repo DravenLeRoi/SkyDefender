@@ -138,6 +138,11 @@ def build(pack: Path, previews: Path | None = None, reset: bool = False) -> list
     import gardiens_formes as gf
     ids, renders = [], {}
     creatures = {}
+    # Les yeux lumineux des araignées se dessinent même sur une araignée invisible : ils dépasseraient du modèle 3D.
+    # Texture vide (toutes les araignées du jeu perdent la lueur de leurs yeux, ceux de leur texture de base restent).
+    eyes = pack / "assets" / "minecraft" / "textures" / "entity" / "spider" / "spider_eyes.png"
+    eyes.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGBA", (64, 32), (0, 0, 0, 0)).save(eyes)
     for cid, shape in gf.CREATURES.items():
         bb = bb_file(cid)
         if reset or not bb.exists():

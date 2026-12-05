@@ -41,7 +41,9 @@ public class Stats {
     public long lastHitAt = 0;
     /** Fin de la protection d'un joueur qui vient de revenir (ms), levée dès qu'il attaque ; 0 si aucune */
     public long protectedUntil = 0;
-    /** Fin de la Force 5 et de la Résistance 5 d'un défenseur qui vient de revenir (ms) : elles durent même s'il attaque */
+    /** Lieu de la dernière mort en partie (null si aucune) : /sd revive y ramène le joueur */
+    public org.bukkit.Location deathPlace;
+    /** Fin de la Force 1 et de la Résistance 2 d'un défenseur qui vient de revenir (ms) : elles durent même s'il attaque */
     public long returnUntil = 0;
 
     // ── Compteurs de l'écran de fin ─────────────────────────────────────────

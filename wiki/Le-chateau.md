@@ -13,7 +13,7 @@ Aucun ascenseur et aucun balai : il faut construire jusqu'à l'île. Les sorts d
 
 ## Descendre et remonter, pour les défenseurs
 
-- **Descendre** : rester 5 secondes dans la cheminée aux flammes vertes, devant le château.
+- **Descendre** : clic droit sur la cheminée aux flammes vertes, devant le château, avec une poudre de Cheminette, puis choisissez la cheminée d'arrivée. Sans poudre, pas de descente par la cheminée.
 - **Remonter** : rester 5 secondes sur un feu de camp, au sol. Celui que vous avez posé disparaît après usage. Un feu de camp posé sur l'île ne téléporte pas.
 
 Être frappé n'interrompt pas l'attente. À l'arrivée sur l'île, ce que des joueurs ont posé autour est détruit.

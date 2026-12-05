@@ -1,4 +1,10 @@
-Tout le monde reçoit une baguette et commence à **0 niveau**. Les sorts s'apprennent avec des **niveaux d'expérience**, dans le Livre des sorts. Les deux camps ont les mêmes.
+Tout le monde commence à **0 niveau** et **sans baguette** : il faut la fabriquer. Les sorts s'apprennent avec des **niveaux d'expérience**, dans le Livre des sorts. Les deux camps ont les mêmes.
+
+## Fabriquer la baguette
+
+**1 diamant et 2 bâtons**, en diagonale sur l'établi (le diamant en haut à droite). La recette est aussi dans `/sd craft`.
+
+Personne n'en reçoit au départ de la partie. Si l'organisateur vous ramène après une élimination, il n'en donne pas non plus : il faut en fabriquer une autre.
 
 ## Utiliser la baguette
 
@@ -8,7 +14,7 @@ Tout le monde reçoit une baguette et commence à **0 niveau**. Les sorts s'appr
 | **Accroupi + molette** | Change de sort |
 | **Jeter** (Q par défaut) | Ouvre la roue des sorts et le Livre des sorts |
 
-La baguette porte **4 sorts** à la fois. Lancer un sort ne coûte rien : il faut seulement attendre sa recharge. Chaque sort s'apprend pour X niveaux et se recharge en X secondes ; l'hôte règle les deux, et peut interdire des sorts. Les sorts appris restent acquis après une mort. Baguette perdue : 1 diamant et 2 bâtons, en diagonale sur l'établi.
+La baguette porte **4 sorts** à la fois. Lancer un sort ne coûte rien : il faut seulement attendre sa recharge. Chaque sort s'apprend pour X niveaux et se recharge en X secondes ; l'hôte règle les deux, et peut interdire des sorts. Les sorts appris restent acquis après une mort, même sans baguette.
 
 ## Les 20 sorts
 

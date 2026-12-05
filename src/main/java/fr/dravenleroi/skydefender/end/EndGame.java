@@ -9,13 +9,10 @@ import fr.dravenleroi.skydefender.Music;
 import fr.dravenleroi.skydefender.Safe;
 import fr.dravenleroi.skydefender.SkyDefender;
 import fr.dravenleroi.skydefender.TeamIds;
-import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.sound.SoundStop;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.title.Title;
@@ -36,24 +33,22 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Fin de partie, en trois temps :
+ * Fin de partie, en deux temps :
  * <ol>
  *   <li>annonce (8 s) : bandeau VICTOIRE / DÉFAITE en titre, jingle, feux d'artifice aux couleurs du
  *       camp gagnant, caméra qui tourne autour du drapeau (spectateurs attachés à une ItemDisplay) ;</li>
- *   <li>tableau des scores (EndBoard) ouvert à tout le monde, titres honorifiques annoncés dans le chat ;</li>
- *   <li>après {@link #BOARD_SECONDS} s (barre de boss + horloge), tout le monde passe spectateur sur la carte
- *       laissée telle quelle : pas de retour au lobby ni de remise à neuf.</li>
+ *   <li>tableau des scores (EndBoard) ouvert à tout le monde, titres honorifiques annoncés dans le chat.</li>
  * </ol>
+ * La partie s'arrête là : le tableau reste disponible jusqu'au redémarrage du plugin (qui recrée la carte depuis
+ * le modèle), sans compte à rebours, passage en spectateur ni retour au lobby.
  */
 public class EndGame {
 
     private static final int ANNOUNCE_TICKS = 160;
-    private static final int BOARD_SECONDS = 30;
     private static final double CAMERA_RADIUS = 16, CAMERA_HEIGHT = 9;
     private static final Key FONT_DEFAULT = Key.key("minecraft", "default");
 
     private static ItemDisplay camera;
-    private static BossBar bossBar;
 
     /** Un attaquant a pris le drapeau : il gagne seul, les autres attaquants perdent. */
     public static void winner(Player p) {
@@ -76,7 +71,7 @@ public class EndGame {
 
         game.finish();     // ENDING : tâches de partie coupées, tout le monde spectateur, inventaires vidés
 
-        EndBoard board = EndBoard.start(win, solo == null ? null : solo.getUniqueId(), stats, honors, BOARD_SECONDS);
+        EndBoard board = EndBoard.start(win, solo == null ? null : solo.getUniqueId(), stats, honors);
         Safe.each("annonce de fin",
                 () -> announce(win, solo),
                 () -> startCamera(focus),
@@ -208,32 +203,6 @@ public class EndGame {
         removeCamera();
         for (Player p : Bukkit.getOnlinePlayers())
             Safe.run("tableau des scores, un joueur", () -> prepare(p, board));
-
-        bossBar = BossBar.bossBar(bossText(BOARD_SECONDS), 1f, BossBar.Color.YELLOW, BossBar.Overlay.NOTCHED_10);
-        for (Player p : Bukkit.getOnlinePlayers()) p.showBossBar(bossBar);
-
-        SkyDefender.game().track(new BukkitRunnable() {
-            int left = BOARD_SECONDS;
-
-            @Override
-            public void run() {
-                left--;
-                if (left <= 0) {
-                    cancel();
-                    freeze();
-                    return;
-                }
-                if (bossBar != null) {
-                    bossBar.name(bossText(left));
-                    bossBar.progress(Math.max(0f, left / (float) BOARD_SECONDS));
-                    for (Player p : Bukkit.getOnlinePlayers()) p.showBossBar(bossBar);
-                }
-                board.tick(left);
-                if (left <= 3)
-                    for (Player p : Bukkit.getOnlinePlayers())
-                        p.playSound(Sound.sound(Key.key("skydefender", "game.countdown_final"), Sound.Source.MASTER, 0.8f, 1f), Sound.Emitter.self());
-            }
-        }.runTaskTimer(SkyDefender.inst, 20L, 20L));
     }
 
     /** Met le joueur en état « écran de fin » (aventure en vol, invulnérable) et lui ouvre le tableau. */
@@ -245,11 +214,8 @@ public class EndGame {
         p.setInvulnerable(true);
         p.setFireTicks(0);
         board.open(p);
-    }
-
-    private static Component bossText(int seconds) {
-        return Component.text("Fin du tableau des scores dans ", NamedTextColor.WHITE)
-                .append(Component.text(seconds + " s", TextColor.color(255, 215, 90)).decorate(TextDecoration.BOLD));
+        Msg.send(p, Msg.Tag.INFO, "Colonnes du tableau : épée = éliminations, crâne = morts, cœur = dégâts infligés "
+                + "(en cœurs). Survolez-les pour le détail ; clic droit pour rouvrir le tableau.");
     }
 
     /** Vrai pendant l'annonce (caméra active). */
@@ -257,7 +223,7 @@ public class EndGame {
         return camera != null;
     }
 
-    // ── 3. Nettoyage (fin du tableau, arrêt du plugin) ───────────────────────
+    // ── Nettoyage (nouvelle partie, arrêt du plugin) ───────────────────────
 
     private static void removeCamera() {
         if (camera != null) {
@@ -268,27 +234,8 @@ public class EndGame {
         }
     }
 
-    /**
-     * Fin du tableau des scores : la carte reste telle que la partie l'a laissée et tout le monde passe
-     * spectateur. On reste dans l'état ENDING (pas de retour au lobby) jusqu'au redémarrage du plugin, qui
-     * recrée la carte depuis le modèle.
-     */
-    private static void freeze() {
-        cleanup();
-        for (Player p : Bukkit.getOnlinePlayers()) {
-            p.closeInventory();
-            p.getInventory().clear();
-            p.setGameMode(GameMode.SPECTATOR);
-        }
-        Msg.broadcast(Msg.Tag.GAME, Msg.muted("La partie est terminée : vous êtes spectateurs."));
-    }
-
     public static void cleanup() {
         removeCamera();
-        if (bossBar != null) {
-            for (Player p : Bukkit.getOnlinePlayers()) p.hideBossBar(bossBar);
-            bossBar = null;
-        }
         boolean wasEnding = EndBoard.current() != null;
         EndBoard.stop();
         if (wasEnding)

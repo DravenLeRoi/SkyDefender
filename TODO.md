@@ -2,17 +2,17 @@
 
 ## Avant la mise en production
 
-**Version 1.9.8 (3 décembre 2026)** : presque finie, avec les garde-fous de test encore coupés. À réactiver pour la vraie version : `playtest: false` (minimum d'attaquants, maximum de défenseurs, victoire des défenseurs, fin quand il n'y a plus d'attaquant) et `ores.required-to-launch: true` (pas de départ sans minerais générés), dans `src/main/resources/config.yml` et dans le `config.yml` du serveur.
+**Version 1.9.9 (5 décembre 2026)** : garde-fous remis dans `src/main/resources/config.yml` (`playtest: false`, `ores.required-to-launch: true`, au moins un attaquant et un défenseur pour lancer). Reste à les écrire dans le `config.yml` du serveur, qui garde ses anciennes valeurs.
 
 Le `config.yml` du serveur ne se modifie que **serveur arrêté** : il n'est pas relu en route, et le menu Paramètres réécrit tout le fichier.
 
-- [ ] **Mode playtest** : repasser `playtest` à `false` dans `src/main/resources/config.yml` et dans `plugins/SkyDefender/config.yml` du serveur (limites d'équipes et victoire des défenseurs désactivées le 2026-11-30, à sa demande).
+- [ ] **Mode playtest** : fait dans `src/main/resources/config.yml` (1.9.9) ; reste à repasser `playtest` à `false` dans `plugins/SkyDefender/config.yml` du serveur (limites d'équipes et victoire des défenseurs désactivées le 2026-11-30, à sa demande).
 
 - [x] **Remise à neuf de la carte** : réactivée le 2026-11-29 (`template.reset-on-load: true`, nouveau nom de `reset-on-start` pour que l'ancien `false` du serveur ne compte plus).
 
 - [ ] **Modèle de la carte** : vérifier que `plugins/SkyDefender/map` du serveur (réécrit par le mode édition le 2026-11-29 à 17h48) ne contient pas de dégâts de parties de test ; `map_backups` garde les trois versions précédentes.
 
-- [ ] **Minerais obligatoires au lancement** : passer `ores.required-to-launch` à `true` dans `src/main/resources/config.yml` (et dans `plugins/SkyDefender/config.yml` du serveur). La partie ne pourra plus démarrer tant que les minerais n'ont pas été générés (Paramètres → Récolte → Minerais → Générer). Désactivé pendant le développement.
+- [ ] **Minerais obligatoires au lancement** : fait dans `src/main/resources/config.yml` (1.9.9) ; reste à passer `ores.required-to-launch` à `true` dans `plugins/SkyDefender/config.yml` du serveur. La partie ne pourra plus démarrer tant que les minerais n'ont pas été générés (Paramètres → Récolte → Minerais → Générer). Désactivé pendant le développement.
 
 - [ ] **Réglages d'event** dans Paramètres : PvP 40, bordure à 60 min, rayon de départ 500 (203 au moins pour l'autel, 200 pour les départs au sol), rayon final 100 à 130, vitesse ~0,5, deathmatch 90, minerais ×3 ou ×4 (le serveur est resté à ×2) puis Générer.
 
@@ -20,7 +20,7 @@ Le `config.yml` du serveur ne se modifie que **serveur arrêté** : il n'est pas
 
 - [ ] **Kit de départ** enregistré (nourriture et outils), `spawn-protection=0` dans `server.properties`.
 
-- [ ] **Protection à la réapparition** : c'est maintenant la durée de Force 5 et Résistance 5 (`def.respawn-power`, 5 s) ; `respawn-protection` ne sert plus qu'au revenant du cimetière.
+- [ ] **Protection à la réapparition** : c'est maintenant la durée de Force 1 et Résistance 2 (`def.respawn-power`, 5 s) ; `respawn-protection` ne sert plus qu'au revenant du cimetière.
 
 - [ ] **Commit final** : `git ls-files src/main/java` en minuscules, sans `src/main.rar`. Le dépôt est public : rien n'y est poussé avant l'annonce du cimetière. L'adresse du serveur est sortie des fichiers (`tools/deploy_serveur.env`, ignoré par git). À décider à ce moment-là : les aperçus et images régénérables (`maps/skydefender/apercus`, `sortie/carte` et `sortie/serre`, `resourcepack/apercus` sauf `durees_musiques.json` : une trentaine de Mo), les restes de PartyGames (`tools/resourcepack/reference_partygames`, `tools/pilotage/carte.sh` et `lancer.sh`, la fin de `maps/MAPS_partygames.md`), `.gradle/` encore suivi (`git rm -r --cached .gradle`), et la version exacte de Paper (`26.1.2.build.+` prend la dernière à chaque compilation).
 
@@ -51,7 +51,7 @@ Corrigés dans le code, compilés, déployés en ligne le 2026-11-29 à 15h44, p
 
 - [ ] Drapeau bas en deathmatch : le poser vers y = 141, passer en deathmatch, le prendre avec un attaquant : il ne perd pas de vie pendant les 5 s et gagne. S'il est frappé, la prise s'arrête et les dégâts reprennent.
 - [ ] Pierre philosophale, attaquant (PvP actif) : mourir avec la pierre, même sur l'île, se déconnecter pendant les 4 s, revenir : on est en survie, à un endroit au hasard de la carte, dans la bordure et jamais sur l'île, avec la moitié de la vie.
-- [ ] Pierre philosophale, défenseur : retour immédiat à son point de l'île, sans écran noir, avec la moitié de la vie et les 5 s de Force 5 et Résistance 5.
+- [ ] Pierre philosophale, défenseur : retour immédiat à son point de l'île, sans écran noir, avec la moitié de la vie et les 5 s de Force 1 et Résistance 2.
 - [ ] Même essai avec une absence plus longue que `disconnect-grace` : on reste éliminé. Et un défenseur parti pendant son décompte normal réapparaît toujours sur l'île.
 - [ ] Drapeau entouré de lave, feu, magma ou cactus : le preneur est blessé mais la prise continue ; coup, flèche et Avada Kedavra (même dans la lave) l'interrompent.
 - [ ] Poser le drapeau à y = 257 : accepté ; à y = 258 : refusé avec un message.

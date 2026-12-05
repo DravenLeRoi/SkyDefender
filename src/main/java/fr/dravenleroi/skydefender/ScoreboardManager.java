@@ -23,9 +23,26 @@ public class ScoreboardManager {
     Player p;
     Scoreboard sb;
     Objective sidebar;
-    public static final Component version = Component.text("     V1.9.8  ").color(TextColor.color(58, 0, 0)).decorate(TextDecoration.BOLD);
+    public static final Component version = Component.text("     V1.9.9  ").color(TextColor.color(58, 0, 0)).decorate(TextDecoration.BOLD);
 
     /** Repart d'un scoreboard vierge (seulement par GameManager.reset, plus appelée). */
+    /**
+     * /sd sidebar : la sidebar est retirée de l'écran ou remise, sans toucher au tableau des scores (badges des pseudos,
+     * vie sous le nom). Renvoie vrai si elle est affichée.
+     */
+    public static boolean applyVisibility(Player p)
+    {
+        Objective o = p.getScoreboard().getObjective("sidebar");
+        boolean shown = !HudPrefs.SIDEBAR.hidden(p);
+        if(o != null)
+        {
+            DisplaySlot slot = shown ? DisplaySlot.SIDEBAR : null;
+            if(o.getDisplaySlot() != slot)
+                o.setDisplaySlot(slot);
+        }
+        return shown;
+    }
+
     public static void reset(Player p)
     {
         p.setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
@@ -86,17 +103,10 @@ public class ScoreboardManager {
 
         p.sendPlayerListFooter(Component.empty()
                 .appendNewline()
-                .append(Component.text("Développé par").color(TextColor.color(76, 194, 186)))
+                .append(Component.text("Organisé par").color(TextColor.color(76, 194, 186)))
                 .append(Component.text(" _Pqin").color(TextColor.color(150, 235, 229)))
-                .appendNewline()
-                .append(Component.text("Construit par").color(TextColor.color(45, 161, 55)))
+                .append(Component.text(" &").color(TextColor.color(76, 194, 186)))
                 .append(Component.text(" FFManchot").color(TextColor.color(141, 252, 151)))
-                .appendNewline()
-                .append(Component.text("Pack de ressources par").color(TextColor.color(140, 82, 191)))
-                .append(Component.text(" Kearraa").color(TextColor.color(210, 156, 255)))
-                .appendNewline()
-                .append(Component.text("Hébergé par").color(TextColor.color(255, 28, 75)))
-                .append(Component.text(" Skyvence").color(TextColor.color(255, 97, 131)))
                 .appendNewline()
         );
 
@@ -205,6 +215,7 @@ public class ScoreboardManager {
     /** Affiche les lignes du constructeur (du haut vers le bas) et efface les lignes en trop. */
     private void show(SidebarBuilder b)
     {
+        if(!applyVisibility(p)) return;
         Component title = b.title();
         if(!title.equals(sidebar.displayName()))
             sidebar.displayName(title);

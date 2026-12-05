@@ -15,8 +15,8 @@ public enum OreKind {
     REDSTONE(Material.REDSTONE_ORE, Material.DEEPSLATE_REDSTONE_ORE, 3, 7),
     LAPIS(Material.LAPIS_ORE, Material.DEEPSLATE_LAPIS_ORE, 2, 6),
     DIAMOND(Material.DIAMOND_ORE, Material.DEEPSLATE_DIAMOND_ORE, 2, 6),
-    /** Pierre de lune : donne des niveaux d'expérience. */
-    MOONSTONE(Material.NETHER_QUARTZ_ORE, Material.CHISELED_NETHER_BRICKS, 1, 3),
+    /** Poudre de Cheminette : des fragments, pour de l'expérience ou la poudre du réseau de cheminées. */
+    FLOO(Material.NETHER_QUARTZ_ORE, Material.CHISELED_NETHER_BRICKS, 1, 3),
     /** Cristal de Patronus : 8 cristaux font un Souvenir heureux. */
     PATRONUS(Material.NETHER_GOLD_ORE, Material.CRACKED_NETHER_BRICKS, 1, 3),
     /** Éclat de pierre philosophale : 3 éclats font la Pierre philosophale. */
@@ -33,13 +33,13 @@ public enum OreKind {
     }
 
     boolean special() {
-        return this == MOONSTONE || this == PATRONUS || this == PHILOSOPHER;
+        return this == FLOO || this == PATRONUS || this == PHILOSOPHER;
     }
 
     /** Minerai spécial porté par ce bloc (les blocs du Nether retexturés), ou null. */
     static OreKind specialOf(Material m) {
         return switch (m) {
-            case NETHER_QUARTZ_ORE, CHISELED_NETHER_BRICKS -> MOONSTONE;
+            case NETHER_QUARTZ_ORE, CHISELED_NETHER_BRICKS -> FLOO;
             case NETHER_GOLD_ORE, CRACKED_NETHER_BRICKS -> PATRONUS;
             case ANCIENT_DEBRIS, RED_NETHER_BRICKS -> PHILOSOPHER;
             default -> null;
@@ -79,7 +79,7 @@ public enum OreKind {
             case REDSTONE -> new double[]{0.0281, 0.1116, 0.3406};
             case LAPIS -> new double[]{0.0855, 0.1244, 0.0600};
             case DIAMOND -> new double[]{0.0048, 0.1317, 0.2072};
-            case MOONSTONE, PATRONUS, PHILOSOPHER -> new double[]{0, 0, 0};
+            case FLOO, PATRONUS, PHILOSOPHER -> new double[]{0, 0, 0};
         };
         return s[layer];
     }

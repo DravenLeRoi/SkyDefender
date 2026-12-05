@@ -84,7 +84,7 @@
 - Les sorts, leurs coûts et leurs recharges sont **identiques** pour les deux camps.
 - **Départ des attaquants** : en event (carte entière), **au sol**, sur des points répartis près du bord du disque (70 points prévus, à environ 480 blocs du centre). Avec une bordure de départ sous 200 blocs, ils partiraient du ciel, ou du sol sous l'île si ce point du ciel est dans le bouclier.
 - **Spectateurs** : toute personne sans équipe, éliminée, ou arrivée en cours de partie. Une boussole dans l'inventaire permet de rejoindre un joueur, le drapeau ou l'île.
-- **Hôte** : un opérateur du serveur, qui règle et lance la partie par le menu. Aucune commande de jeu n'est déclarée.
+- **Hôte** : un opérateur du serveur, qui règle et lance la partie par le menu. Commande `/skydefender` (alias `/sd`, sans plugin.yml : posée et retirée par le plugin, voir `command/SkyDefenderCommand.java`) : `info` (panneau du joueur, aussi ouvert par le livre des règles : crafts, carte affichée ou non et sa taille ×0,5 / ×0,75 / ×1 / ×1,25 / ×1,5, tableau de droite, détail des meubles 3D, wiki ; voir `command/InfoMenu.java`, fonds dessinés par le pack comme les menus du lobby : menus `info`, `crafts` et `recipe` de `tools/resourcepack/lobby_menu.py`), `craft`, `sidebar` et `map` (raccourcis, choix gardé sur le joueur) pour tous ; `give`, `revive` (là où le joueur est mort, Résistance 2 et Résistance au feu 15 s), `addlife`, `pvp`, `bordure`, `deathmatch` (qui active aussi le PvP s'il ne l'est pas) pour les opérateurs. La Carte du Maraudeur s'affiche aussi au lobby.
 
 ---
 
@@ -141,13 +141,14 @@ Minutages **d'event, en général [ÉQUIPE]**. Les délais relatifs (annonces, f
 ### 4.3 Accès au ciel
 
 - **Attaquants** : aucun ascenseur, balai ni portail prévu. Il faut monter en construisant, en s'aidant éventuellement des sorts de déplacement.
-- **Défenseurs, descendre** : rester **5 s** dans la cheminée aux flammes vertes, devant le château. Arrivée au sol, sous le centre.
+- **Défenseurs, descendre** : la cheminée aux flammes vertes, devant le château, marche comme celles du réseau : clic droit avec une **poudre de Cheminette**, menu, arrivée dans la cheminée choisie. Plus de descente gratuite.
 - **Défenseurs, remonter** : rester **5 s** sur un **feu de camp** allumé, partout **sauf sur l'île**. Celui qu'un joueur a posé est détruit à l'arrivée (ceux du décor restent), ses dégâts sont annulés. Effet de flammes vertes façon cheminette. Ce que des joueurs ont posé autour du point d'arrivée est détruit.
 - Quitter la zone annule. Aucune recharge, aucun coût, utilisable aussi après le PvP. Être frappé ou contrôlé n'annule pas.
+- **Réseau de cheminées (poudre de Cheminette)** : toute cheminée 3D « cheminette » (vraie cheminée de pierre adossée à un mur, flammes vertes et texte flottant, incassable, cases pleines) posée sous l'île en fait partie, plus celle de l'île (une poudre, pas de menu : cheminée du sol au hasard), nommée d'après la structure la plus proche. Clic droit avec une poudre : flammes vertes 8 s, menu des destinations, 3 s de tourbillon devant l'âtre, puis le voyage. Pendant les 8 s, n'importe qui suit sans poudre. **1 fois sur 10** (`floo.wrong-percent`), arrivée ailleurs. **L'île** : interdite aux attaquants avant le PvP (jamais par erreur non plus) ; après, **2 poudres** pour un attaquant qui la choisit, 1 s'il y tombe par erreur ; arrivée devant la cheminée de l'île ; les défenseurs sont prévenus **3 s avant**. Pas de départ dans les 5 s après un coup ; un coup, un contrôle ou s'éloigner pendant le tourbillon annule (poudre perdue). Seau d'eau : cheminée éteinte 2 min. Fermé en deathmatch, cheminée dans le brouillard hors service.
 
 ### 4.4 Mort et réapparition
 
-- **Défenseur avec des vies** : écran noir, sablier et décompte de **15 s** ; ni vue, ni chat. Puis retour à la Grande Salle, toujours au même point, avec **5 s de Force 5 et de Résistance 5** [ÉQUIPE], même s'il attaque. Un **feu d'artifice** y détruit les blocs et les liquides posés par des joueurs, à 3 blocs autour.
+- **Défenseur avec des vies** : écran noir, sablier et décompte de **15 s** ; ni vue, ni chat. Puis retour à la Grande Salle, toujours au même point, avec **5 s de Force 1 et de Résistance 2** [ÉQUIPE], même s'il attaque. Un **feu d'artifice** y détruit les blocs et les liquides posés par des joueurs, à 3 blocs autour.
 - **Éliminé** : spectateur. Il garde une discussion réservée aux spectateurs et ne peut pas renseigner les vivants par le chat du jeu. Les messages privés (`/msg`, `/tell`, `/w`, `/me`) sont coupés pour tous pendant la partie.
 - **Kill indirect** : le dernier adversaire à vous avoir touché dans les **10 s** est crédité (chute, vide…).
 - Un éclair sans dégâts frappe le lieu de chaque mort.
@@ -169,7 +170,7 @@ Minutages **d'event, en général [ÉQUIPE]**. Les délais relatifs (annonces, f
 
 | Mécanique | Valeur par défaut |
 |---|---|
-| Kit | Variable selon les parties, possiblement juste de la nourriture et des outils [ÉQUIPE]. Le code y ajoute la baguette (si le kit n'en a pas) et le livre des règles |
+| Kit | Variable selon les parties, possiblement juste de la nourriture et des outils [ÉQUIPE]. Le code en retire toute baguette (elle se fabrique) et y ajoute le livre des règles |
 | Arbres | Abattus d'un coup, 128 bûches max ; accroupi = un seul bloc |
 | CutClean | Fer et or fondus, viandes cuites ; les zombies donnent un steak cuit |
 | Butin | Diamant, or, redstone, lapis **×2** |
@@ -188,12 +189,12 @@ Minutages **d'event, en général [ÉQUIPE]**. Les délais relatifs (annonces, f
 ### 4.8 Minerais
 
 - Aucun minerai naturel sous la carte : le plugin les **sème au hasard dans toute la roche** (densité de Minecraft normal à ×1), quand l'hôte clique sur « Générer » dans le lobby. Ce n'est **pas automatique**, et une partie peut démarrer sans.
-- Quantité **×1 à ×10** : sans doute **×3 ou ×4** en event, pas encore fixé [ÉQUIPE] (défaut ×1). Les minerais spéciaux sont multipliés d'autant. XP réglable de 0 à 500 %.
+- Quantité **×1 à ×10** : sans doute **×3 ou ×4** en event, pas encore fixé [ÉQUIPE] (défaut ×1). Les minerais spéciaux, eux, restent **toujours à ×1**. XP réglable de 0 à 500 %.
 - L'île a ses propres filons fixes : fer, or, lapis, diamant.
 
 | Minerai spécial | Où | Ce que ça donne |
 |---|---|---|
-| **Pierre de lune** (56 % des spéciaux) | Couches hautes surtout | Clic droit : **+3 niveaux** d'XP |
+| **Fragment de poudre de Cheminette** (56 % des spéciaux) | Couches hautes surtout, plus **176 blocs posés dans la carte de l'île** (38 en surface en 6 veines qui scintillent, 138 sous la surface en 26 veines à creuser ; surface : roche visible de roche visible au bord des chemins, `minerais_ile.csv`, là à chaque partie sans générer, étincelles vertes) | Clic droit : **27 points** d'XP (niveau 0 → 3) ; **2** fragments = une **poudre de Cheminette** |
 | **Cristal de Patronus** (42 %) | Milieu surtout | **8** cristaux = un **Souvenir heureux** |
 | **Éclat de pierre philosophale** (2 %) | Milieu et profond | **3** éclats = une **Pierre philosophale** |
 
@@ -237,7 +238,7 @@ Trois objets **uniques**, cachés à chaque partie dans les coffres de **trois s
 
 ### Fonctionnement de la magie
 
-- Tous partent à **0 niveau** avec une baguette et un seul sort gratuit (Skyvence). On **achète** les sorts avec des niveaux d'XP. Aucun mana : lancer ne coûte que la recharge.
+- Tous partent à **0 niveau**, sans baguette (elle se fabrique), avec un seul sort gratuit (Skyvence). On **achète** les sorts avec des niveaux d'XP. Aucun mana : lancer ne coûte que la recharge.
 - **4 cases** de sorts, modifiables à volonté.
 - **Clic droit** : lancer. **Accroupi + molette** : changer de sort. **Jeter (Q)** : roue 3D des sorts et Livre des sorts.
 - Tout apprendre coûte **124 niveaux**.
@@ -245,7 +246,7 @@ Trois objets **uniques**, cachés à chaque partie dans les coffres de **trois s
 - Avant le PvP, les sorts n'affectent aucun ennemi et ne détruisent pas le décor.
 - Les sorts appris restent acquis après une mort.
 - Désarmer ou stupéfixer quelqu'un n'annule pas ce qu'il a déjà lancé. Un joueur gelé ne peut lancer ni Portus, ni Apparition, ni Switch, ni passer un portail.
-- Baguette perdue : 1 diamant et 2 bâtons, en diagonale.
+- Baguette : 1 diamant et 2 bâtons, en diagonale. Aucune n'est donnée, ni au départ ni après un revive.
 
 ### Les 20 sorts
 
@@ -355,7 +356,7 @@ Trois objets **uniques**, cachés à chaque partie dans les coffres de **trois s
 - **Ne pas filmer la description de « Skyvence » dans le Livre des sorts** : le libellé affiché est une blague obscène, voulue et gardée [ÉQUIPE].
 - **Ne pas filmer le chat ni les annonces** côté attaquant au départ, ni chez aucun joueur après l'élimination d'un attaquant, sans l'accord de l'équipe : une information n'est pas encore publique. Même précaution pour les plans 6 et 7 du §9.
 
-**Crédits affichés en jeu (liste des joueurs)** : développé par _Pqin, construit par FFManchot, pack de ressources par Kearraa, hébergé par Skyvence.
+**Crédits affichés en jeu (liste des joueurs et MOTD)** : organisé par _Pqin & FFManchot.
 
 ---
 
@@ -421,7 +422,7 @@ Trois objets **uniques**, cachés à chaque partie dans les coffres de **trois s
 
 ## 12. État du mode
 
-**Statut affiché : V1.9.8** (version presque finie, garde-fous de test encore coupés : voir `TODO.md`). Le cycle complet (lobby, partie, fin) est codé. Le mode n'est pas présenté comme terminé.
+**Statut affiché : V1.9.9** (presque la 2.0 : garde-fous de lancement remis le 5 décembre 2026). Le cycle complet (lobby, partie, fin) est codé. Le mode n'est pas présenté comme terminé.
 
 ### Codé, mais listé « à vérifier en jeu » (`TODO.md`)
 
@@ -433,8 +434,8 @@ Trois objets **uniques**, cachés à chaque partie dans les coffres de **trois s
 
 ### Désactivé ou réglé pour les tests
 
-- `playtest: true` : aucune limite d'attaquants ni de défenseurs, et les défenseurs ne peuvent pas gagner. À remettre à `false` avant une vraie partie.
-- `ores.required-to-launch: false` : une partie peut démarrer **sans minerais**. À remettre à `true`.
+- `playtest: false` (depuis la 1.9.9) : il faut au moins un attaquant et un défenseur pour lancer, pas plus de défenseurs que `def.max`, et les défenseurs gagnent dès qu'il ne reste aucun attaquant. À `true` (essais) : aucune limite, pas de victoire des défenseurs.
+- `ores.required-to-launch: true` (depuis la 1.9.9) : pas de départ tant que les minerais ne sont pas générés.
 - `template.reset-on-load: true` : la carte est remise à neuf à chaque démarrage ou rechargement du plugin (pas en fin de partie).
 - Par défaut : Pierre philosophale inactive en deathmatch, tirs alliés des défenseurs coupés. Aucun sort désactivé.
 

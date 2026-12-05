@@ -30,7 +30,7 @@ import java.util.Set;
  * Retour d'un défenseur sur l'île, à un point fixe. Un feu d'artifice y détruit ce que les joueurs ont posé, blocs et
  * liquides, à {@value #AROUND} blocs autour et sur {@value #HEIGHT} de haut (les objets tombent au sol, un coffre lâche
  * son contenu) ; le château d'origine, le drapeau et son support ne bougent pas. Après une réapparition ou une Pierre
- * philosophale, il a aussi quelques secondes de Force 5 et de Résistance 5, même s'il attaque. L'arrivée par un feu de
+ * philosophale, il a aussi quelques secondes de Force 1 et de Résistance 2, même s'il attaque. L'arrivée par un feu de
  * camp n'a que le nettoyage.
  */
 public final class DefenderReturn {
@@ -38,8 +38,8 @@ public final class DefenderReturn {
     private DefenderReturn() {}
 
     private static final int AROUND = 3, HEIGHT = 4;
-    /** Niveau 5 des deux effets. */
-    private static final int LEVEL_5 = 4;
+    /** Force 1 et Résistance 2 (niveaux comptés à partir de 0). Jusqu'au 5 décembre 2026 : Force 5 et Résistance 5. */
+    private static final int STRENGTH_LEVEL = 0, RESISTANCE_LEVEL = 1;
     /** Second passage : du sable ou du gravier posé plus haut a pu tomber entre-temps. */
     private static final long SECOND_PASS_TICKS = 20;
     private static final NamespacedKey FIREWORK_KEY = new NamespacedKey("skydefender", "defender_return");
@@ -73,7 +73,7 @@ public final class DefenderReturn {
         return out;
     }
 
-    /** Secondes de Force 5 et de Résistance 5 après un retour (0 = aucune). */
+    /** Secondes de Force 1 et de Résistance 2 après un retour (0 = aucune). */
     public static int seconds() {
         return Math.max(0, SkyDefender.inst.getConfig().getInt("def.respawn-power", 5));
     }
@@ -97,8 +97,8 @@ public final class DefenderReturn {
         firework(at);
         int s = seconds();
         if (s <= 0) return;
-        p.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, s * 20, LEVEL_5, false, true, true));
-        p.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, s * 20, LEVEL_5, false, true, true));
+        p.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, s * 20, STRENGTH_LEVEL, false, true, true));
+        p.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, s * 20, RESISTANCE_LEVEL, false, true, true));
         Stats st = SkyDefender.game().stats().get(p.getUniqueId());
         if (st != null) st.returnUntil = System.currentTimeMillis() + s * 1000L;
     }

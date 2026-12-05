@@ -51,11 +51,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Minerais du plugin : pose au chargement, récolte des minerais spéciaux, Pierre de lune, Souvenir heureux, Patronus. */
+/** Minerais du plugin : pose au chargement, récolte des minerais spéciaux, fragments de Cheminette, Souvenir heureux, Patronus. */
 public class OreListener implements Listener {
 
     private static final NamespacedKey DIG_KEY = new NamespacedKey("skydefender", "philosopher_dig");
-    private static final TextColor MOON = TextColor.color(0xCFE4FF);
+    private static final TextColor FLOO = TextColor.color(0x6BE88A);
 
     /** Facteur d'expérience des minerais (ores.xp-percent). */
     public static double xpFactor() {
@@ -71,6 +71,13 @@ public class OreListener implements Listener {
     @EventHandler
     public void onChunkLoad(ChunkLoadEvent e) {
         OreGenerator.onChunkLoad(e.getChunk());
+    }
+
+    /** Bloc de minerai spécial donné par /sd give : reconnu au minage. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPlaceGiven(org.bukkit.event.block.BlockPlaceEvent e) {
+        if (OreBlock.isGiven(e.getItemInHand()) && OreKind.specialOf(e.getBlockPlaced().getType()) != null)
+            OreGenerator.markGiven(e.getBlockPlaced());
     }
 
     // ── Récolte ──────────────────────────────────────────────────────────────
@@ -93,14 +100,14 @@ public class OreListener implements Listener {
             if (p.getGameMode() == GameMode.SURVIVAL && isPickaxe(p.getInventory().getItemInMainHand())) {
                 ThreadLocalRandom r = ThreadLocalRandom.current();
                 ItemStack drop = switch (special) {
-                    case MOONSTONE -> OreItem.MOONSTONE.create(1 + r.nextInt(2));
+                    case FLOO -> OreItem.FLOO_FRAGMENT.create(1 + r.nextInt(2));
                     case PATRONUS -> OreItem.PATRONUS_CRYSTAL.create(1);
                     default -> OreItem.PHILOSOPHER_SHARD.create(1);
                 };
                 Location l = b.getLocation().add(0.5, 0.5, 0.5);
                 b.getWorld().dropItemNaturally(l, drop);
                 int xp = switch (special) {
-                    case MOONSTONE -> 2 + r.nextInt(3);
+                    case FLOO -> 2 + r.nextInt(3);
                     case PATRONUS -> 3 + r.nextInt(3);
                     default -> 6 + r.nextInt(4);
                 };
@@ -220,17 +227,18 @@ public class OreListener implements Listener {
         if (e.getAction() == Action.RIGHT_CLICK_BLOCK && !p.isSneaking() && e.getClickedBlock() != null
                 && SpellListener.opensOnClick(e.getClickedBlock())) return;
         switch (o) {
-            case MOONSTONE -> {
+            case FLOO_FRAGMENT -> {
                 e.setCancelled(true);
                 if (!SkyDefender.game().isPlaying() || p.getGameMode() != GameMode.SURVIVAL) return;
-                int levels = Math.max(0, SkyDefender.inst.getConfig().getInt("ores.moonstone-levels", 3));
+                // Quantité fixe (27 points = du niveau 0 au niveau 3) : bien moins d'un niveau pour un joueur déjà haut
+                int points = Math.max(0, SkyDefender.inst.getConfig().getInt("ores.floo-xp", 27));
                 consume(p, e.getHand(), it);
-                p.giveExpLevels(levels);
-                p.getWorld().spawnParticle(Particle.END_ROD, p.getLocation().add(0, 1, 0), 20, 0.4, 0.6, 0.4, 0.04);
+                p.giveExp(points);
+                p.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, p.getLocation().add(0, 1, 0), 16, 0.4, 0.6, 0.4, 0.04);
                 GameSounds.play(p, "ores.moonstone", Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.4f);
-                SpellHud.flash(p, Component.text("La Pierre de lune vous donne " + levels
-                        + (levels > 1 ? " niveaux" : " niveau") + ".", MOON));
+                SpellHud.flash(p, Component.text("Le fragment vous donne " + points + " points d'expérience.", FLOO));
             }
+            case FLOO_POWDER -> e.setCancelled(true);   // se jette dans une cheminée : voir FlooNetwork
             case HAPPY_MEMORY -> {
                 e.setCancelled(true);
                 if (Patronus.summon(p)) consume(p, e.getHand(), it);

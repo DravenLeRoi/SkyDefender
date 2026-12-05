@@ -96,8 +96,11 @@ public final class FurnitureListener implements Listener {
 
     /** Vrai si ce meuble peut être cassé par les joueurs : partie en cours, et pas sur l'île. */
     private static boolean breakable(Entity furniture) {
-        return SkyDefender.game().isPlaying() && furniture.getWorld().equals(SkyDefender.map().world())
-                && !SkyDefender.map().isOnIsland(furniture.getLocation());
+        if (!SkyDefender.game().isPlaying() || !furniture.getWorld().equals(SkyDefender.map().world())
+                || SkyDefender.map().isOnIsland(furniture.getLocation())) return false;
+        // Cheminées du réseau de poudre de Cheminette : incassables
+        Furniture.Placed p = Furniture.find(furniture);
+        return p == null || !fr.dravenleroi.skydefender.game.FlooNetwork.TYPES.contains(p.type().id());
     }
 
     private static void shatter(Entity part) {
@@ -327,6 +330,8 @@ public final class FurnitureListener implements Listener {
                 return;
             }
             if (Effect.isControlled(player)) return;   // gelé, désarmé ou stupéfixé : il ne se sert de rien
+            // Cheminée du réseau : poudre de Cheminette, seau d'eau, ou suivre quelqu'un dans les flammes vertes
+            if (!editing && fr.dravenleroi.skydefender.game.FlooNetwork.onHearthClick(player, target)) return;
         }
         if (player.isSneaking()) return;
 

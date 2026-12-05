@@ -17,6 +17,7 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Enemy;
+import org.bukkit.entity.SpawnCategory;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
@@ -86,6 +87,10 @@ public class PveSafety implements Listener {
         luckUsed.clear();
         lastSafe.clear();
         gameStart = System.currentTimeMillis();
+        // Moins de monstres sur la carte : plafond d'apparition naturelle réduit (celui du serveur × pve.mob-amount)
+        double amount = Math.max(0, Math.min(1, cfg().getDouble("pve.mob-amount")));
+        int limit = (int) Math.round(Bukkit.getSpawnLimit(SpawnCategory.MONSTER) * amount);
+        for (World w : Bukkit.getWorlds()) w.setSpawnLimit(SpawnCategory.MONSTER, limit);
     }
 
     // ── Felix Felicis ────────────────────────────────────────────────────────
@@ -227,17 +232,47 @@ public class PveSafety implements Listener {
     /** Creepers et monstres volants ne viennent pas gâcher la préparation (les sorts et commandes restent permis). */
     @EventHandler(ignoreCancelled = true)
     public void onSpawn(CreatureSpawnEvent e) {
-        if (!playing()) return;
         switch (e.getSpawnReason()) {
             case CUSTOM, COMMAND, SPAWNER_EGG -> { return; }
             default -> {}
         }
+        // Les Phantoms (« fantômes ») n'apparaissent jamais d'eux-mêmes, au lobby et sur l'écran de fin non plus
+        if (e.getEntityType() == org.bukkit.entity.EntityType.PHANTOM) {
+            e.setCancelled(true);
+            return;
+        }
+        if (!playing()) return;
         for (String id : cfg().getStringList("pve.blocked-mobs")) {
             if (e.getEntityType().name().equals(id.toUpperCase(Locale.ROOT))) {
                 e.setCancelled(true);
                 return;
             }
         }
+        if (e.getEntity() instanceof Enemy && e.getSpawnReason() != CreatureSpawnEvent.SpawnReason.SPAWNER
+                && underIsland(e.getLocation()))
+            e.setCancelled(true);
+    }
+
+    /**
+     * Zone sûre sous l'île : son ombre y ferait apparaître des monstres en plein jour. Vrai à la surface (pas dans les
+     * grottes profondes) quand l'île, un îlot ou un pont est au-dessus du point ou à quelques blocs de lui.
+     */
+    private static boolean underIsland(Location l) {
+        if (!cfg().getBoolean("pve.safe-under-island.enabled", true)) return false;
+        World w = l.getWorld();
+        if (w == null || !w.equals(SkyDefender.map().world())) return false;
+        int top = (int) SkyDefender.map().islandMinY();
+        if (l.getY() >= top || l.getY() < cfg().getDouble("pve.safe-under-island.min-y", 60)) return false;
+        int m = Math.max(0, cfg().getInt("pve.safe-under-island.margin", 10));
+        Location c = SkyDefender.map().center();
+        double r = SkyDefender.map().islandRadius() + m, dx = l.getX() - c.getX(), dz = l.getZ() - c.getZ();
+        if (dx * dx + dz * dz > r * r) return false;      // ailleurs, un sommet ou un grand arbre n'est pas l'île
+        int x = l.getBlockX(), z = l.getBlockZ();
+        for (int[] d : new int[][]{{0, 0}, {m, 0}, {-m, 0}, {0, m}, {0, -m}, {m, m}, {m, -m}, {-m, m}, {-m, -m}}) {
+            int cx = x + d[0], cz = z + d[1];
+            if (w.isChunkLoaded(cx >> 4, cz >> 4) && w.getHighestBlockYAt(cx, cz) >= top) return true;
+        }
+        return false;
     }
 
     /** Faim ralentie : une partie des baisses de la barre est ignorée (manger n'est pas touché). */

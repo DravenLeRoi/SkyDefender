@@ -11,7 +11,7 @@ Disposition (coordonnées d'écran du coffre, 176 × 222) :
     Case 0 = tête du joueur (objet), cases 5-7 = valeurs écrites par le plugin,
     case 8 = icône du sort favori (objet, quantité = nombre de lancers) ;
   - barre d'action (hotbar du joueur) : 0 = page précédente, 1, 2, 3, 6, 7 = médailles des titres
-    honorifiques, 4 = horloge de la fin du tableau (quantité = secondes restantes), 8 = page suivante.
+    honorifiques, 4 = parchemin qui rouvre le tableau, 8 = page suivante.
 
 Une page = un camp (8 joueurs max, page suivante au-delà). Fond = camp affiché × résultat.
 

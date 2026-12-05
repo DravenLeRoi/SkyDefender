@@ -154,7 +154,7 @@ public final class GameManager {
 
     // ── Cycle de vie ─────────────────────────────────────────────────────────
 
-    /** Playtest (config « playtest ») : équipes sans minimum ni maximum, et les défenseurs ne peuvent pas gagner. */
+    /** Playtest (config « playtest », false en vraie partie) : équipes sans minimum ni maximum, et les défenseurs ne peuvent pas gagner. */
     public static boolean playtest() {
         return SkyDefender.inst.getConfig().getBoolean("playtest");
     }
@@ -173,11 +173,13 @@ public final class GameManager {
             return "Les objets 3D sont en cours de pose : réessayez dans quelques secondes.";
         if (fr.dravenleroi.skydefender.game.ores.OreGenerator.isBusy())
             return "Les minerais sont en cours de génération : attendez la fin de la barre de chargement.";
-        if (plugin.getConfig().getBoolean("ores.required-to-launch", false)
+        if (plugin.getConfig().getBoolean("ores.required-to-launch", true)
                 && !fr.dravenleroi.skydefender.game.ores.OreGenerator.isGenerated())
             return "Générez d'abord les minerais (Paramètres → Récolte → Minerais → Générer).";
         if (!playtest() && TeamIds.ATTAQUANT.getOnlinePlayers().isEmpty())
             return "Il faut au moins un attaquant pour lancer la partie.";
+        if (!playtest() && TeamIds.DEFENSEUR.getOnlinePlayers().isEmpty())
+            return "Il faut au moins un défenseur pour lancer la partie.";
         int defenders = TeamIds.DEFENSEUR.getOnlinePlayers().size(), places = plugin.getConfig().getInt("def.max");
         if (!playtest() && defenders > places)
             return "Trop de défenseurs : " + defenders + " inscrits pour " + places + (places > 1 ? " places." : " place.");
@@ -365,13 +367,10 @@ public final class GameManager {
 
         enchantStarterTools(ps);
 
-        // Tout le monde a sa baguette, même si le kit de départ n'en contient pas
-        boolean hasWand = false;
-        for (ItemStack item : ps.getInventory().getContents())
-            if (CustomItems.is(item, Wand.class)) hasWand = true;
-        if (!hasWand)   // kit qui remplit tout l'inventaire : elle est posée à ses pieds
-            ps.getInventory().addItem(new Wand().get()).values()
-                    .forEach(rest -> ps.getWorld().dropItem(ps.getLocation(), rest));
+        // La baguette se fabrique : personne n'en reçoit, même si le kit de départ enregistré en contient une
+        ItemStack[] kit = ps.getInventory().getContents();
+        for (int i = 0; i < kit.length; i++)
+            if (CustomItems.is(kit[i], Wand.class)) ps.getInventory().setItem(i, null);
         fr.dravenleroi.skydefender.lobby.RulesBook.give(ps);   // livre des règles, dernière case de la hotbar
     }
 
@@ -441,8 +440,8 @@ public final class GameManager {
                     ? "Le bouclier du château arrête les attaquants jusqu'au PvP ; vous le traversez librement."
                     : "Le bouclier du château vous arrête jusqu'au PvP : préparez votre montée en dessous."));
         if (defender)
-            rules.add(Msg.text("Restez ").append(Msg.hl("5 s")).append(Msg.text(" dans la cheminée aux flammes vertes, devant le château, pour aller au sol ; "
-                    + "un feu de camp vous ramène sur l'île.")));
+            rules.add(Msg.text("Pour aller au sol : clic droit sur la cheminée du château avec une ").append(Msg.hl("poudre de Cheminette"))
+                    .append(Msg.text(", puis choisissez où. Un feu de camp au sol ou la poudre vous ramène sur l'île.")));
         if (Deathmatch.enabled())
             rules.add(Msg.text("Deathmatch à la minute ").append(Msg.hl(Deathmatch.minute()))
                     .append(Msg.text(" : plus de vie bonus, drapeau révélé, et il faudra être sur l'île ("
@@ -453,7 +452,8 @@ public final class GameManager {
                     + " % de votre vie maximale de départ.")));
         if (!defender)
             rules.add(Msg.hl("Un seul attaquant gagne").append(Msg.text(" : celui qui prend le drapeau. Vos alliés perdront.")));
-        rules.add(Msg.text("Baguette : ").append(Msg.hl("clic droit")).append(Msg.text(" lance le sort, "))
+        rules.add(Msg.text("Baguette (à fabriquer : ").append(Msg.hl("1 diamant et 2 bâtons"))
+                .append(Msg.text(" en diagonale) : ")).append(Msg.hl("clic droit")).append(Msg.text(" lance le sort, "))
                 .append(Msg.hl("jeter (Q)")).append(Msg.text(" ouvre les sorts et le Livre des sorts.")));
         rules.add(defender
                 ? Msg.text("Chat : entre défenseurs, ").append(Msg.hl("!")).append(Msg.text(" devant le message pour parler à tous."))
@@ -497,7 +497,7 @@ public final class GameManager {
                 ps.getInventory().clear();
                 ps.updateCommands();
             });
-        // la suite (annonce, tableau des scores, puis tout le monde spectateur) est dans end/EndGame
+        // la suite (annonce puis tableau des scores) est dans end/EndGame
     }
 
     // ── Déconnexions en cours de partie ──────────────────────────────────────

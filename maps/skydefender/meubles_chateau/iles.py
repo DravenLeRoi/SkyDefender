@@ -1,5 +1,8 @@
 """Ponts et decors des trois iles (python iles.py) : ecrit build/tmp/salle/furniture_import_iles2.yml.
 
+Depuis le 2026-12-03 apres-midi : l'utilisateur a pose sa tour de l'horloge sur l'ile nord, nord() ne doit plus etre
+applique (il raserait la tour). verdure.py reprend sud() tel quel et remplace est() ; ne plus lancer ce fichier seul.
+
 Nord : rotonde a coupole sur la fontaine (structure centrale), estrade au telescope, statues, arbres, massifs.
 Sud : cabane ronde a toit conique (structure centrale, meublee), enclos a citrouilles, puits, verger, campement.
 Est (serre de l'utilisateur) : arbres, haies, massifs et quelques objets autour de la serre, sans toucher a celle-ci.

@@ -2,6 +2,12 @@
 
 Un défenseur frappe le drapeau pour le prendre en main, puis le repose où il veut sur l'île : entre les couches 140 et 257, à 134 blocs du centre au plus, et jamais au-delà du rayon final du brouillard. Il reste visible à sa place tant qu'il n'est pas reposé. Les attaquants ne peuvent pas y toucher.
 
+**Règle très importante : le drapeau doit toujours rester accessible.** Les défenseurs le posent dans l'enceinte de l'île, à un endroit où l'on peut aller **sans casser ni poser de bloc**.
+
+- **En hauteur** : permis, s'il est possible d'y monter sans poser de bloc.
+- **Dans une cavité** : permis, s'il est possible d'y entrer sans casser de bloc.
+- **Interdit** : un drapeau muré, enterré, enfermé, ou perché là où il faut construire pour l'atteindre.
+
 ## Après le PvP : le prendre
 
 1. Un attaquant frappe le drapeau.

@@ -1,0 +1,25 @@
+# Cheminees du reseau de poudre de Cheminette : modele de la cheminee de l'ile (cheminettes_reseau.py)
+clear:
+  - {from: [-125, 85, -157], to: [-124, 86, -157]}
+  - {from: [-158, 85, -150], to: [-158, 86, -149]}
+  - {from: [-94, 85, -150], to: [-94, 86, -149]}
+  - {from: [-163, 85, -126], to: [-163, 86, -125]}
+  - {from: [-90, 85, -126], to: [-90, 86, -125]}
+  - {from: [-241, 93, 219], to: [-240, 94, 219]}
+  - {from: [-62, 74, 54], to: [-61, 75, 54]}
+  - {from: [-252, 97, -95], to: [-251, 98, -95]}
+  - {from: [-85, 108, -297], to: [-85, 109, -296]}
+  - {from: [-141, 90, 130], to: [-140, 91, 130]}
+  - {from: [19, 74, 85], to: [19, 75, 86]}
+place:
+  - {type: cheminette, pos: [-123.5, 85, -156.5], yaw: 0}   # centree sur une case
+  - {type: cheminette, pos: [-157.5, 85, -149.5], yaw: -90}   # centree sur une case
+  - {type: cheminette, pos: [-93.5, 85, -148.5], yaw: 90}   # centree sur une case
+  - {type: cheminette, pos: [-162.5, 85, -125.5], yaw: -90}   # centree sur une case
+  - {type: cheminette, pos: [-89.5, 85, -124.5], yaw: 90}   # centree sur une case
+  - {type: cheminette, pos: [-240.5, 93, 219.5], yaw: 0}   # centree sur une case
+  - {type: cheminette, pos: [-61.5, 74, 54.5], yaw: 0}   # centree sur une case
+  - {type: cheminette, pos: [-250.5, 97, -94.5], yaw: 0}   # centree sur une case
+  - {type: cheminette, pos: [-88.5, 108, -294.5], yaw: 180}   # deplacee dans la piece
+  - {type: cheminette, pos: [-139.5, 90, 130.5], yaw: 180}   # centree sur une case
+  - {type: cheminette, pos: [19.5, 74, 86.5], yaw: 90}   # centree sur une case

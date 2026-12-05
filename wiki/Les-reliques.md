@@ -2,7 +2,7 @@ Trois objets **uniques** (si l'hôte les active), cachés à chaque partie dans 
 
 ### <img src="images/elder_wand.png" height="60" alt=""> Baguette de Sureau
 
-Les sorts se rechargent X % plus vite et font X % de dégâts en plus.
+Les sorts se rechargent X % plus vite et font X % de dégâts en plus. Elle prend la place de votre baguette. Si vous la perdez, vous retrouvez celle-ci ; si vous n'en aviez pas, il faut en fabriquer une.
 
 ### <img src="images/resurrection_stone.png" height="60" alt=""> Pierre de Résurrection
 

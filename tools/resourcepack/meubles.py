@@ -731,7 +731,66 @@ def cheminee(stone="stone", dark="stone_dark", light="stone_light"):
     return c
 
 
+def green_flame(cx, cz, y, s=1.0, name="feu"):
+    """Flamme verte de la poudre de Cheminette."""
+    return [B((cx - 1.6 * s, y, cz - 1.6 * s), (cx + 1.6 * s, y + 2.4 * s, cz + 1.6 * s), "bone_green_dark", name=name + "_base"),
+            B((cx - 1.2 * s, y + 1.6 * s, cz - 1.2 * s), (cx + 1.2 * s, y + 4.6 * s, cz + 1.2 * s), "emerald_glow", name=name),
+            B((cx - 0.7 * s, y + 3.8 * s, cz - 0.7 * s), (cx + 0.7 * s, y + 6.4 * s, cz + 0.7 * s), "bone_green", name=name + "_coeur"),
+            B((cx - 0.35 * s, y + 6.0 * s, cz - 0.35 * s), (cx + 0.35 * s, y + 7.6 * s, cz + 0.35 * s), "soul_green", name=name + "_pointe")]
+
+
 def cheminette():
+    """
+    Cheminée du réseau de poudre de Cheminette, à poser contre un mur : trois cases de large (x -16..32, la case
+    d'origine est celle du milieu), deux de haut, dos en z = 16. Andésite polie comme celle de l'île (vraie texture du
+    bloc, à la densité du jeu) : jambages à socle, âtre voûté et bûches aux flammes vertes, pare-feu de fer, manteau
+    avec deux pots de fleurs et le pot de poudre de Cheminette, hotte qui rentre dans le mur.
+    """
+    pa = "polished_andesite"
+    c = [  # socle et sole qui avance dans la pièce
+        B((-15, 0, -2.5), (31, 1.4, 4), "stone_dark", name="sole"),
+        B((-16, 0, 2), (-7, 3, 16), "stone_dark", name="socle_g"), B((23, 0, 2), (32, 3, 16), "stone_dark", name="socle_d"),
+        # jambages, chapiteaux
+        B((-15.5, 3, 3), (-7.5, 21, 16), pa, name="jambage_g"), B((23.5, 3, 3), (31.5, 21, 16), pa, name="jambage_d"),
+        B((-16, 21, 2), (-7, 23, 16), "stone_light", name="chapiteau_g"), B((23, 21, 2), (32, 23, 16), "stone_light", name="chapiteau_d"),
+        # linteau voûté au-dessus de l'âtre
+        B((-7.5, 18, 3.5), (23.5, 23, 16), pa, name="linteau"),
+        B((-7.5, 15, 3.5), (-4.5, 18, 16), pa, name="voute_g"), B((20.5, 15, 3.5), (23.5, 18, 16), pa, name="voute_d"),
+        B((-4.5, 16.8, 3.5), (-2, 18, 16), pa, name="voute_g2"), B((18, 16.8, 3.5), (20.5, 18, 16), pa, name="voute_d2"),
+        B((6, 18.6, 3.1), (10, 22.4, 3.5), "emerald_glow", name="clef"),
+        # foyer : contrecœur noirci, parois, braises
+        B((-7.5, 1.4, 14.5), (23.5, 18, 16), "black", name="contrecoeur"),
+        B((-7.5, 1.4, 4), (-6.6, 15, 14.5), "stone_dark", name="paroi_g"), B((22.6, 1.4, 4), (23.5, 15, 14.5), "stone_dark", name="paroi_d"),
+        B((-6.6, 1.4, 4), (22.6, 1.8, 14.5), "dirt", name="cendres"),
+        B((-3, 1.8, 7), (19, 2.3, 13), "bone_green_dark", name="braises"),
+        # chenets, bûches
+        B((-4, 1.8, 5), (-3, 5.5, 13), "iron_dark", name="chenet_g"), B((19, 1.8, 5), (20, 5.5, 13), "iron_dark", name="chenet_d"),
+        B((-3, 2.3, 7), (19, 4.6, 9.4), "oak_dark", name="buche_1"), B((-2, 2.3, 10), (18, 4.4, 12.4), "ebony", name="buche_2"),
+        B((0, 4.5, 8.2), (16, 6.6, 10.6), "oak", name="buche_3"),
+        # pare-feu de fer, bas, devant l'âtre
+        B((-5.5, 1.4, 1.2), (21.5, 2.2, 2), "iron_dark", name="pare_feu_bas"), B((-5.5, 6.4, 1.2), (21.5, 7.2, 2), "iron_dark", name="pare_feu_haut"),
+        # manteau, moulure, hotte
+        B((-14, 23, 1), (30, 24.4, 16), pa, name="moulure"),
+        B((-16, 24.4, -1.5), (32, 26.6, 16), "stone_light", name="manteau")  # -16..32 : au-delà, le jeu refuse le modèle,
+        B((-11, 26.6, 7), (27, 32, 16), pa, name="hotte"),
+        B((-11.5, 31, 6.5), (27.5, 32, 16), "stone_light", name="hotte_corniche"),
+        B((5, 27.5, 6.6), (11, 30.5, 7), "gold_dark", name="ecusson"), B((6.5, 28.3, 6.2), (9.5, 29.7, 6.6), "emerald_glow", name="ecusson_pierre"),
+    ]
+    for i, x in enumerate((-4, 0, 4, 8, 12, 16, 20)):
+        c.append(B((x - 0.4, 2.2, 1.3), (x + 0.4, 6.4, 1.9), "iron", name=f"pare_feu_{i}"))
+    c += green_flame(3, 9.6, 4.6, 1.3, "feu_1") + green_flame(10, 9.8, 4.4, 1.6, "feu_2") + green_flame(15.5, 10.5, 4.0, 1.0, "feu_3")
+    # sur le manteau : pots de fleurs et pot de poudre
+    c += [B((-14, 26.6, 0.5), (-10, 29.6, 4.5), "terracotta", name="pot_g"), B((-13.6, 29.6, 0.9), (-10.4, 30.2, 4.1), "dirt", name="terre_g"),
+          B((-12.4, 30.2, 2.1), (-11.6, 31.6, 2.9), "leaf", name="tige_g"), B((-13.4, 31.4, 1.1), (-10.6, 32, 3.9), "c_blue", name="fleur_g"),
+          B((26, 26.6, 0.5), (30, 29.6, 4.5), "terracotta", name="pot_d"), B((26.4, 29.6, 0.9), (29.6, 30.2, 4.1), "dirt", name="terre_d"),
+          B((27.6, 30.2, 2.1), (28.4, 31.6, 2.9), "leaf", name="tige_d"), B((26.6, 31.4, 1.1), (29.4, 32, 3.9), "c_red", name="fleur_d")]
+    c += octo(8, 3.2, 2.2, 26.6, 30, "copper", "pot_poudre")
+    c += [B((6.2, 30, 1.4), (9.8, 30.6, 5), "emerald_glow", name="poudre"),
+          B((6.6, 30.6, 1.8), (9.4, 31.4, 4.6), "bone_green", name="poudre_tas")]
+    return c
+
+
+def cheminette_ile():
     """
     Garniture de la cheminée de descente de l'île, sur mesure pour sa niche d'andésite polie : trois cases de
     large (x -16..32, la case d'origine est celle du milieu), deux de haut, une de profondeur. Vraie texture du bloc, à la densité du jeu.
@@ -2649,6 +2708,165 @@ def toiles():
 #  Catalogue
 # ============================================================================================
 
+# ============================================================================================
+#  Végétation et rouages
+# ============================================================================================
+
+def buisson(fleurs=None):
+    """Buisson rond, un peu plus large que sa case. fleurs : matériaux de petites fleurs piquées dans le feuillage."""
+    c = octo(8, 8, 6.2, 0, 5.5, "leaf_dark", "bas") + octo(8, 8, 7.4, 2.5, 9.5, "leaf", "milieu") + octo(8, 8, 5.2, 9.5, 12.8, "leaf_light", "haut")
+    c += [B((0.2, 3.5, 9.4), (4.4, 8, 13.6), "leaf_light", rot=("y", 22.5, [2.3, 6, 11.5]), name="bosse_1"),
+          B((11, 5, 1.4), (15.4, 10.6, 5.8), "leaf_dark", rot=("y", -22.5, [13.2, 8, 3.6]), name="bosse_2"),
+          B((9.6, 10.5, 9.2), (13.2, 14, 12.8), "leaf", name="bosse_3"),
+          B((3, 11, 3.4), (6.2, 13.6, 6.6), "leaf_dark", name="bosse_4")]
+    if fleurs:
+        pts = [(6.4, 12.8, 9.6), (9.8, 12.8, 6), (11.4, 14, 11), (4.6, 13.6, 5), (1.8, 9.5, 5), (14, 9.5, 11.6), (5, 9.5, 14),
+               (12, 9.5, 14.4), (8.4, 9.5, 1.6), (2.2, 8, 11.4), (13.2, 10.6, 3.6)]
+        for i, (x, y, z) in enumerate(pts):
+            c.append(B((x - 0.75, y - 0.05, z - 0.75), (x + 0.75, y + 0.9, z + 0.75), fleurs[i % len(fleurs)], name=f"fleur_{i}"))
+            c.append(B((x - 0.3, y + 0.9, z - 0.3), (x + 0.3, y + 1.2, z + 0.3), "sand", name=f"coeur_{i}"))
+    return c
+
+
+def fougere():
+    """Fougère : huit frondes qui s'écartent du cœur, quatre couchées et quatre dressées."""
+    o = [8, 1.6, 8]
+    c = [B((6.8, 0, 6.8), (9.2, 2.2, 9.2), "leaf_dark", name="coeur"),
+         B((8, 1.2, 6.9), (16, 2, 9.1), "leaf", rot=("z", 22.5, o), name="fronde_e"),
+         B((0, 1.2, 6.9), (8, 2, 9.1), "leaf", rot=("z", -22.5, o), name="fronde_o"),
+         B((6.9, 1.2, 8), (9.1, 2, 16), "leaf", rot=("x", -22.5, o), name="fronde_s"),
+         B((6.9, 1.2, 0), (9.1, 2, 8), "leaf", rot=("x", 22.5, o), name="fronde_n"),
+         B((8, 1.6, 7.3), (13.6, 2.3, 8.7), "leaf_light", rot=("z", 45, o), name="jeune_e"),
+         B((2.4, 1.6, 7.3), (8, 2.3, 8.7), "leaf_light", rot=("z", -45, o), name="jeune_o"),
+         B((7.3, 1.6, 8), (8.7, 2.3, 13.6), "leaf_light", rot=("x", -45, o), name="jeune_s"),
+         B((7.3, 1.6, 2.4), (8.7, 2.3, 8), "leaf_light", rot=("x", 45, o), name="jeune_n"),
+         B((0.6, 2.4, 7.1), (15.4, 3, 8.9), "leaf_dark", rot=("y", 45, [8, 2.7, 8]), name="diagonale_1"),
+         B((0.6, 2.45, 7.1), (15.4, 3.05, 8.9), "leaf_dark", rot=("y", -45, [8, 2.7, 8]), name="diagonale_2")]
+    return c
+
+
+def massif_fleurs():
+    """Massif : un tapis de feuilles et neuf fleurs de couleurs et de hauteurs variées."""
+    c = octo(8, 8, 6, 0, 1.6, "leaf_dark", "feuillage")
+    fl = [(3.5, 4.5, 7, "c_red"), (11.5, 3.6, 8.4, "c_yellow"), (6.6, 11.6, 6.2, "c_purple"), (12.2, 11, 7.4, "pink"),
+          (8.2, 7.6, 9.8, "c_white"), (2.8, 9.4, 5.6, "c_blue"), (9.4, 13.6, 5, "c_yellow"), (5.4, 2.2, 5.4, "pink"), (13.6, 7, 5.8, "c_red")]
+    for i, (x, z, h, m) in enumerate(fl):
+        c += [B((x - 0.3, 1.4, z - 0.3), (x + 0.3, h, z + 0.3), "leaf", name=f"tige_{i}"),
+              B((x - 1.1, h, z - 1.1), (x + 1.1, h + 1.1, z + 1.1), m, name=f"fleur_{i}"),
+              B((x - 0.45, h + 1.1, z - 0.45), (x + 0.45, h + 1.5, z + 0.45), "pumpkin" if m == "c_yellow" else "sand", name=f"coeur_{i}"),
+              B((x - 1.5, h * 0.45, z - 0.3), (x + 1.5, h * 0.45 + 0.4, z + 0.3), "leaf_light", name=f"feuille_{i}")]
+    return c
+
+
+def rocher():
+    """Rocher moussu : un gros bloc, un second posé de travers, un éclat et des plaques de mousse."""
+    c = octo(8, 8, 6.4, 0, 5, "stone", "base")
+    c += [B((3, 5, 4), (11.5, 9.4, 12), "stone_dark", rot=("y", 22.5, [7.2, 7, 8]), name="bloc"),
+          B((9.6, 5, 8.6), (14, 7.4, 13.6), "stone_light", name="eclat"),
+          B((4.4, 9.4, 5.6), (9.6, 10, 10.6), "moss", rot=("y", 22.5, [7.2, 9.7, 8]), name="mousse_1"),
+          B((10, 7.4, 9.4), (13.6, 7.9, 13), "moss", name="mousse_2"),
+          B((2, 5, 10.4), (5.4, 5.5, 13.6), "moss", name="mousse_3"),
+          B((-1.4, 0, 9), (1.8, 2.4, 12.4), "stone_dark", name="caillou"),
+          B((12.6, 0, 0.6), (15.4, 1.8, 3.4), "stone_light", name="caillou_2")]
+    return c
+
+
+def champi(cx, cz, h, r, cap, name, dots=True, y0=0.0):
+    c = [B((cx - r * 0.34, y0, cz - r * 0.34), (cx + r * 0.34, y0 + h, cz + r * 0.34), "c_cream", name=name + "_pied"),
+         B((cx - r, y0 + h, cz - r), (cx + r, y0 + h + r * 0.5, cz + r), cap, name=name + "_chapeau"),
+         B((cx - r * 0.62, y0 + h + r * 0.5, cz - r * 0.62), (cx + r * 0.62, y0 + h + r * 0.9, cz + r * 0.62), cap, name=name + "_dome")]
+    if dots:
+        t = y0 + h + r * 0.5
+        c += [B((cx - r * 0.2, y0 + h + r * 0.9, cz - r * 0.2), (cx + r * 0.2, y0 + h + r * 0.9 + 0.15, cz + r * 0.2), "c_white", name=name + "_point_0"),
+              B((cx - r * 0.92, t, cz - r * 0.9), (cx - r * 0.66, t + 0.15, cz - r * 0.5), "c_white", name=name + "_point_1"),
+              B((cx + r * 0.66, t, cz + r * 0.2), (cx + r * 0.92, t + 0.15, cz + r * 0.7), "c_white", name=name + "_point_2"),
+              B((cx - r * 0.3, t, cz + r * 0.68), (cx + r * 0.2, t + 0.15, cz + r * 0.92), "c_white", name=name + "_point_3")]
+    return c
+
+
+def champignons():
+    c = champi(6, 7, 6, 3.6, "c_red", "grand") + champi(11.6, 10.8, 3.6, 2.5, "c_red", "moyen")
+    c += champi(11, 4, 2.2, 1.6, "wicker", "petit", dots=False) + champi(3.6, 12.4, 1.8, 1.4, "wicker", "petit_2", dots=False)
+    c += [B((7.6, 0, 11.6), (10, 0.5, 14.4), "moss", name="mousse"), B((1.6, 0, 3), (4, 0.4, 5.6), "moss", name="mousse_2")]
+    return c
+
+
+def souche():
+    """Souche : tronc coupé, racines, mousse et champignons."""
+    c = octo(8, 8, 4.4, 0, 7, "wood_dark", "tronc") + octo(8, 8, 3.6, 7, 7.5, "wood_pale", "coupe")
+    c += [B((7.2, 7.5, 7.2), (8.8, 7.7, 8.8), "wood", name="coeur"),
+          B((0.6, 0, 7), (4, 2.4, 9), "wood_dark", name="racine_1"), B((12, 0, 6.6), (15.4, 2, 8.6), "wood_dark", name="racine_2"),
+          B((7, 0, 12), (9, 2.6, 15.4), "wood_dark", name="racine_3"), B((7.4, 0, 1), (9.2, 1.8, 4), "wood_dark", name="racine_4"),
+          B((3.2, 2.4, 6), (3.6, 6.4, 10.4), "moss", name="mousse_1"), B((5.2, 7.5, 9), (7.4, 7.8, 11), "moss", name="mousse_2"),
+          B((12.4, 4, 7), (14.2, 4.6, 9.6), "wicker", name="amadou"), B((12.4, 2.4, 6.2), (13.8, 2.9, 8.2), "wicker_dark", name="amadou_2")]
+    c += champi(12.4, 12.4, 2.6, 1.7, "c_red", "champi") + champi(3.4, 3.6, 1.8, 1.3, "wicker", "champi_2", dots=False)
+    return c
+
+
+def arbuste():
+    """Jeune arbre de deux blocs de haut : tronc fin, branche, houppier en quatre étages."""
+    c = octo(8, 8, 1.3, 0, 13, "wood_dark", "tronc")
+    c += [B((8, 7, 7.5), (12.4, 8, 8.5), "wood_dark", rot=("z", 45, [8, 7.5, 8]), name="branche"),
+          B((7.5, 9, 3.6), (8.5, 10, 8), "wood_dark", rot=("x", 45, [8, 9.5, 8]), name="branche_2")]
+    c += octo(8, 8, 6.6, 11, 17.5, "leaf_dark", "bas") + octo(8, 8, 8, 14.5, 23, "leaf", "milieu")
+    c += octo(8, 8, 5.8, 23, 27.6, "leaf_light", "haut") + octo(8, 8, 3, 27.6, 30.4, "leaf", "cime")
+    c += [B((-1, 16, 9.6), (3.4, 21, 14), "leaf_light", rot=("y", 22.5, [1.2, 18.5, 11.8]), name="bosse_1"),
+          B((12, 18, 0.6), (16.6, 24, 5), "leaf_dark", rot=("y", -22.5, [14.3, 21, 2.8]), name="bosse_2"),
+          B((10, 23.5, 10), (14, 27, 14), "leaf", name="bosse_3")]
+    return c
+
+
+def roue_dentee(cx, cy, z0, z1, R, mat, name, teeth="same", hub="gold"):
+    """Roue dentée dans un plan (x, y) : la roue, seize dents (huit barres en travers) et un moyeu."""
+    t = mat if teeth == "same" else teeth
+    c = roue_z(z0, z1, cx, cy, R, mat, name)[:2]
+    o = [cx, cy, (z0 + z1) / 2]
+    w = max(0.7, R * 0.14)
+    for k, ang in enumerate((0, 22.5, 45, -22.5, -45)):
+        c.append(B((cx - w, cy - R - R * 0.18, z0 + 0.1 + 0.02 * k), (cx + w, cy + R + R * 0.18, z1 - 0.1 - 0.02 * k), t,
+                   rot=("z", ang, o) if ang else None, name=f"{name}_dents_{k}"))
+    for k, ang in enumerate((0, 22.5, -22.5)):
+        c.append(B((cx - R - R * 0.18, cy - w, z0 + 0.2 + 0.02 * k), (cx + R + R * 0.18, cy + w, z1 - 0.2 - 0.02 * k), t,
+                   rot=("z", ang, o) if ang else None, name=f"{name}_dents_h{k}"))
+    c.append(B((cx - R * 0.3, cy - R * 0.3, z0 - 0.3), (cx + R * 0.3, cy + R * 0.3, z1 + 0.3), hub, name=name + "_moyeu"))
+    c.append(B((cx - R * 0.12, cy - R * 0.12, z0 - 0.5), (cx + R * 0.12, cy + R * 0.12, z1 + 0.5), "iron_dark", name=name + "_axe"))
+    return c
+
+
+def engrenage():
+    """Trois roues dentées engrenées, fixées au mur : une grande de cuivre, deux petites dorées."""
+    c = roue_dentee(6, 10, 13.2, 15, 8.6, "copper", "grande")
+    c += roue_dentee(18.4, 18.6, 12, 13.8, 4.6, "gold_dark", "moyenne", hub="iron")
+    c += roue_dentee(17.6, 2.4, 12.6, 14.2, 3.6, "gold", "petite", hub="iron")
+    c += [B((5.3, 9.3, 15), (6.7, 10.7, 16), "iron_dark", name="arbre_1"), B((17.8, 18, 13.8), (19, 19.2, 16), "iron_dark", name="arbre_2"),
+          B((17.1, 1.9, 14.2), (18.1, 2.9, 16), "iron_dark", name="arbre_3")]
+    return c
+
+
+def mecanisme_horloge():
+    """Mouvement d'une horloge de tour : bâti de fer, rouages, tambour à corde, poids et balancier."""
+    c = []
+    for i, (x, z) in enumerate(((-5, 2), (19.6, 2), (-5, 12.6), (19.6, 12.6))):
+        c.append(B((x, 0, z), (x + 1.4, 30, z + 1.4), "iron_dark", name=f"montant_{i}"))
+    for i, z in enumerate((2, 12.6)):
+        c += [B((-5, 28.6, z), (21, 30, z + 1.4), "iron", name=f"traverse_haute_{i}"), B((-5, 0, z), (21, 1.4, z + 1.4), "iron", name=f"traverse_basse_{i}"),
+              B((-5, 14, z + 0.2), (21, 15, z + 1.2), "iron", name=f"traverse_milieu_{i}")]
+    for i, x in enumerate((-5, 19.6)):
+        c += [B((x, 28.6, 3.4), (x + 1.4, 30, 12.6), "iron", name=f"entretoise_haute_{i}"), B((x, 0, 3.4), (x + 1.4, 1.4, 12.6), "iron", name=f"entretoise_basse_{i}")]
+    c += roue_dentee(8, 18, 5.4, 6.8, 8.4, "copper", "grande_roue")
+    c += roue_dentee(18.2, 8.4, 7.4, 8.8, 4.6, "gold_dark", "roue_droite", hub="iron")
+    c += roue_dentee(-0.6, 9.4, 7.4, 8.8, 4.2, "gold", "roue_gauche", hub="iron")
+    c += roue_dentee(8, 26, 9.4, 10.6, 2.6, "gold", "echappement", hub="iron")
+    c += [B((7.5, 17.5, 3.4), (8.5, 18.5, 12.6), "iron_dark", name="arbre_central"),
+          B((1.4, 4, 9.6), (14.6, 9, 12), "wood_dark", name="tambour"), B((0.8, 3.4, 9), (1.6, 9.6, 12.6), "iron", name="joue_1"),
+          B((14.4, 3.4, 9), (15.2, 9.6, 12.6), "iron", name="joue_2"),
+          B((3, 3.8, 9.4), (4, 9.2, 12.2), "rope", name="corde_1"), B((6, 3.8, 9.4), (7, 9.2, 12.2), "rope", name="corde_2"),
+          B((9, 3.8, 9.4), (10, 9.2, 12.2), "rope", name="corde_3"), B((12, 3.8, 9.4), (13, 9.2, 12.2), "rope", name="corde_4"),
+          B((7.7, 4.4, 2.2), (8.3, 27, 2.8), "gold_dark", name="tige_balancier")]
+    c += roue_z(1.8, 3.2, 8, 4.4, 2.6, "gold", "lentille")[:2]
+    return c
+
+
 CATEGORIES = [("sieges", "Sièges"), ("tables", "Tables"), ("rangement", "Rangement"), ("lits", "Lits"),
               ("lumieres", "Lumières"), ("magie", "Magie"), ("decor", "Décor"),
               ("exterieur", "Extérieur"), ("donjon", "Donjons")]
@@ -2762,7 +2980,10 @@ FURNITURE = [
     *lights("bougies_flottantes", "Bougies flottantes", "lumieres", bougies_flottantes(), (13, 8, 16, 8)),
     *lights("citrouille", "Citrouille-lanterne", "lumieres", citrouille(), (12, 8, 6, 8)),
     *lights("cheminee", "Cheminée", "lumieres", cheminee(), (15, 16, 6, -4), solid=True),
-    F("cheminette", "Cheminée de Cheminette", "lumieres", cheminette(), hidden=True, density=1),
+    # cheminées du réseau de poudre de Cheminette (à poser contre un mur) ; celle de l'île est une garniture de sa niche
+    F("cheminette", "Cheminée de Cheminette", "lumieres", cheminette(), density=1,
+      solid=[(-1, 0, 0), (0, 0, 0), (1, 0, 0), (-1, 1, 0), (0, 1, 0), (1, 1, 0)]),
+    F("cheminette_ile", "Cheminée de l'île (niche)", "lumieres", cheminette_ile(), density=1, hidden=True),
     # ── Magie ──
     F("chaudron", "Chaudron", "magie", chaudron(), light=(7, 8, 12, 8), use="brew"),
     *lights("chaudron_fumant", "Chaudron sur le feu", "magie", chaudron_fumant(), (12, 8, 17, 8)),
@@ -2791,6 +3012,8 @@ FURNITURE = [
     F("colonne", "Colonne de pierre", "decor", colonne(), solid=True),
     F("rambarde", "Balustrade de pierre", "decor", rambarde(), solid=[(0, 0, 0)]),
     F("horloge", "Horloge comtoise", "decor", horloge(), use="bell"),
+    F("engrenage", "Engrenages", "decor", engrenage(), mount="wall"),
+    F("mecanisme_horloge", "Mécanisme d'horloge", "decor", mecanisme_horloge(), solid=[(0, 0, 0), (0, 1, 0)]),
     F("plante", "Plante en pot", "decor", plante()),
     F("vase", "Vase fleuri", "decor", vase()),
     F("paravent", "Paravent", "decor", paravent()),
@@ -2854,6 +3077,14 @@ FURNITURE = [
     F("tas_buches", "Tas de bûches", "exterieur", tas_buches(), solid=[(0, 0, 0), (1, 0, 0)]),
     F("etal_marche", "Étal de marché", "exterieur", etal_marche()),
     F("caisses_pile", "Pile de caisses", "exterieur", caisses_pile(), solid=[(0, 0, 0), (0, 1, 0)]),
+    F("buisson", "Buisson", "exterieur", buisson()),
+    F("buisson_fleuri", "Buisson fleuri", "exterieur", buisson(["pink", "c_white", "c_yellow"])),
+    F("arbuste", "Arbuste", "exterieur", arbuste()),
+    F("fougere", "Fougère", "exterieur", fougere()),
+    F("massif_fleurs", "Massif de fleurs", "exterieur", massif_fleurs()),
+    F("champignons", "Champignons", "exterieur", champignons()),
+    F("souche", "Souche", "exterieur", souche(), solid=[(0, 0, 0)]),
+    F("rocher", "Rocher moussu", "exterieur", rocher(), solid=[(0, 0, 0)]),
     # ── Donjons ──
     F("ossements", "Ossements", "donjon", ossements()),
     F("squelette_enchaine", "Squelette enchaîné", "donjon", squelette_enchaine(), mount="wall"),

@@ -54,6 +54,10 @@ BORDERS = (200, 350, 500)
 #: emprise en blocs de chaque image (min, max inclus), identique en x et en z (carte.yml)
 EMPRISES = {200: (-200, 199), 350: (-350, 349), 500: (-500, 499)}
 CASTLE, ALLY, ARROW = 15, 9, 15     # cotes des icones (texels)
+#: Marge autour du disque (= MarauderMap.java) : au bord de la bordure, l'icone est centree sur le filet du disque et
+#: depasse d'une demi-icone. Sans elle, la fleche restait bloquee a une trentaine de blocs du brouillard (2026-12-05).
+EDGE = 8
+INNER = P - 2 * EDGE        # cote du disque dans le panneau
 BAR_Y = (3, 22)             # ligne du titre de la 1re et de la 2e barre de boss
 #: Haut du panneau AVANT le shader. Le client refuse un glyphe dont l'ascent depasse la hauteur :
 #: avec Y0 >= 29, tous les ascents sont negatifs (le shader replace ensuite la carte).
@@ -80,9 +84,11 @@ def background(radius: int) -> Image.Image:
     if not src.is_file():
         raise SystemExit(f"{src} absent : lancer  python maps/skydefender/generer.py --depuis-cache --carte")
     img = Image.open(src).convert("RGBA")
-    if img.size != (P, P):
-        img = img.resize((P, P), Image.LANCZOS)
-    return img
+    if img.size != (INNER, INNER):
+        img = img.resize((INNER, INNER), Image.LANCZOS)
+    out = Image.new("RGBA", (P, P))
+    out.alpha_composite(img, (EDGE, EDGE))
+    return out
 
 
 def _seg_dist(px: float, py: float, a: tuple, b: tuple) -> float:
@@ -290,11 +296,16 @@ void main() {
 
     // SkyDefender : Carte du Maraudeur (texte de couleur #FFFEFD, titres des barres de boss, centre en
     // haut de l'ecran) deplacee dans le coin haut gauche, a l'echelle de la hauteur de l'ecran (maraudeur.py).
-    if (all(equal(ivec3(round(Color.rgb * 255.0)), ivec3(%(r)d, %(g)d, %(b)d)))) {
+    // Taille au choix du joueur (/sd info), dans le bleu : %(b)d = x1, puis en descendant de 1 : x0,5, x1,5, x0,75,
+    // x1,25 (MarauderMap.java).
+    ivec3 sdc = ivec3(round(Color.rgb * 255.0));
+    if (sdc.r == %(r)d && sdc.g == %(g)d && sdc.b <= %(b)d && sdc.b >= %(b)d - 4) {
         float guiW = 2.0 / ProjMat[0][0];
         float guiH = 2.0 / abs(ProjMat[1][1]);
         float left = floor(guiW * 0.5 + 0.01) - %(half)d.0;
-        float s = guiH * %(frac).3f / %(p)d.0;
+        int sdk = %(b)d - sdc.b;
+        float size = sdk == 1 ? 0.5 : (sdk == 2 ? 1.5 : (sdk == 3 ? 0.75 : (sdk == 4 ? 1.25 : 1.0)));
+        float s = guiH * %(frac).3f / %(p)d.0 * size;
         pos.x = %(mx)d.0 + (pos.x - left) * s;
         pos.y = %(my)d.0 + (pos.y - %(y0)d.0) * s;
     }
@@ -321,13 +332,13 @@ def write_shader(pack: Path) -> None:
 def to_px(radius: int, x: float, z: float) -> tuple[float, float]:
     lo, hi = EMPRISES[radius]
     n = hi - lo + 1
-    return (x - lo) * P / n, (z - lo) * P / n
+    return EDGE + (x - lo) * INNER / n, EDGE + (z - lo) * INNER / n
 
 
 def place(radius: int, x: float, z: float, size: int) -> tuple[int, int]:
-    """Coin haut gauche de l'icone (= MarauderMap.icon) : hors du disque, elle reste collee a son bord."""
+    """Coin haut gauche de l'icone (= MarauderMap.icon) : hors du disque, son centre reste sur le bord."""
     cx, cy = to_px(radius, x, z)
-    c, lim = P / 2, P / 2 - size / 2
+    c, lim = P / 2, INNER / 2
     d = math.hypot(cx - c, cy - c)
     if d > lim:
         cx, cy = c + (cx - c) * lim / d, c + (cy - c) * lim / d

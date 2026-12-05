@@ -4,8 +4,8 @@ Formes des gardiens des donjons (forme initiale des .bbmodel guard__*.bbmodel, q
 Repère : pixels (16 = un bloc), pieds en y = 0, centré en x et z, FACE VERS −Z, main droite en +X.
 Une créature = des pièces mobiles ; chaque pièce a un pivot (son articulation) et parfois une pièce mère
 (« parent » : la tête et les bras suivent le corps) et un angle de repos (« rest », degrés : bras tendus...).
-Noms de pièces compris par le plugin : body, head, arm_r, arm_l, leg_* (jambes, alternées), legs_a / legs_b
-(pattes d'araignée), neck (cou de serpent), tail (queue), fx (effet d'une compétence, pièce unique).
+Noms de pièces compris par le plugin : body, head, arm_r, arm_l, leg_* (jambes, alternées), sleg_r1..4 / sleg_l1..4 et stip_* (cuisses et bouts
+des pattes d'araignée), neck (cou de serpent), tail (queue), fx (effet d'une compétence, pièce unique).
 """
 from __future__ import annotations
 
@@ -473,14 +473,17 @@ def spider(body, belly, leg, eye, scale=1.0, mark=None):
     if mark:
         cubes += [c(-1.2, 12.6, 5, 1.2, 13.9, 12.4, mark), c(-3.4, 12.6, 7.4, 3.4, 13.9, 9.4, mark)]
     part(S, "body", (0, 7, 2), cubes)
-    legs = {"legs_a": [], "legs_b": []}
+    # Huit pattes articulées : la cuisse (sleg) part de la hanche, le bout (stip) part du genou. Au repos elles sont
+    # déployées en éventail (lacet de la cuisse) : les pattes avant vers l'avant, les pattes arrière vers l'arrière.
     for i, z in enumerate((-5, -1.6, 1.8, 5.2)):
-        for s in (1, -1):
-            grp = "legs_a" if (i + (s > 0)) % 2 == 0 else "legs_b"
-            legs[grp] += side(s, c(2.6, 7, z - 1, 11.5, 9, z + 1, l, rot=("z", 22.5, (2.6, 8, z))),
-                              c(10.2, 0, z - 0.9, 12, 12.4, z + 0.9, l, rot=("z", -22.5, (11, 12, z))))
-    for name, cubes in legs.items():
-        part(S, name, (0, 8, 0), cubes)
+        for s, tag in ((1, "r"), (-1, "l")):
+            n = f"{tag}{i + 1}"
+            part(S, f"sleg_{n}", (2.6 * s, 8, z),
+                 side(s, c(2.6, 7, z - 1, 11.5, 9, z + 1, l, rot=("z", 22.5, (2.6, 8, z)))),
+                 rest=[0, (40, 14, -14, -40)[i] * s, 0])
+            part(S, f"stip_{n}", (11 * s, 12, z),
+                 side(s, c(10.2, 0, z - 0.9, 12, 12.4, z + 0.9, l, rot=("z", -22.5, (11, 12, z)))),
+                 parent=f"sleg_{n}")
     return S
 
 

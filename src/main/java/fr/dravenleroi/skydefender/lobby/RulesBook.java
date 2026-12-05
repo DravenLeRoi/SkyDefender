@@ -1,7 +1,6 @@
 package fr.dravenleroi.skydefender.lobby;
 
 import fr.dravenleroi.skydefender.SkyDefender;
-import fr.dravenleroi.skydefender.furniture.FurnitureDetail;
 import io.papermc.paper.dialog.Dialog;
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import io.papermc.paper.registry.data.dialog.DialogBase;
@@ -9,7 +8,6 @@ import io.papermc.paper.registry.data.dialog.action.DialogAction;
 import io.papermc.paper.registry.data.dialog.body.DialogBody;
 import io.papermc.paper.registry.data.dialog.type.DialogType;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickCallback;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.GameMode;
@@ -30,15 +28,14 @@ import java.util.List;
 
 /**
  * Livre des règles du jeu : objet 3D (lobby/rules_book) dans la hotbar du lobby et dans l'inventaire de départ.
- * Clic droit : propose d'ouvrir le wiki (wiki-url de config.yml) dans le navigateur du joueur, et donne le réglage
- * personnel de l'affichage des meubles 3D.
+ * Clic droit : ouvre le panneau du joueur (/sd info, voir InfoMenu) ; son bouton du wiki propose d'ouvrir wiki-url
+ * (config.yml) dans le navigateur du joueur.
  */
 public class RulesBook implements Listener {
 
     private static final String DEFAULT_URL = "https://dravenleroi.github.io/SkyDefender/";
     private static final TextColor TITLE = TextColor.color(0xFFF0A0);
     private static final TextColor LINK = TextColor.color(0x9CC8FF);
-    private static final TextColor HINT = TextColor.color(0xB8B8C8);
 
     // ── Objet ────────────────────────────────────────────────────────────────
 
@@ -85,33 +82,28 @@ public class RulesBook implements Listener {
         return s != null && s.startsWith("https://") ? s : DEFAULT_URL;
     }
 
+    /** Clic droit avec le livre : le panneau du joueur (crafts, carte, tableau de droite, meubles 3D, wiki). */
+    public static void open(Player p) {
+        fr.dravenleroi.skydefender.command.InfoMenu.open(p);
+    }
+
     /**
-     * Fenêtre du livre : bouton du wiki (un serveur ne peut pas ouvrir une page web sans un clic du joueur) et réglage
-     * personnel de l'affichage des meubles 3D (FurnitureDetail), que chacun change à tout moment, au lobby comme en partie.
+     * Fenêtre du wiki, ouverte depuis le panneau du joueur : un serveur ne peut pas ouvrir une page web sans un clic du
+     * joueur sur un lien ou sur un bouton de ce genre de fenêtre.
      */
     @SuppressWarnings("UnstableApiUsage")
-    public static void open(Player p) {
+    public static void openWiki(Player p) {
         String url = url();
-        FurnitureDetail.Level level = FurnitureDetail.of(p);
         Dialog dialog = Dialog.create(b -> b.empty()
                 .base(DialogBase.builder(Component.text("Règles du jeu", TITLE))
                         .pause(false)
                         .body(List.of(
                                 DialogBody.plainMessage(Component.text("Toutes les règles sont sur le wiki.")),
-                                DialogBody.plainMessage(Component.text(url, LINK).clickEvent(ClickEvent.openUrl(url)), 320),
-                                DialogBody.plainMessage(Component.text("Meubles 3D : " + level.label + " (" + level.hint + "). "
-                                        + "Si le jeu rame, passez en Réduit ou en Minimal.", HINT), 320)))
+                                DialogBody.plainMessage(Component.text(url, LINK).clickEvent(ClickEvent.openUrl(url)), 320)))
                         .build())
                 .type(DialogType.multiAction(List.of(
                         ActionButton.builder(Component.text("Ouvrir le wiki"))
-                                .action(DialogAction.staticAction(ClickEvent.openUrl(url))).build(),
-                        ActionButton.builder(Component.text("Meubles 3D : " + level.label))
-                                .tooltip(Component.text("Cliquer pour passer à : " + level.next().label))
-                                .action(DialogAction.customClick((response, audience) -> {
-                                    if (!(audience instanceof Player who)) return;
-                                    FurnitureDetail.set(who, FurnitureDetail.of(who).next());
-                                    open(who);
-                                }, ClickCallback.Options.builder().uses(1).build())).build()))
+                                .action(DialogAction.staticAction(ClickEvent.openUrl(url))).build()))
                         .exitAction(ActionButton.builder(Component.text("Fermer")).build())
                         .columns(1)
                         .build()));

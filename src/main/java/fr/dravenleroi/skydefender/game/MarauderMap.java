@@ -25,7 +25,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Carte du Maraudeur, <b>fixe en haut à gauche de l'écran</b> pendant la partie (aucun objet en main), sur le
+ * Carte du Maraudeur, <b>fixe en haut à gauche de l'écran</b> au lobby et pendant la partie (aucun objet en main), sur le
  * modèle de la carte du Dungeon Escape de PartyGames : disque de parchemin vu de dessus couvrant la bordure
  * courante (structures déjà dessinées), château, coéquipiers et flèche du joueur tournée selon son regard.
  * Le drapeau n'y figure pas : on ne doit pas pouvoir le localiser (demande de l'utilisateur, 2026-11-23).
@@ -54,6 +54,11 @@ public final class MarauderMap {
     private static final int PANEL = 256, TILE = PANEL / 2;
     private static final int CASTLE = 15, ALLY = 9, ARROW = 15;
     /**
+     * Marge autour du disque du fond, et côté du disque (= EDGE et INNER de maraudeur.py). À la bordure, le centre de
+     * l'icône est sur le bord du disque : sans cette marge, la flèche s'arrêtait une trentaine de blocs avant le brouillard.
+     */
+    private static final int EDGE = 8, INNER = PANEL - 2 * EDGE;
+    /**
      * Bordures pour lesquelles le pack a un fond, et emprise en blocs de chaque image (x et z, bornes incluses) :
      * le fond est un disque de rayon = bordure inscrit dans l'image.
      */
@@ -74,14 +79,53 @@ public final class MarauderMap {
     /** Point doré du Maître de la Mort (porteur des 3 reliques, taille ALLY, barre 2), visible de tous. */
     private static final int S_RELICS = 14;
 
+    /**
+     * Taille de la carte, au choix de chaque joueur (/sd info), gardée avec lui. Le shader du pack la lit dans le bleu
+     * de la couleur du texte : {@link #MARK} = ×1, puis en descendant de 1 : ×0,5, ×1,5, ×0,75, ×1,25 (maraudeur.py).
+     */
+    public enum Size {
+        SMALL("×0,5", 0xFFFEFC), SMALLER("×0,75", 0xFFFEFA), NORMAL("×1", 0xFFFEFD), LARGER("×1,25", 0xFFFEF9),
+        LARGE("×1,5", 0xFFFEFB);
+
+        private static final org.bukkit.NamespacedKey KEY = new org.bukkit.NamespacedKey("skydefender", "map_size");
+        public final String label;
+        private final TextColor mark;
+
+        Size(String label, int mark) {
+            this.label = label;
+            this.mark = TextColor.color(mark);
+        }
+
+        public Size next() {
+            return values()[(ordinal() + 1) % values().length];
+        }
+
+        public static Size of(Player p) {
+            String raw = p.getPersistentDataContainer().get(KEY, org.bukkit.persistence.PersistentDataType.STRING);
+            if (raw != null)
+                for (Size s : values()) if (s.name().equals(raw)) return s;
+            return NORMAL;
+        }
+
+        /** Change la taille ; la carte affichée est refaite au prochain passage (2 ticks). */
+        public static void set(Player p, Size size) {
+            if (size == NORMAL) p.getPersistentDataContainer().remove(KEY);
+            else p.getPersistentDataContainer().set(KEY, org.bukkit.persistence.PersistentDataType.STRING, size.name());
+            Bars b = bars.remove(p.getUniqueId());
+            if (b != null) hide(p.getUniqueId(), b);
+        }
+    }
+
     /** Les deux barres d'un joueur et ce qu'elles affichent. */
     private static final class Bars {
         final BossBar base, top;
+        final TextColor mark;
         String baseText, topText;
 
-        Bars(String baseText, String topText) {
-            this.base = bar(baseText);
-            this.top = bar(topText);
+        Bars(String baseText, String topText, TextColor mark) {
+            this.mark = mark;
+            this.base = bar(baseText, mark);
+            this.top = bar(topText, mark);
             this.baseText = baseText;
             this.topText = topText;
         }
@@ -118,7 +162,8 @@ public final class MarauderMap {
     }
 
     private static void refresh() {
-        if (!SkyDefender.game().isPlaying()) {
+        // Au lobby aussi (demandé le 2026-12-05) ; pas pendant le lancement ni sur l'écran de fin
+        if (!SkyDefender.game().isPlaying() && !SkyDefender.game().is(fr.dravenleroi.skydefender.GameState.WAITING)) {
             if (!bars.isEmpty()) hideAll();
             return;
         }
@@ -135,22 +180,23 @@ public final class MarauderMap {
 
         Set<UUID> present = new HashSet<>();
         for (Player viewer : world.getPlayers()) {
+            if (fr.dravenleroi.skydefender.HudPrefs.MAP.hidden(viewer)) continue;   // /sd map : retirée plus bas
             present.add(viewer.getUniqueId());
             String top = drawTop(viewer, world, border);
             Bars b = bars.get(viewer.getUniqueId());
             if (b == null) {
-                b = new Bars(base, top);
+                b = new Bars(base, top, Size.of(viewer).mark);
                 bars.put(viewer.getUniqueId(), b);
                 showFirst(viewer, b);
                 continue;
             }
             if (!base.equals(b.baseText)) {
                 b.baseText = base;
-                b.base.name(name(base));
+                b.base.name(name(base, b.mark));
             }
             if (!top.equals(b.topText)) {
                 b.topText = top;
-                b.top.name(name(top));
+                b.top.name(name(top, b.mark));
             }
         }
         // Partis du monde de la partie (ou déconnectés) : plus de carte
@@ -177,12 +223,12 @@ public final class MarauderMap {
         others.forEach(viewer::showBossBar);
     }
 
-    private static Component name(String text) {
-        return Component.text(text).font(FONT).color(MARK).shadowColor(ShadowColor.none());
+    private static Component name(String text, TextColor mark) {
+        return Component.text(text).font(FONT).color(mark).shadowColor(ShadowColor.none());
     }
 
-    private static BossBar bar(String text) {
-        return BossBar.bossBar(name(text), 0f, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
+    private static BossBar bar(String text, TextColor mark) {
+        return BossBar.bossBar(name(text, mark), 0f, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
     }
 
     /** Plus petit fond qui contient toute la bordure (le plus grand au-delà de 500). */
@@ -232,12 +278,12 @@ public final class MarauderMap {
         return line.finish();
     }
 
-    /** Icône centrée sur la position (x, z) en blocs ; hors du disque, elle reste collée à son bord. */
+    /** Icône centrée sur la position (x, z) en blocs ; hors du disque, son centre reste sur le bord. */
     private static void icon(Line line, int sprite, int size, int border, double x, double z) {
         int lo = EMPRISES[border][0];
         double blocks = EMPRISES[border][1] - lo + 1;
-        double px = (x - lo) * PANEL / blocks, py = (z - lo) * PANEL / blocks;
-        double c = PANEL / 2.0, lim = c - size / 2.0, d = Math.hypot(px - c, py - c);
+        double px = EDGE + (x - lo) * INNER / blocks, py = EDGE + (z - lo) * INNER / blocks;
+        double c = PANEL / 2.0, lim = INNER / 2.0, d = Math.hypot(px - c, py - c);
         if (d > lim) {
             px = c + (px - c) * lim / d;
             py = c + (py - c) * lim / d;

@@ -209,6 +209,7 @@ public class GamePlayerInteracts {
         Location l = p.getLocation();
         l.getWorld().strikeLightningEffect(l);
         // Mort dans le vide : sous la carte, même un spectateur prend des dégâts
+        pStats.deathPlace = l.clone();   // pour /sd revive
         l.setY(Math.max(l.getY(), l.getWorld().getMinHeight()));
         if(!isEliminated)
         {
@@ -221,7 +222,8 @@ public class GamePlayerInteracts {
         else
         {
             Graveyard.remember(p);   // de quoi revenir du cimetière
-            // Ni baguette ni drapeau au sol : chacun a déjà sa baguette, et un drapeau ramassé ne sert à rien
+            // Ni baguette ni drapeau au sol : la baguette reste à son propriétaire (rendue au cimetière), et un
+            // drapeau ramassé ne sert à rien
             e.getDrops().removeIf(d -> CustomItems.is(d, Wand.class) || Flag.isFlagItem(d));
         }
 
@@ -356,7 +358,7 @@ public class GamePlayerInteracts {
                                         .decorate(TextDecoration.BOLD))
                                 .append(Msg.text("."));
                         if (DefenderReturn.seconds() > 0)
-                            back = back.append(Msg.muted(" Force 5 et Résistance 5 pendant " + DefenderReturn.seconds() + " s."));
+                            back = back.append(Msg.muted(" Force 1 et Résistance 2 pendant " + DefenderReturn.seconds() + " s."));
                         Msg.send(p, Msg.Tag.GAME, back);
 
                         cancel();
